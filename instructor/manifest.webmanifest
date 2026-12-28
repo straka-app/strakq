@@ -1,20 +1,43 @@
 {
-  "id": "/index.html",
-  "name": "Straka — Instructor Console",
+  "id": "/instructor/",
+  "name": "Straka \u2014 Instructor Console",
   "short_name": "Straka",
   "description": "Manage clients, sessions, programs, progress and subscriptions from one place.",
-  "start_url": "/index.html?source=pwa",
-  "scope": "/",
+  "start_url": "/instructor/?source=pwa",
+  "scope": "/instructor/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "background_color": "#0E3B2E",
   "theme_color": "#0E3B2E",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["fitness", "health", "business", "productivity"],
+  "categories": [
+    "fitness",
+    "health",
+    "business",
+    "productivity"
+  ],
   "icons": [
-    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

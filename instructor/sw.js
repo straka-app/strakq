@@ -4,14 +4,20 @@
  * - Supabase, Paystack and every non-GET request are NEVER cached or touched.
  * Bump VERSION whenever you want every device to pick up a fresh shell.
  */
-const VERSION = 'v1';
+const VERSION = 'v6';
 const SHELL_CACHE = 'straka-shell-' + VERSION;
 const RUNTIME_CACHE = 'straka-runtime-' + VERSION;
 
 const PRECACHE = [
-  '/index.html',
-  '/offline.html',
-  '/manifest.webmanifest',
+  '/instructor/console-ui.css',
+  '/instructor/identity-ui.js',
+  '/instructor/dashboard-ui.js',
+  '/js/sdk-loader.js',
+  '/js/service-card.js',
+  '/assets/service-cards.css',
+  '/instructor/index.html',
+  '/instructor/offline.html',
+  '/instructor/manifest.webmanifest',
   '/js/supabase.js',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
@@ -63,11 +69,11 @@ async function networkFirstPage(event) {
   } catch (err) {
     const cached = await caches.match(req, { ignoreSearch: true });
     if (cached) return cached;
-    if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
-      const shell = await caches.match('/index.html');
+    if (url.pathname === '/' || url.pathname.endsWith('/instructor/index.html')) {
+      const shell = await caches.match('/instructor/index.html');
       if (shell) return shell;
     }
-    return (await caches.match('/offline.html')) || new Response('You are offline.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+    return (await caches.match('/instructor/offline.html')) || new Response('You are offline.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
   }
 }
 
@@ -97,7 +103,7 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') { event.respondWith(networkFirstPage(event)); return; }
 
   if (url.origin === self.location.origin) {
-    if (/^\/(assets|js)\//.test(url.pathname) || /\.(png|jpg|jpeg|svg|webp|ico|woff2?|css)$/.test(url.pathname)) {
+    if (/^\/(assets|js)\//.test(url.pathname) || /\.(png|jpg|jpeg|svg|webp|ico|woff2?|css|js)$/.test(url.pathname)) {
       event.respondWith(staleWhileRevalidate(req));
     }
     return; /* everything else same-origin: default network behaviour */
@@ -108,7 +114,7 @@ self.addEventListener('fetch', (event) => {
 /* ---- notifications ---- */
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = (event.notification.data && event.notification.data.url) || '/index.html';
+  const target = (event.notification.data && event.notification.data.url) || '/instructor/index.html';
   event.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of all) {
@@ -128,6 +134,6 @@ self.addEventListener('push', (event) => {
   try { d = event.data ? event.data.json() : {}; } catch (e) { d = { title: 'Straka', body: event.data && event.data.text() }; }
   event.waitUntil(self.registration.showNotification(d.title || 'Straka', {
     body: d.body || '', icon: '/assets/icons/icon-192.png', badge: '/assets/icons/favicon-48.png',
-    tag: d.tag || 'straka', data: { url: d.url || '/index.html', page: d.page || null }
+    tag: d.tag || 'straka', data: { url: d.url || '/instructor/index.html', page: d.page || null }
   }));
 });

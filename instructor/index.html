@@ -9,10 +9,10 @@
 <meta name="author" content="Straka">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0E3B2E">
-<link rel="canonical" href="https://YOUR-DOMAIN/">
+<link rel="canonical" href="https://straka.ttosr.com/">
 
 <!-- PWA -->
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/instructor/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Straka">
@@ -31,9 +31,9 @@
 <meta property="og:locale" content="en_NG">
 <meta property="og:title" content="Straka — Run your coaching practice, without the admin">
 <meta property="og:description" content="Clients, sessions, programs, progress and subscriptions — organised in one place for coaches, trainers and studios.">
-<meta property="og:url" content="https://YOUR-DOMAIN/">
-<meta property="og:image" content="https://YOUR-DOMAIN/assets/social-preview.png">
-<meta property="og:image:secure_url" content="https://YOUR-DOMAIN/assets/social-preview.png">
+<meta property="og:url" content="https://straka.ttosr.com/">
+<meta property="og:image" content="https://straka.ttosr.com/assets/social-preview.png">
+<meta property="og:image:secure_url" content="https://straka.ttosr.com/assets/social-preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,48 +43,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Straka — Run your coaching practice, without the admin">
 <meta name="twitter:description" content="Clients, sessions, programs, progress and subscriptions — organised in one place.">
-<meta name="twitter:image" content="https://YOUR-DOMAIN/assets/social-preview.png">
+<meta name="twitter:image" content="https://straka.ttosr.com/assets/social-preview.png">
 <meta name="twitter:image:alt" content="Straka instructor console — clients, sessions, progress and payments">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Straka","url":"https://YOUR-DOMAIN/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Instructor console for coaches, trainers and studios to manage clients, sessions, programs, progress and subscriptions.","image":"https://YOUR-DOMAIN/assets/social-preview.png","offers":{"@type":"Offer","price":"0","priceCurrency":"NGN"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Straka","url":"https://straka.ttosr.com/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Instructor console for coaches, trainers and studios to manage clients, sessions, programs, progress and subscriptions.","image":"https://straka.ttosr.com/assets/social-preview.png","offers":{"@type":"Offer","price":"0","priceCurrency":"NGN"}}
 </script>
 
 <!-- ===== Tailwind (utility layer, themed to Straka console tokens) ===== -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        pine:  {DEFAULT:'#0E3B2E',2:'#0A2A21',3:'#135141'},
-        gold:  {DEFAULT:'#EFA51C',deep:'#D98E0F',hi:'#F7C766',ink:'#7A4E00'},
-        paper: '#FBFCF8',
-        sage:  '#ECF0E6',
-        ink:   '#132A21',
-        ok:    '#1F8A5B',
-        red:   '#BF4229',
-        teal:  '#0F766E',
-      },
-      fontFamily: {
-        disp: ['"Bricolage Grotesque"','system-ui','sans-serif'],
-        body:['"Instrument Sans"','system-ui','sans-serif'],
-        mono:['"IBM Plex Mono"','ui-monospace','monospace'],
-      },
-      boxShadow: {
-        soft:'0 1px 2px rgba(13,37,29,.06),0 8px 24px -14px rgba(13,37,29,.18)',
-        lift:'0 2px 4px rgba(13,37,29,.08),0 18px 40px -18px rgba(13,37,29,.28)',
-      }
-    }
-  }
-}
-</script>
+<script src="/js/sdk-loader.js?v=dashboard-fix-1"></script>
+
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/supabase.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+<script src="/js/supabase.js?v=dashboard-fix-1"></script>
 <script src="/js/connections.js"></script>
 <style>
 /* ============================================================
@@ -162,7 +136,7 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(239,165,28,.42) 22%,rgba(14,59,46,.14) 65%,transparent)}
 .topbar .wrap{display:flex;align-items:center;gap:16px;height:62px}
 .brand{font-family:var(--disp);font-weight:700;font-size:1.25rem;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.brand-mark{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(160deg,#0d2b20,#070b0e);border:1px solid rgba(94,230,161,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.brand-mark{position:relative;text-decoration:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(160deg,#0d2b20,#070b0e);border:1px solid rgba(94,230,161,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .brand-mark svg{width:32px;height:32px;display:block;animation:spinSlow 16s linear infinite}
 .mark-pulse{position:absolute;top:50%;left:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold);animation:markPulse 1.8s infinite}
 .brand b{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.02em}
@@ -1059,6 +1033,11 @@ html[data-theme=dark] .avaDDHead{background:linear-gradient(135deg,#0A1F18,#0F2E
 *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
 }
 </style>
+<link rel="stylesheet" href="./console-ui.css?v=ui-2">
+<link rel="stylesheet" href="../assets/service-cards.css?v=ui-2">
+<script src="../js/service-card.js?v=ui-2"></script>
+<script src="./identity-ui.js"></script>
+<script src="./dashboard-ui.js?v=dashboard-fix-1"></script>
 </head>
 <body>
 <!-- ================= BOOT OVERLAY ================= -->
@@ -1096,7 +1075,6 @@ html[data-theme=dark] .avaDDHead{background:linear-gradient(135deg,#0A1F18,#0F2E
 <button type="button" class="navLink" data-nav="profile" title="Profile"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="nTxt">Profile</span></button>
 <button type="button" class="navLink" data-nav="clients" title="Clients"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nTxt">Clients</span></button>
 <button type="button" class="navLink" data-nav="services" title="Services"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span><span class="nTxt">Services</span></button>
-<button type="button" class="navLink" data-nav="explore" title="Explore — see what clients see"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span class="nTxt">Explore</span><span class="nBadge" style="background:var(--sage);color:var(--pine)">PREVIEW</span></button>
 <div class="side-label">Activity</div>
 <button type="button" class="navLink" data-nav="notif" title="Notifications"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="nTxt">Notification</span><span class="nBadge" id="sideNotifBadge" hidden>0</span></button>
 <button type="button" class="navLink" data-nav="messages" title="Messages"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="nTxt">Messages</span></button>
@@ -1122,7 +1100,8 @@ html[data-theme=dark] .avaDDHead{background:linear-gradient(135deg,#0A1F18,#0F2E
 <div class="topbar">
 <div class="wrap">
 <button class="iconBtn sbToggle" id="sbToggle" aria-label="Open menu" title="Menu"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<a class="brand tbBrand" href="#top"><span class="brand-mark"><svg viewBox="0 0 140 140" fill="none" aria-hidden="true"><circle cx="70" cy="70" r="62" stroke="rgba(255,255,255,.16)" stroke-width="3" stroke-dasharray="4 10"/><circle cx="70" cy="70" r="50" stroke="rgba(255,255,255,.22)" stroke-width="3"/><circle cx="70" cy="70" r="38" stroke="rgba(239,165,28,.85)" stroke-width="5" stroke-dasharray="30 200" stroke-linecap="round"/><circle cx="70" cy="70" r="26" stroke="rgba(255,255,255,.14)" stroke-width="3" stroke-dasharray="2 6"/></svg><i class="mark-pulse"></i></span><span><b>Straka</b><small>Instructor Console</small></span></a>
+<a class="brand tbBrand" href="#top"><span class="brand-mark"><svg viewBox="0 0 140 140" fill="none" aria-hidden="true"><circle cx="70" cy="70" r="62" stroke="rgba(255,255,255,.16)" stroke-width="3" stroke-dasharray="4 10"/><circle cx="70" cy="70" r="50" stroke="rgba(255,255,255,.22)" stroke-width="3"/><circle cx="70" cy="70" r="38" stroke="rgba(239,165,28,.85)" stroke-width="5" stroke-dasharray="30 200" stroke-linecap="round"/><circle cx="70" cy="70" r="26" stroke="rgba(255,255,255,.14)" stroke-width="3" stroke-dasharray="2 6"/></svg><i class="mark-pulse"></i></span>
+  <span><b>Straka</b><small>Instructor Console</small></span></a>
 <div class="tbRight">
 <button class="cmdkBtn" id="cmdkOpen" aria-label="Open command palette"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><span>Search</span><kbd data-kbd>⌘K</kbd></button>
 <span class="tbDate" id="tbDate"></span>
@@ -1149,7 +1128,7 @@ html[data-theme=dark] .avaDDHead{background:linear-gradient(135deg,#0A1F18,#0F2E
 
 <!-- ============ DASHBOARD ============ -->
 <div id="view-dash">
-<div class="dashGreet"><h1><span id="dashGreet">Welcome</span>, <span id="dashHi">Coach</span></h1><span>Here's today at a glance.</span></div>
+<div id="dashboardStatus" class="startup-status" role="status" hidden></div>
 <section class="masthead reveal" id="masthead">
 <svg class="mastRings" viewBox="0 0 460 460" fill="none">
 <circle cx="230" cy="230" r="220" stroke="rgba(245,248,241,.14)" stroke-width="1.5" stroke-dasharray="4 10"/>
@@ -1202,62 +1181,50 @@ Assign Client a Service
 </section>
 
 <footer class="pageFoot">
-Straka · INSTRUCTOR ⇄ CLIENT · ONE TRACKED RELATIONSHIP<br>
-<button onclick="handleSignOut()">Sign Out</button>
+Straka · INSTRUCTOR ⇄ CLIENT · ONE TRACKED RELATIONSHIP
+
 </footer>
 </div>
 
 <div id="view-profile" hidden>
-<header class="pageHead"><div><span class="phEyebrow">Account</span><h1>Profile</h1><p class="phSub">How clients see you on Straka.</p></div></header>
-<div id="celsiorCard" class="celMount" aria-label="Public profile preview — Celsior style"></div>
-<div id="profileMount"></div>
-<div class="profGrid">
-<section class="npPanel profPhoto">
-<div class="ava bigAva" id="profBigAva">C</div>
-<div><b id="profNameTxt">Instructor</b><br><small style="color:var(--mut)">Instructor · Straka</small></div>
-<input type="file" id="avaInput" accept="image/*" hidden>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-<button class="btn btn-pine btn-sm" id="avaUploadBtn" type="button">Upload photo</button>
-<button class="btn btn-ghost btn-sm" id="avaRemoveBtn" type="button">Remove</button>
-</div>
-<small class="hintTxt">PNG or JPG · square crops best · saves to the avatars bucket</small>
-</section>
-<section class="npPanel" style="padding:18px 20px">
-<div class="npHead" style="border:none;padding:0 0 6px">Public details</div>
-<div class="pfRow">
-<label class="pfLbl">Full name<input id="pfName" type="text"></label>
-<label class="pfLbl">Username<input id="pfUser" type="text"></label>
-<label class="pfLbl">Phone<input id="pfPhone" type="tel" placeholder="+234…"></label>
-<label class="pfLbl">Specialty<input id="pfSpec" type="text" placeholder="e.g. Strength &amp; Conditioning"></label>
-</div>
-<label class="pfLbl">Bio<textarea id="pfBio" rows="3"></textarea></label>
-<div class="pfActions">
-<button class="btn btn-ghost btn-sm" id="pfReset" type="button">Reset</button>
-<button class="btn btn-pine" id="pfSave" type="button">Save changes</button>
-</div>
-</section>
-</div>
-<section class="npPanel" style="padding:18px 20px">
-<div class="panelTitle" style="margin-bottom:12px">Share &amp; invite</div>
-<div class="linkBox"><div class="lk" id="profLink">Link ready once your profile loads…</div><button class="btn btn-pine btn-sm" id="profCopyBtn" type="button">Copy</button></div>
-<p style="font-size:12px;color:var(--mut);margin-top:9px">Clients who open this link can request to connect with you.</p>
-</section>
-</div>
-
-<div id="view-explore" hidden>
-<header class="pageHead"><div><span class="phEyebrow">Client's-eye view</span><h1>Explore</h1><p class="phSub">Exactly what clients see when they discover you on Straka — your card, your programmes, their next step.</p></div></header>
-<div class="xNote"><span class="pulseDot"></span>LIVE PREVIEW · THIS IS THE CLIENT DISCOVER VIEW — IT UPDATES AS YOU EDIT YOUR PROFILE &amp; SERVICES</div>
-<div class="xLayout">
-<div id="exploreProfile"></div>
-<div style="min-width:0">
-<div class="xsecTitle">Programmes clients can book <span class="secCount" id="xsvcCount"></span></div>
-<div class="xsearch">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
-<input id="xsvcSearch" type="search" placeholder="Search by service, location or program…" autocomplete="off">
-</div>
-<div class="xsvcGrid" id="xsvcGrid"></div>
-<div id="xsvcEmpty"></div>
-</div>
+<header class="pageHead"><div><span class="phEyebrow">Account</span><h1>Profile</h1><p class="phSub">Manage your public identity and see how clients view it.</p></div></header>
+<div class="profile-layout">
+  <div class="profile-column">
+    <div id="celsiorCard" class="celMount" aria-label="Public profile preview"></div>
+    <section class="npPanel profPhoto">
+      <div><div class="profile-section-label">Appearance</div><h2 class="profile-section-title">Profile photo</h2>
+      <p class="profile-section-copy">PNG or JPG. A square image works best.</p></div>
+      <input type="file" id="avaInput" accept="image/*" hidden>
+      <div class="photo-actions">
+        <button class="btn btn-pine btn-sm" id="avaUploadBtn" type="button">Upload photo</button>
+        <button class="btn btn-ghost btn-sm" id="avaRemoveBtn" type="button">Remove</button>
+      </div>
+    </section>
+  </div>
+  <div class="profile-column">
+    <section class="npPanel profile-details">
+      <div class="profile-section-label">Public profile</div>
+      <h2 class="profile-section-title">Public details</h2>
+      <p class="profile-section-copy">Update the details shown on your instructor profile.</p>
+      <div class="pfRow">
+        <label class="pfLbl">Full name<input id="pfName" type="text" autocomplete="name"></label>
+        <label class="pfLbl">Username<input id="pfUser" type="text" autocomplete="username"></label>
+        <label class="pfLbl">Phone<input id="pfPhone" type="tel" placeholder="+234…" autocomplete="tel"></label>
+        <label class="pfLbl">Location<input id="pfLocation" type="text" placeholder="City or remote" autocomplete="address-level2"></label>
+      </div>
+      <label class="pfLbl">Bio<textarea id="pfBio" rows="4" placeholder="Introduce yourself to clients"></textarea></label>
+      <div class="pfActions">
+        <button class="btn btn-ghost btn-sm" id="pfReset" type="button">Reset</button>
+        <button class="btn btn-pine" id="pfSave" type="button">Save changes</button>
+      </div>
+    </section>
+    <section class="npPanel profile-share">
+      <div class="profile-section-label">Invite clients</div>
+      <h2 class="profile-section-title">Share your profile</h2>
+      <p class="profile-section-copy">Clients can open this link to request a connection.</p>
+      <div class="linkBox"><div class="lk" id="profLink">Link ready once your profile loads…</div><button class="btn btn-pine btn-sm" id="profCopyBtn" type="button">Copy link</button></div>
+    </section>
+  </div>
 </div>
 </div>
 
@@ -1350,9 +1317,6 @@ Straka · INSTRUCTOR ⇄ CLIENT · ONE TRACKED RELATIONSHIP<br>
 </div><!-- /shell -->
 
 <!-- ============ DETAIL ============ -->
-<div id="view-detail" hidden></div>
-</main>
-
 <div class="overlay" id="overlay"><div class="modal" id="modalBox"></div></div>
 <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
 <div class="cmdkPanel">
@@ -1443,27 +1407,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function initConsole() {
   try {
-    if (typeof supabaseClient === 'undefined') {
+    await window.strakaSdkReady;
+    if(!supabaseClient)window.initStrakaSupabase?.();
+    if (!supabaseClient) {
       toast('Supabase configuration missing', 'warn');
       return;
     }
-    const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+    const { data: { user }, error: authError } = await window.strakaDeadline(supabaseClient.auth.getUser(),15000,'Sign-in check');
+    if(authError && authError.name!=='AuthSessionMissingError' && ![400,401,403].includes(authError.status))throw authError;
     if (authError || !user) { window.location.href = '/auth.html'; return; }
     
     currentUser = user;
-    const { data: profData, error: profError } = await supabaseClient.from('profiles').select('*').eq('id', user.id).single();
-    if (profError || !profData) { window.location.href = '/auth.html'; return; }
+    const { data: profData, error: profError } = await window.strakaDeadline(supabaseClient.from('profiles').select('*').eq('id', user.id).single(),15000,'Profile loading');
+    if (profError) throw profError;
+    if (!profData) throw new Error('Your profile could not be found. Please sign in again.');
     if (profData.role !== 'instructor' || !profData.onboarding_complete) { window.location.href = '/onboarding.html'; return; }
     
-    loadPendingRequests();
-    subscribeConnections();
 
     profile = profData;
-    const { data: instData } = await supabaseClient.from('instructor_profiles').select('*').eq('id', user.id).maybeSingle();
+    if(typeof window.resolveInstructorAvatar==='function'){
+      try{profile=await window.strakaDeadline(window.resolveInstructorAvatar(user,profData),5000,'Profile photo');}
+      catch(e){console.warn('Profile photo sync delayed:',e);}
+    }
+    let instData=null;
+    try{
+      const result=await window.strakaDeadline(supabaseClient.from('instructor_profiles').select('*').eq('id',user.id).maybeSingle(),8000,'Instructor profile');
+      instData=result.data;
+    }catch(e){console.warn('Instructor profile loading delayed:',e);}
     instructorProfile = instData || {};
     
     S.instructor = {
-      name: profile.full_name || user.email.split('@')[0],
+      name: profile.full_name || user.email?.split('@')[0] || 'Instructor',
       handle: profile.username || 'coach',
       specs: profile.preferred_channel ? [profile.preferred_channel] : ['Fitness'],
       bio: instructorProfile.bio || 'Professional Coach & Fitness Trainer',
@@ -1473,27 +1447,33 @@ async function initConsole() {
       socials: [{ label: 'Location', handle: profile.location || 'Remote' }, { label: 'Channel', handle: profile.preferred_channel || 'Direct' }]
     };
     
-    await loadAllDashboardData();
     bindGlobalEvents();
-    setupRealtimeSubscriptions();
+    renderAll();
+    await loadAllDashboardData();
+    try{setupRealtimeSubscriptions();}catch(e){console.warn('Realtime unavailable:',e);}
     // Phase 4: Auto check-in engine
     tick();
     setInterval(tick, 60000);
   } catch (err) {
     console.error('Initialization error:', err);
-    toast('Error initializing dashboard', 'warn');
+    hideBoot();
+    window.showDashboardStatus('Dashboard could not start. '+(err.message||'Check your connection and retry.'));
   }
 }
 
 async function loadAllDashboardData() {
   setBoot('Loading workspace…');
-  await loadServices();
-  await loadClients();
-  await loadSubscriptions();
-  await loadSessions();
-  if(typeof reconcileCompletedFromSessions==='function') reconcileCompletedFromSessions();
-  setBoot('Rendering…');
-  try { renderAll(); } catch(e) { console.error(e); hideBoot(); }
+  const failed=[];
+  async function load(label,fn){
+    try{await window.strakaDeadline(fn(),12000,label);}
+    catch(e){failed.push(label);console.warn(label,e);}
+  }
+  await Promise.all([load('Services',loadServices),load('Clients',loadClients),
+    load('Subscriptions',loadSubscriptions),load('Connection requests',loadPendingRequests)]);
+  await load('Sessions',loadSessions);
+  reconcileCompletedFromSessions();
+  const rendered=renderAll();
+  if(failed.length||!rendered)window.showDashboardStatus('Some dashboard information could not load. Please retry.');
 }
 function reconcileCompletedFromSessions(){
   if(!S.subs) return;
@@ -1506,6 +1486,36 @@ function reconcileCompletedFromSessions(){
 }
 
 /* ---------------- 2. DATA LAYER ---------------- */
+async function loadPendingRequests() {
+  if(!currentUser)return;
+  const {data:rows,error}=await supabaseClient.from('instructor_clients')
+    .select('id,client_id,connected_at').eq('instructor_id',currentUser.id).eq('status','pending');
+  if(error){console.warn('Could not load connection requests:',error.message);S.pendingConnections=[];return;}
+  const ids=(rows||[]).map(r=>r.client_id);
+  let names=new Map();
+  if(ids.length){
+    const r=await supabaseClient.from('profiles').select('id,full_name,username').in('id',ids);
+    if(!r.error)names=new Map((r.data||[]).map(p=>[p.id,p.full_name||p.username]));
+  }
+  S.pendingConnections=(rows||[]).map(r=>({...r,name:names.get(r.client_id)||'Client'}));
+}
+function renderPendingRequests(){
+  const el=document.getElementById('connWrap');if(!el)return;
+  const rows=S.pendingConnections||[];
+  el.innerHTML=rows.length?rows.map(r=>`<div class="pendRow">
+    <div class="who"><b>${esc(r.name)}</b><small>Connection request</small></div>
+    <button class="btn btn-pine btn-sm" data-act="connectionDecision" data-id="${esc(r.id)}" data-status="active">Accept</button>
+    <button class="btn btn-ghost btn-sm" data-act="connectionDecision" data-id="${esc(r.id)}" data-status="ended">Decline</button>
+  </div>`).join(''):'<p class="mSub" style="padding:14px">No pending connection requests.</p>';
+}
+async function decideConnection(id,status){
+  if(!currentUser||!['active','ended'].includes(status))return;
+  const {data,error}=await supabaseClient.from('instructor_clients').update({status,updated_at:new Date().toISOString()})
+    .eq('id',id).eq('instructor_id',currentUser.id).eq('status','pending').select('id').maybeSingle();
+  if(error||!data){toast('Could not update request: '+(error?.message||'Request unavailable'),'warn');return;}
+  await Promise.all([loadClients(),loadPendingRequests()]);renderAll();toast('Connection request updated','ok');
+}
+
 async function loadServices() {
   const { data, error } = await supabaseClient.from('services').select('*').eq('instructor_id', currentUser.id).order('created_at', { ascending: false });
   if (!error) {
@@ -1654,10 +1664,11 @@ async function loadSessions() {
 function setupRealtimeSubscriptions() {
   if (!currentUser || realtimeChannel) return;
   realtimeChannel = supabaseClient.channel('instructor-console-changes')
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${currentUser.id}` }, p => { if(p.new && Object.prototype.hasOwnProperty.call(p.new,'avatar_url')) window.syncInstructorAvatar(p.new.avatar_url); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'services', filter: `instructor_id=eq.${currentUser.id}` }, () => { loadServices().then(renderAll); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'subscriptions', filter: `instructor_id=eq.${currentUser.id}` }, () => { loadSubscriptions().then(() => loadSessions().then(renderAll)); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'sessions', filter: `instructor_id=eq.${currentUser.id}` }, () => { loadSessions().then(renderAll); })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'instructor_clients', filter: `instructor_id=eq.${currentUser.id}` }, () => { loadClients().then(renderAll); })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'instructor_clients', filter: `instructor_id=eq.${currentUser.id}` }, () => { Promise.all([loadClients(),loadPendingRequests().catch(e=>console.warn('Connection requests unavailable:',e))]).then(renderAll); })
     .subscribe();
 }
 
@@ -1711,48 +1722,50 @@ function setBoot(msg) { const el = $('#bootMsg'); if(el) el.textContent = msg; }
 function hideBoot() { const b = $('#loader'); if(!b) return; b.classList.add('hidden'); setTimeout(() => { try{b.remove();}catch(e){} }, 700); }
 
 function renderAll() {
-  try {
-    renderMast(); renderBoard(); renderPending(); renderServices(); renderClients(); renderBell();
-    if (typeof renderCelsiorCard === 'function') renderCelsiorCard();
-    if (view.page === 'detail') renderDetail();
-    if (ui.firstPaint) {
-      ui.firstPaint = false;
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
-      $$('.reveal').forEach(el => io.observe(el));
-    }
-  } catch(err) { console.error('renderAll fatal', err); } finally { hideBoot(); }
+  const failures=[];
+  const renderers=[renderMast,renderBoard,renderPending,renderServices,renderClients,renderPendingRequests,renderBell,renderCelsiorCard];
+  if(view.page==='detail')renderers.push(renderDetail);
+  for(const render of renderers){
+    try{render();}catch(err){failures.push(render.name);console.error('Dashboard render failed:',render.name,err);}
+  }
+  ui.firstPaint=false;
+  hideBoot();
+  if(failures.length)window.showDashboardStatus('Some dashboard cards could not display. Please retry.');
+  return failures.length===0;
+}
+
+function dashboardGreeting() {
+  const hour=new Date().getHours();
+  return hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
 }
 
 function renderMast() {
-  const I = S.instructor;
-  const avaHTML = I.avatar_url ? `<img src="${esc(I.avatar_url)}" alt="Avatar">` : esc(initials(I.name));
-  $('#tbAva').innerHTML = avaHTML;
-  $('#mastContent').innerHTML = `
+  const I=S.instructor;
+  const avaHTML=I.avatar_url ? `<img src="${esc(I.avatar_url)}" alt="Avatar">` : esc(initials(I.name));
+  $('#tbAva').innerHTML=avaHTML;
+  $('#mastContent').innerHTML=`
     <div class="mastId">
-      <div class="avaWrap"><div class="ava">${avaHTML}</div><button class="avaEdit" data-act="editProfile" title="Edit profile">${icoPencil}</button></div>
+      <div class="avaWrap"><div class="ava">${avaHTML}</div><button class="avaEdit" data-act="editProfile" aria-label="Edit profile">${icoPencil}</button></div>
       <div class="mastName">
+        <div class="mastGreeting" id="dashGreet">${dashboardGreeting()}</div>
         <h1>${esc(I.name)}</h1>
-        <div class="handleRow"><span class="handle">@${esc(I.handle)}</span>${I.specs.map(s => `<span class="specTag">${esc(s)}</span>`).join('')}</div>
+        <div class="handleRow"><span class="handle">@${esc(I.handle)}</span>${I.specs.map(v=>`<span class="specTag">${esc(v)}</span>`).join('')}</div>
         <p class="mastBio">${esc(I.bio)}</p>
-        <div class="mastLinks">
-          <span class="linkChip copyable" data-act="copy" data-copy="https://${esc(I.profileUrl)}" title="Copy profile link">${icoLink}&nbsp;${esc(I.profileUrl)}</span>
-          ${I.socials.map(s => `<span class="linkChip">${esc(s.label)} · ${esc(s.handle)}</span>`).join('')}
-        </div>
+        <div class="mastLinks"><span class="linkChip">${esc(profile.location||'Remote')}</span></div>
       </div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-end">
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:stretch">
       <div class="mastActions">
-        <button class="btn btn-outlineLight" data-act="shareProfile">${icoLink} Share Profile</button>
-        <button class="btn btn-gold" data-act="referInstructor">Refer Instructor</button>
-        <button class="btn btn-light" data-act="connectClient" style="width:100%">Connect Client</button>
+        <button class="btn btn-outlineLight" data-act="shareProfile">${icoLink} Share</button>
+        <button class="btn btn-gold" data-act="connectClient">Connect client</button>
       </div>
       <div class="mastStats">
-        <div class="mastStat"><b class="mono" data-count="${totalConfirmed()}">0</b><span>Sessions confirmed</span></div>
+        <div class="mastStat"><b class="mono" data-count="${totalConfirmed()}">0</b><span>Sessions</span></div>
         <div class="mastStat"><b class="mono" data-count="${S.clients.length}">0</b><span>Clients</span></div>
-        <div class="mastStat"><b class="mono" data-count="${S.services.filter(s => !s.archived).length}">0</b><span>Live services</span></div>
+        <div class="mastStat"><b class="mono" data-count="${S.services.filter(s=>!s.archived).length}">0</b><span>Services</span></div>
       </div>
     </div>`;
-  $$('#mastContent [data-count]').forEach(el => countUp(el, +el.dataset.count));
+  $$('#mastContent [data-count]').forEach(el=>countUp(el,+el.dataset.count));
 }
 
 function countUp(el, target) {
@@ -1838,40 +1851,12 @@ const __svcQuote = s => {
 };
 
 function svcCardHTML(s, arch = false) {
-  const img = __svcImg(s.name);
-  const fmt = s.visibility === 'public' ? 'Private / Group' : 'Invite only';
-  return `<article class="svcCard ${arch ? 'archived' : ''}">
-    <div class="svcBanner ph g${__svcHash(s.name) % 6}${img ? ' hasImg' : ''}">
-      ${img ? `<img src="${esc(img)}" alt="">` : ''}
-      <span class="svcTarget" aria-hidden="true"><i></i></span>
-      <div class="svcTopTools">
-        <div class="svcMenuWrap">
-          <button class="svcDots" data-act="svcMenu" aria-label="Service options">${icoDots}</button>
-          <div class="svcMenu">
-            <button data-act="svcEdit" data-id="${s.id}">✎&nbsp; Edit service</button>
-            ${arch ? `<button data-act="svcRestore" data-id="${s.id}">↺&nbsp; Restore</button>` : `<button class="danger" data-act="svcArchive" data-id="${s.id}">⌫&nbsp; Archive</button>`}
-          </div>
-        </div>
-      </div>
-      <div class="svcBannerTxt">
-        <span class="svcEyebrow">${arch ? 'Archived' : 'Current focus'}</span>
-        <h3>${esc(s.name)}</h3>
-        <p class="svcTagline">${esc(__svcTagline(s))}</p>
-      </div>
-    </div>
-    <div class="svcBodyX">
-      <div class="svcFacts">
-        <div><small>Duration</small><b>60–90 min</b></div>
-        <div><small>Level</small><b>All levels</b></div>
-        <div><small>Format</small><b>${fmt}</b></div>
-      </div>
-      <p class="svcQuote">“${esc(__svcQuote(s))}”<span class="svcQuoteBy">— ${arch ? 'Archived programme' : 'Straka programme note'}</span></p>
-      <div class="svcFoot">
-        <span class="svcRate">${s.rate ? money(s.rate) : 'Custom'}<em>${s.rate ? esc(s.unit) : ''}</em></span>
-        <span class="vis ${s.visibility}">${s.visibility === 'public' ? '● Public' : icoLock + ' Private'}</span>
-      </div>
-    </div>
-  </article>`;
+  const menu=`<div class="svcTopTools"><div class="svcMenuWrap">
+    <button class="svcDots" data-act="svcMenu" aria-label="Service options">${icoDots}</button>
+    <div class="svcMenu"><button data-act="svcEdit" data-id="${esc(s.id)}">Edit service</button>
+    <button class="${arch?'':'danger'}" data-act="${arch?'svcRestore':'svcArchive'}" data-id="${esc(s.id)}">${arch?'Restore':'Archive'}</button></div>
+  </div></div>`;
+  return StrakaServiceUI.card(s,{archived:arch,image:__svcImg(s.name),menu});
 }
 
 /* ---- Celsior-style public profile card (Profile page) ---- */
@@ -1905,20 +1890,15 @@ function renderCelsiorCard() {
       <div class="celBody">
         <div class="celAvaRow">
           <div class="ava celAva">${ava ? `<img src="${esc(ava)}" alt="">` : esc(ini)}</div>
-          <button class="celFollow" id="celFollowBtn" type="button">Follow</button>
+          <span class="celHandle">Public preview</span>
         </div>
-        <div class="celNameRow"><span class="celName">${esc(name)}</span><span class="celVerified" title="Verified instructor">${icoCheckS}</span></div>
+        <div class="celNameRow"><span class="celName">${esc(name)}</span></div>
         <div class="celHandle">@${esc(handle)} · Instructor on Straka</div>
-        <p class="celBio">${esc(profile.bio || I.bio || 'Add a short bio in Public details below — it is the first thing clients read.')}</p>
+        <p class="celBio">${esc((instructorProfile && instructorProfile.bio) || 'Add a short bio in Public details.')}</p>
         <div class="celStats">${stats.map(x => `<span class="celStat"><b>${x.n}</b><span>${x.l}</span></span>`).join('')}</div>
       </div>
     </div>`;
-  const fb = document.getElementById('celFollowBtn');
-  if (fb) fb.addEventListener('click', () => {
-    if (!share) return;
-    if (navigator.clipboard) navigator.clipboard.writeText(share).then(() => toast('Client invite link copied — this is how clients find & follow you', 'ok'), () => {});
-    else window.open(share, '_blank');
-  });
+
 }
 
 /* ---- Explore tab: client's-eye view ---- */
@@ -2004,1562 +1984,7 @@ function renderExploreView() {
   if (inp && !inp.dataset.xbound) { inp.dataset.xbound = '1'; inp.addEventListener('input', renderExploreServices); }
 }
 
-function svcPreview(id) {
-  const s = (S.services || []).find(x => String(x.id) === String(id));
-  if (!s) return;
-  const img = __svcImg(s.name);
-  const share = (typeof buildShareLink === 'function') ? buildShareLink() : '';
-  openModal(`
-    <header><h3>Client preview</h3><span class="secCount">what clients see</span></header>
-    <div class="mBody">
-      <div class="svcBanner ph g${__svcHash(s.name) % 6}${img ? ' hasImg' : ''}" style="border-radius:14px;position:relative;overflow:hidden">
-        ${img ? `<img src="${esc(img)}" alt="">` : ''}
-        <span class="svcTarget" aria-hidden="true"><i></i></span>
-        <div class="svcBannerTxt">
-          <span class="svcEyebrow">Current focus</span>
-          <h3>${esc(s.name)}</h3>
-          <p class="svcTagline">${esc(__svcTagline(s))}</p>
-        </div>
-      </div>
-      <div class="svcFacts">
-        <div><small>Duration</small><b>60–90 min</b></div>
-        <div><small>Level</small><b>All levels</b></div>
-        <div><small>Format</small><b>${s.visibility === 'public' ? 'Private / Group' : 'Invite only'}</b></div>
-      </div>
-      <p class="svcQuote" style="margin-top:4px">“${esc(__svcQuote(s))}”<span class="svcQuoteBy">— Straka programme note</span></p>
-      <div class="svcFoot" style="border-top:1px dashed var(--line2)">
-        <span class="svcRate">${s.rate ? money(s.rate) : 'Custom'}<em>${s.rate ? esc(s.unit) : ''}</em></span>
-        <span class="vis ${s.visibility}">${s.visibility === 'public' ? '● Public' : icoLock + ' Private'}</span>
-      </div>
-      <p style="font-size:12.5px;color:var(--mut);line-height:1.6">Clients reach this programme from your public profile. Booking and enquiries start with your invite link.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-gold" data-act="copy" data-copy="${esc(share)}">Copy client link</button>
-        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
-      </div>
-    </div>`, true);
-}
-
-document.addEventListener('click', e => {
-  const v = e.target.closest('[data-xview]');
-  if (v) { svcPreview(v.dataset.xview); return; }
-  const b = e.target.closest('[data-xbook]');
-  if (b) {
-    const share = (typeof buildShareLink === 'function') ? buildShareLink() : '';
-    if (share && navigator.clipboard) navigator.clipboard.writeText(share).then(() => toast('Client invite link copied — booking & enquiries start there', 'ok'), () => {});
-    else if (share) window.open(share, '_blank');
-  }
-});
-
-function meterHTML(sub) {
-  if(!S._lastCompleted) S._lastCompleted = {};
-  if(sub.completed > 0) S._lastCompleted[sub.id] = sub.completed;
-  const saved = S._lastCompleted[sub.id] || 0;
-  const t = sub.totalSessions, d = (typeof sub.completed === 'number' ? sub.completed : saved) || saved, pend = pendOf(sub) ? 1 : 0;
-  if (t <= 16) {
-    let c = ''; for (let i = 0; i < t; i++) c += `<i class="seg ${i < d ? 'done' : (i < d + pend ? 'pend' : '')}"></i>`;
-    return `<div class="segmeter">${c}</div>`;
-  }
-  return `<div class="bar"><i style="width:${pct(sub)}%"></i></div>`;
-}
-
-function cardActions(sub) {
-  if (sub.status === 'active') {
-    const p = pendOf(sub);
-    const main = p ? `<button class="btn btn-gold btn-sm" data-act="confirm" data-id="${sub.id}" data-sessid="${p.id || ''}">Confirm Session</button>` : `<button class="btn btn-pine btn-sm" data-act="checkin" data-id="${sub.id}">Check In</button>`;
-    return main + `<button class="btn btn-ghost btn-sm btn-view" data-act="view" data-id="${sub.id}" title="View full record">${icoEye} View</button>`;
-  }
-  if (sub.status === 'draft') return `<button class="btn btn-ghost btn-sm" data-act="activate" data-id="${sub.id}">Activate</button><button class="btn btn-ghost btn-sm btn-view" data-act="view" data-id="${sub.id}">${icoEye} View</button>`;
-  if (sub.status === 'paused') return `<button class="btn btn-ghost btn-sm" data-act="resume" data-id="${sub.id}">Resume</button><button class="btn btn-ghost btn-sm btn-view" data-act="view" data-id="${sub.id}">${icoEye} View</button>`;
-  const msg = sub.status === 'completed' ? 'Program finished' : sub.status === 'expired' ? 'Expired' : 'Cancelled';
-  return `<span class="nextMini">${msg}</span><span style="flex:1"></span><button class="btn btn-ghost btn-sm btn-view" data-act="view" data-id="${sub.id}">${icoEye} View</button>`;
-}
-
-function renderClients() {
-  const query = ($('#cliSearch')?.value || '').toLowerCase().trim();
-  const filters = ['all', 'active', 'paused', 'completed', 'expired', 'draft'];
-  $('#fChips').innerHTML = filters.map(f => `<button class="fChip ${ui.filter === f ? 'on' : ''}" onclick="ui.filter='${f}';renderClients()">${f.toUpperCase()}</button>`).join('');
-  
-  let filtered = S.subs.filter(sub => {
-    if (ui.filter !== 'all' && sub.status !== ui.filter) return false;
-    if (query) {
-      const cName = clientName(sub).toLowerCase();
-      const sName = serviceName(sub).toLowerCase();
-      return cName.includes(query) || sName.includes(query);
-    }
-    return true;
-  }).sort((a,b) => ({active:0,paused:1,draft:2,completed:3,expired:4,cancelled:5}[a.status] - {active:0,paused:1,draft:2,completed:3,expired:4,cancelled:5}[b.status]));
-  
-  $('#cliCount').textContent = filtered.length + ' subscriptions';
-  if (!filtered.length) {
-    $('#cliGrid').innerHTML = `<div class="panel empty" style="grid-column:1/-1">No client subscriptions matching the selected criteria.</div>`;
-    return;
-  }
-  
-  $('#cliGrid').innerHTML = filtered.map(sub => {
-    const pend = pendOf(sub);
-    const nextDate = nextScheduled(sub);
-    let mid = '';
-    if (pend) mid = `<div class="pendMini"><span class="pulseDot"></span>Session #${pad(pend.n)} checked in — needs confirmation</div>`;
-    else if (sub.status === 'active' && nextDate && nextDate !== todayISO()) mid = `<div class="nextMini">Next: ${DAY[new Date(nextDate+'T12:00:00').getDay()]} ${fmtShort(nextDate)} · ${sub.time}</div>`;
-    
-    return `
-    <article class="cliCard st-${sub.status}">
-      <div class="cliHead">
-        <span class="ava sm">${esc(initials(clientName(sub)))}</span>
-        <div class="cliWho"><h3>${esc(clientName(sub))}</h3><p>${esc(serviceName(sub))} · ${sub.totalSessions} sessions</p></div>
-        <span class="chip st-${sub.status}">${sub.status}</span>
-      </div>
-      <div>${meterHTML(sub)}
-        <div class="cliNums"><b>${sub.completed} / ${sub.totalSessions} sessions</b><span class="pct">${pct(sub)}%</span></div>
-      </div>
-      ${mid}
-      <div class="cliActions">${cardActions(sub)}</div>
-    </article>`;
-  }).join('');
-}
-
-function renderBell() {
-  const pList = pendingList();
-  const count = pList.length;
-  const badge = $('#bellBadge');
-  if (count > 0) { badge.textContent = count; badge.hidden = false; badge.classList.add('shake'); } 
-  else { badge.hidden = true; }
-  
-  $('#bellDD').innerHTML = `
-    <h4>Notifications & Pending</h4>
-    ${pList.length ? pList.map(({ sub, p }) => `
-      <div class="bellItem">
-        <span class="dot"></span>
-        <div class="txt"><b>${esc(clientName(sub))}</b> checked in<small>${esc(serviceName(sub))} · #${pad(p.n)}</small></div>
-        <button class="btn btn-gold btn-sm" onclick="openConfirm('${sub.id}', '${p.id || ''}')">Confirm</button>
-      </div>`).join('') : '<div class="bellItem"><span class="txt">All pending actions resolved!</span></div>'}
-    <h4>Recent activity</h4>
-    <ul class="bellAct">${S.activity.slice(0,6).map(a => `<li>${esc(a.text)}</li>`).join('')}</ul>`;
-}
-
-/* ============ CONNECTION REQUESTS ============ */
-async function loadPendingRequests(){
-  const { data: reqs, error } = await supabaseClient
-    .from('instructor_clients')
-    .select('id, client_id, updated_at')
-    .eq('instructor_id', currentUser.id)
-    .eq('status', 'pending')
-    .order('updated_at', { ascending: true });
-
-  if (error){ console.warn('pending requests:', error.message); return; }
-  S.pendingConnections = reqs || [];
-  if (!reqs.length){ renderPendingRequests([]); return; }
-
-  // Second query avoids PostgREST embed issues (no FK-name assumptions)
-  const { data: profs } = await supabaseClient
-    .from('profiles')
-    .select('id, full_name, username, avatar_url')
-    .in('id', reqs.map(r => r.client_id));
-
-  const byId = Object.fromEntries((profs || []).map(p => [p.id, p]));
-  renderPendingRequests(reqs.map(r => ({ ...r, client: byId[r.client_id] || {} })));
-}
-
-function renderPendingRequests(list){
-  const wrap = document.getElementById('connWrap');
-  if (!wrap) return;
-  if (!list.length){ wrap.innerHTML = ''; updateBellBadge(); return; }
-
-  wrap.innerHTML = `
-  <div class="pendingPanel">
-    <header>
-      <h3>Connection Requests</h3>
-      <span class="mono">${list.length} pending</span>
-    </header>
-    ${list.map(r => {
-      const c = r.client || {};
-      const name = c.full_name || c.username || 'New client';
-      return `
-      <div class="pendRow">
-        <span class="psn">${esc(initials(name))}</span>
-        <span class="who"><b>${esc(name)}</b><small>${c.username ? '@'+esc(c.username) : 'wants to connect with you'}</small></span>
-        <button class="btn btn-pine btn-sm" data-accept="${r.id}">Accept</button>
-        <button class="btn btn-ghost btn-sm" data-decline="${r.id}">Decline</button>
-      </div>`;
-    }).join('')}
-  </div>`;
-  updateBellBadge();
-}
-
-function updateBellBadge(){
-  const b = document.getElementById('bellBadge');
-  if (!b) return;
-  const n = (S.pendingConnections || []).length;
-  b.hidden = n === 0;
-  b.textContent = n;
-}
-
-// Accept / Decline — event delegation survives re-renders
-document.addEventListener('click', async (e) => {
-  const acc = e.target.closest('[data-accept]');
-  const dec = e.target.closest('[data-decline]');
-  if (!acc && !dec) return;
-  const btn = acc || dec;
-  const id = btn.dataset.accept || btn.dataset.decline;
-  const accept = !!acc;
-  btn.disabled = true;
-
-  const { error } = await supabaseClient.rpc('respond_connection_request', {
-    p_request_id: id, p_accept: accept
-  });
-
-  if (error){ btn.disabled = false; toast('Failed: ' + error.message, 'warn'); return; }
-  toast(accept ? 'Client connected 🎉' : 'Request declined', accept ? 'ok' : 'warn');
-  loadPendingRequests();
-  if (typeof renderClients === 'function') renderClients();
-});
-
-// New requests appear without a page refresh
-function subscribeConnections(){
-  if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
-  realtimeChannel = supabaseClient
-    .channel('instructor-clients-' + currentUser.id)
-    .on('postgres_changes',
-      { event: '*', schema: 'public', table: 'instructor_clients',
-        filter: 'instructor_id=eq.' + currentUser.id },
-      () => loadPendingRequests())
-    .subscribe();
-}
-
-/* ---------------- 6. DETAIL VIEW RENDERERS ---------------- */
-function ringHTML(sub) {
-  // Prevent flash-to-zero: keep last known completed in memory
-  if(!S._lastCompleted) S._lastCompleted = {};
-  if(sub.completed > 0) S._lastCompleted[sub.id] = sub.completed;
-  const savedDone = S._lastCompleted[sub.id] || 0;
-  const done = (typeof sub.completed === 'number' ? sub.completed : savedDone) || savedDone || 0;
-  const total = Math.max(sub.totalSessions || 1, 1);
-  const pendN = pendOf(sub) ? Math.min(1, total - done) : 0;
-  const R = 84, C = 2 * Math.PI * R;
-  const fD = done / total, fP = pendN / total;
-  let ticks = '';
-  for (let i = 0; i < Math.min(total, 40); i++) {
-    const a = (i / total) * 2 * Math.PI - Math.PI / 2;
-    ticks += `<line x1="${100 + Math.cos(a) * 70}" y1="${100 + Math.sin(a) * 70}" x2="${100 + Math.cos(a) * 76}" y2="${100 + Math.sin(a) * 76}" stroke="${i < done ? '#0E3B2E' : (i < done + pendN ? '#EFA51C' : 'rgba(19,40,31,.18)')}" stroke-width="2.6" stroke-linecap="round"/>`;
-  }
-  return `<div class="ringWrap">
-    <svg viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(19,40,31,.1)" stroke-width="11"/>
-      <circle class="arcPend" cx="100" cy="100" r="${R}" fill="none" stroke="#EFA51C" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-t="${C * (1 - fP)}" transform="rotate(${-90 + 360 * fD} 100 100)"/>
-      <circle class="arcDone" cx="100" cy="100" r="${R}" fill="none" stroke="#0E3B2E" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-t="${C * (1 - fD)}" transform="rotate(-90 100 100)"/>
-      ${ticks}
-    </svg>
-    <div class="ringCenter">
-      <span class="pc">${pct(sub)}%</span>
-      <span class="of">${done} of ${sub.totalSessions} sessions</span>
-      ${sub.totalSessions - done > 0 ? `<span class="rem">${sub.totalSessions - done} remaining</span>` : ''}
-    </div>
-  </div>
-  <div class="ringLegend">
-    <span><i style="background:var(--pine)"></i>Completed ${done}</span>
-    ${pendN ? `<span><i style="background:var(--gold)"></i>In session</span>` : ''}
-    <span><i style="background:rgba(19,40,31,.18)"></i>Remaining ${sub.totalSessions - done - pendN}</span>
-  </div>`;
-}
-
-function sessionRows(sub) {
-  const list = [...(sub.sessions || [])]
-    .sort((a, b) => b.n - a.n);
-
-  if (!list.length) {
-    return `
-      <p class="empty">
-        No sessions recorded yet.
-      </p>
-    `;
-  }
-
-  return list.map(se => {
-
-    const scheduled =
-      se.status === 'scheduled';
-
-    const pending =
-      se.status === 'checked_in';
-
-    const completed =
-      se.status === 'completed';
-
-    const open =
-      ui.pendOpen === `${sub.id}:${se.n}` ||
-      (
-        pending &&
-        ui.pendOpen === null &&
-        list[0] === se
-      );
-
-    let statusLabel = 'Scheduled';
-
-    if (pending) {
-      statusLabel = 'Awaiting confirmation';
-    } else if (completed) {
-      statusLabel = 'Completed';
-    }
-
-    const icon =
-      scheduled
-        ? '○'
-        : pending
-          ? '●'
-          : icoCheck;
-
-    const iconClass =
-      pending
-        ? 'pend'
-        : completed
-          ? 'done'
-          : '';
-
-    return `
-      <div
-        class="acc ${open ? 'open' : ''}"
-        data-key="${sub.id}:${se.n}"
-      >
-
-        <button
-          class="accHead"
-          data-act="acc"
-        >
-
-          <span class="accIcon ${iconClass}">
-            ${icon}
-          </span>
-
-          <span class="accT">
-
-            <b>
-              Session ${pad(se.n)}
-            </b>
-
-            <small>
-              ${se.scheduledAt
-                ? new Date(se.scheduledAt)
-                    .toLocaleDateString(
-                      'en-US',
-                      {
-                        month: 'short',
-                        day: 'numeric'
-                      }
-                    )
-                : fmtShort(se.date)
-              }
-
-              · ${statusLabel}
-
-              ${se.auto
-                ? ' · auto check-in'
-                : ''
-              }
-            </small>
-
-          </span>
-
-          <span class="accBy">
-            ${completed
-              ? 'Completed'
-              : pending
-                ? 'In session'
-                : 'Scheduled'
-            }
-          </span>
-
-          ${icoChev}
-
-        </button>
-
-        <div class="accBody">
-          <div class="accInner">
-            <div class="tline">
-
-              <div class="tStep ${scheduled ? 'empty' : ''}">
-                Scheduled
-                <span class="mono">
-                  ${
-                    se.scheduledAt
-                      ? fmtTime(se.scheduledAt)
-                      : '—'
-                  }
-                </span>
-              </div>
-
-              <div class="tStep ${pending || completed ? 'gold' : 'empty'}">
-                Checked in
-                <span class="mono">
-                  ${
-                    se.checkinAt
-                      ? fmtTime(se.checkinAt)
-                        + (
-                          se.auto
-                            ? ' · auto'
-                            : ''
-                        )
-                      : '—'
-                  }
-                </span>
-              </div>
-
-              <div class="tStep ${pending || completed ? 'gold' : 'empty'}">
-                Session started
-                <span class="mono">
-                  ${
-                    se.startedAt
-                      ? fmtTime(se.startedAt)
-                      : '—'
-                  }
-                </span>
-              </div>
-
-              ${
-                pending
-                  ? `
-                    <div class="tStep empty">
-                      Awaiting confirmation…
-                    </div>
-                  `
-                  : completed
-                    ? `
-                      <div class="tStep">
-                        Session completed
-                        <span class="mono">
-                          ${
-                            se.completedAt
-                              ? fmtTime(se.completedAt)
-                              : '✓'
-                          }
-                        </span>
-                      </div>
-                    `
-                    : ''
-              }
-
-              ${
-                se.notes
-                  ? `
-                    <div class="sessNote">
-                      ${esc(se.notes)}
-                    </div>
-                  `
-                  : ''
-              }
-
-            </div>
-          </div>
-        </div>
-
-      </div>
-    `;
-  }).join('');
-}
-
-function statusTools(sub) {
-  const b = (act, cls, txt) =>
-    `<button class="btn ${cls} btn-sm" data-act="${act}" data-id="${sub.id}">${txt}</button>`;
-
-  const editBtn =
-    b('editSub', 'btn-ghost', '✎ Edit assignment');
-
-  switch (sub.status) {
-    case 'active':
-      return editBtn +
-        b('pause', 'btn-ghost', '⏸ Pause') +
-        b('completeSub', 'btn-ghost', '✓ Mark Completed') +
-        b('cancelSub', 'btn-danger', '✕ Cancel');
-
-    case 'paused':
-      return editBtn +
-        b('resume', 'btn-pine', '▶ Resume subscription');
-
-    case 'draft':
-      return editBtn +
-        b('activate', 'btn-pine', '▶ Activate subscription');
-
-    default:
-      return editBtn +
-        b('reactivate', 'btn-ghost', '↺ Re-activate');
-  }
-}
-
-function openDetail(subId) {
-  view.page = 'detail'; view.subId = subId;
-  $('#view-dash').hidden = true; $('#view-detail').hidden = false;
-  renderDetail(); window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function showDash() {
-  view.page = 'dash'; view.subId = null;
-  $('#view-detail').hidden = true; $('#view-dash').hidden = false;
-  renderAll();
-}
-
-function renderDetail() {
-  const sub = getSub(view.subId);
-  if (!sub) { showDash(); return; }
-  const cl = getClient(sub.clientId);
-  const sv = getService(sub.serviceId);
-  const p = pendOf(sub);
-  const nx = nextScheduled(sub);
-  
-let actionHTML = '';
-
-if (sub.status === 'active') {
-
-  const pendingSession = pendOf(sub);
-
-  const todaySession =
-    (sub.sessions || []).find(
-      s =>
-        s.date === todayISO() &&
-        s.status === 'scheduled'
-    );
-
-  if (pendingSession) {
-
-    actionHTML = `
-      <button
-        class="btn btn-gold"
-        data-act="confirm"
-        data-id="${sub.id}"
-        data-sessid="${pendingSession.id}"
-      >
-        Confirm Session #${pad(pendingSession.n)} — Completed
-      </button>
-
-      <span class="hint">
-        Checked in ${fmtTime(pendingSession.checkinAt)}
-        · started ${fmtTime(pendingSession.startedAt)}
-      </span>
-    `;
-
-  } else if (todaySession) {
-
-    actionHTML = `
-      <button
-        class="btn btn-pine"
-        data-act="checkin"
-        data-id="${sub.id}"
-      >
-        Check In — Session #${pad(todaySession.n)}
-      </button>
-
-      <span class="hint">
-        Scheduled today · ${sub.time}
-      </span>
-    `;
-
-  } else {
-
-    actionHTML = `
-      <button
-        class="btn btn-pine"
-        data-act="checkin"
-        data-id="${sub.id}"
-      >
-        Check In — Ad-hoc Session
-      </button>
-
-      <span class="hint">
-        ${nx
-          ? 'Next scheduled: '
-            + DAY[
-              new Date(
-                nx + 'T12:00:00'
-              ).getDay()
-            ]
-            + ' '
-            + fmtShort(nx)
-            + ' · '
-            + sub.time
-          : 'No upcoming scheduled session'
-        }
-      </span>
-    `;
-  }
-
-} else {
-
-  actionHTML = `
-    <span
-      class="hint"
-      style="margin-left:0"
-    >
-      This subscription is
-      <b>${esc(sub.status)}</b>
-      — manage it below.
-    </span>
-  `;
-}
-
-  $('#view-detail').innerHTML = `
-    <div class="detail ${view.clientView ? 'as-client' : ''}">
-      <button class="backLink" data-act="back">${icoBack} Back to dashboard</button>
-      <div class="dHead">
-        <span class="ava xl" style="background:radial-gradient(circle at 30% 25%,#F7C766,var(--gold) 55%,var(--gold2));color:#3A2503">${esc(initials(cl?.name || 'Client'))}</span>
-        <div>
-          <h1>${esc(cl?.name || 'Client').toUpperCase()}</h1>
-          <div class="dSub">${esc(sv?.name || 'Service')} · ${esc(sub.type)} · <span class="mono">${esc(cl?.phone || '—')}</span></div>
-        </div>
-        <div class="dHeadRight">
-          <span class="chip st-${sub.status}" style="font-size:11.5px;padding:7px 13px">${sub.status}</span>
-          <button class="btn btn-ghost btn-sm" data-act="clientView">${icoEye} ${view.clientView ? 'Instructor view' : 'Preview as client'}</button>
-          <button class="btn btn-ghost btn-sm staff-only" data-act="shareSub">🔗 Share</button>
-        </div>
-      </div>
-      <div class="clientBanner">👁 &nbsp;Client preview — this is the shared tracking page exactly as <b>${esc(firstName(cl?.name || 'Client'))}</b> sees it.</div>
-      <div class="dActionBar staff-only">${actionHTML}</div>
-      <div class="dGrid">
-        <div>
-          <div class="panel"><div class="panelTitle">Session Progress</div>${ringHTML(sub)}</div>
-          <div class="panel">
-            <div class="panelTitle">Subscription</div>
-            <div class="factRow"><span>Started</span><b>${fmtDate(sub.startDate)}</b></div>
-            <div class="factRow"><span>Expires</span><b>${fmtDate(sub.endDate)}</b></div>
-            <div class="factRow"><span>Rate</span><b class="mono">${sub.rate ? money(sub.rate) + ' / ' + esc((sv?.unit || '/ session').replace('/ ', '')) : 'Custom'}</b></div>
-            <div class="factRow"><span>Schedule</span><b>${(sub.schedule || []).join(' · ')}${sub.time ? ' · ' + sub.time : ''}</b></div>
-            <div class="factRow"><span>Payment status</span><b><span class="payChip ${sub.paymentStatus}">${sub.paymentStatus}</span></b></div>
-            <div class="factRow staff-only"><span>Auto check-in</span><b>${sub.auto ? 'On — scheduled days' : 'Off'}</b></div>
-          </div>
-          <div class="panel staff-only">
-            <div class="panelTitle">Manage Status</div>
-            <p style="font-size:12px;color:var(--mut);margin-bottom:10px">Draft → Active → Paused → Completed → Expired → Cancelled. Pausing freezes the clock and extends the end date on resume.</p>
-            <div class="statusTools">${statusTools(sub)}</div>
-            ${sub.status === 'paused' ? `<p style="font-size:12px;color:var(--gold-ink);margin-top:10px">Paused ${fmtDate(sub.pausedAt || sub.paused_at)} — time will be added back on resume.</p>` : ''}
-          </div>
-          <div class="panel staff-only">
-            <div class="panelTitle">Payment History</div>
-            ${(sub.payments || []).length ? (sub.payments).map(p => `<div class="payRow"><span class="payChip ${p.status}">${p.status}</span><span>${fmtShort(p.date)} · ${esc(p.method)}</span><span class="amt">${money(p.amount)}</span></div>`).join('') : '<p class="empty">No payment records.</p>'}
-          </div>
-        </div>
-        <div>
-          <div class="panel"><div class="panelTitle">Session History <span style="margin-left:auto;text-transform:none;letter-spacing:0">${(sub.sessions || []).length} logged</span></div>${sessionRows(sub)}</div>
-          <div class="panel staff-only">
-            <div class="panelTitle">Notes</div>
-            ${(sub.notes || []).length ? (sub.notes).map(n => `<div class="noteItem">${esc(n.text)}<small>${fmtDate(n.date)}</small></div>`).join('') : '<p class="empty">No notes yet.</p>'}
-            <form class="noteForm" onsubmit="addNote(event, '${sub.id}')">
-              <textarea name="note" rows="2" placeholder="Add a note about ${esc(firstName(cl?.name || 'Client'))}…" required></textarea>
-              <button class="btn btn-pine btn-sm" style="align-self:flex-end">Add note</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>`;
-    
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    $$('#view-detail .arcDone, #view-detail .arcPend').forEach(a => a.style.strokeDashoffset = a.dataset.t);
-  }));
-}
-
-/* ---------------- 7. ACTIONS & DATABASE MUTATIONS ---------------- */
-async function checkIn(subId) {
-  const sub = getSub(subId);
-
-  if (!sub || sub.status !== 'active') {
-    return toast(
-      'Subscription must be active to check in.',
-      'warn'
-    );
-  }
-
-  /*
-   * Do not allow another check-in while one
-   * is waiting for confirmation.
-   */
-  const pending = pendOf(sub);
-
-  if (pending) {
-    return toast(
-      `Session #${pad(pending.n)} is already awaiting confirmation.`,
-      'warn'
-    );
-  }
-
-  /*
-   * The subscription has a fixed number of sessions.
-   *
-   * completed_sessions tells us how many have already
-   * been consumed.
-   *
-   * The next session in the package is therefore:
-   *
-   * completed + 1
-   */
-  const completedCount =
-    Number(sub.completed || 0);
-
-  const totalSessions =
-    Number(sub.totalSessions || 0);
-
-  if (completedCount >= totalSessions) {
-    return toast(
-      'All sessions in this subscription have been completed.',
-      'warn'
-    );
-  }
-
-  const nextPackageNumber =
-    completedCount + 1;
-
-  const today =
-    todayISO();
-
-  /*
-   * First look for the package session that is
-   * scheduled for today.
-   *
-   * This is the normal path.
-   */
-  let session =
-    (sub.sessions || []).find(
-      s =>
-        s.n === nextPackageNumber &&
-        s.date === today &&
-        s.status === 'scheduled'
-    );
-
-  /*
-   * If today's scheduled session exists,
-   * CHECK IN THAT EXISTING ROW.
-   *
-   * Never INSERT another session.
-   */
-  if (session) {
-    const checkinAt =
-      new Date().toISOString();
-
-    const {
-      error
-    } = await supabaseClient
-      .from('sessions')
-      .update({
-        status: 'checked_in',
-
-        checkin_at:
-          checkinAt,
-
-        started_at:
-          checkinAt,
-
-        auto_checkin:
-          false,
-
-        updated_at:
-          checkinAt
-      })
-      .eq('id', session.id)
-      .eq('subscription_id', subId)
-      .eq('status', 'scheduled');
-
-    if (error) {
-      console.error(
-        'checkIn scheduled session:',
-        error
-      );
-
-      toast(
-        `Failed to check in: ${error.message}`,
-        'warn'
-      );
-
-      return;
-    }
-
-    toast(
-      `✓ ${firstName(clientName(sub))} checked in — session #${pad(session.n)} started.`,
-      'ok'
-    );
-
-    await loadAllDashboardData();
-
-    return;
-  }
-
-  /*
-   * There is no scheduled session today.
-   *
-   * Instead of creating session 9, 10, 11, etc.,
-   * find the next UNUSED scheduled session in the
-   * subscription package.
-   */
-  session =
-    (sub.sessions || [])
-      .filter(
-        s =>
-          s.status === 'scheduled' &&
-          Number(s.n) <= totalSessions
-      )
-      .sort(
-        (a, b) =>
-          Number(a.n) - Number(b.n)
-      )[0];
-
-  /*
-   * If we have a scheduled package session,
-   * use that existing row.
-   *
-   * This means the session still belongs to the
-   * original 8-session package.
-   */
-  if (session) {
-    const checkinAt =
-      new Date().toISOString();
-
-    const {
-      error
-    } = await supabaseClient
-      .from('sessions')
-      .update({
-        status: 'checked_in',
-
-        checkin_at:
-          checkinAt,
-
-        started_at:
-          checkinAt,
-
-        auto_checkin:
-          false,
-
-        updated_at:
-          checkinAt
-      })
-      .eq('id', session.id)
-      .eq('subscription_id', subId)
-      .eq('status', 'scheduled');
-
-    if (error) {
-      console.error(
-        'checkIn package session:',
-        error
-      );
-
-      toast(
-        `Failed to check in: ${error.message}`,
-        'warn'
-      );
-
-      return;
-    }
-
-    toast(
-      `✓ ${firstName(clientName(sub))} checked in — session #${pad(session.n)} started.`,
-      'ok'
-    );
-
-    await loadAllDashboardData();
-
-    return;
-  }
-
-  /*
-   * There is no unused scheduled session left.
-   *
-   * DO NOT create session 9+ automatically.
-   */
-  toast(
-    'No remaining session is available in this subscription.',
-    'warn'
-  );
-}
-
-function openConfirm(subId, sessionId) {
-  const sub = getSub(subId);
-
-  if (!sub) {
-    toast('Subscription not found.', 'warn');
-    return;
-  }
-
-  const se =
-    (sub.sessions || []).find(
-      x => x.id === sessionId
-    );
-
-  if (!se) {
-    toast(
-      'Session could not be found.',
-      'warn'
-    );
-    return;
-  }
-
-  if (se.status !== 'checked_in') {
-    toast(
-      'This session is not awaiting confirmation.',
-      'warn'
-    );
-    return;
-  }
-
-  const currentCompleted =
-    Number(sub.completed || 0);
-
-  const total =
-    Number(sub.totalSessions || 0);
-
-  const previewCompleted =
-    Math.min(
-      currentCompleted + 1,
-      total
-    );
-
-  const percentage =
-    total > 0
-      ? Math.round(
-          (previewCompleted / total) * 100
-        )
-      : 0;
-
-  openModal(`
-    <header>
-      <h3>Confirm Session #${pad(se.n)}</h3>
-
-      <button
-        class="iconBtn"
-        onclick="closeModal()"
-      >
-        ✕
-      </button>
-    </header>
-
-    <p class="mSub">
-      ${esc(clientName(sub))}
-      ·
-      ${esc(serviceName(sub))}
-      ·
-      ${fmtDate(se.date)}
-    </p>
-
-    <div class="mBody">
-
-      <div class="cfCard">
-
-        <div class="tStep gold">
-          Checked in
-          <span class="mono">
-            ${fmtTime(se.checkinAt)}
-          </span>
-        </div>
-
-        <div class="tStep gold">
-          Session started
-          <span class="mono">
-            ${fmtTime(se.startedAt)}
-          </span>
-        </div>
-
-        <div class="tStep">
-          Confirm completed
-          <span class="mono">
-            ${fmtTime(Date.now())}
-          </span>
-        </div>
-
-      </div>
-
-      <label>
-        Session note (optional)
-
-        <textarea
-          id="cfNote"
-          rows="2"
-          placeholder="e.g. Worked on hip mobility…"
-        ></textarea>
-      </label>
-
-      <div class="notifyPreview">
-        Session #${pad(se.n)} completed.
-
-        Your subscription is now
-        <b>${percentage}% complete</b>
-        (${previewCompleted}/${total}).
-
-        Keep going! 💪
-      </div>
-
-    </div>
-
-    <footer>
-
-      <button
-        class="btn btn-ghost"
-        onclick="closeModal()"
-      >
-        Not yet
-      </button>
-
-      <button
-        class="btn btn-gold"
-        onclick="doConfirm('${subId}', '${se.id}')"
-      >
-        ${icoCheck}
-        Confirm — notify
-        ${esc(firstName(clientName(sub)))}
-      </button>
-
-    </footer>
-  `);
-}
-
-async function doConfirm(subId, sessionId) {
-  const sub = getSub(subId);
-
-  if (!sub) {
-    toast('Subscription not found.', 'warn');
-    return;
-  }
-
-  const note =
-    $('#cfNote')?.value.trim() || null;
-
-  const se =
-    (sub.sessions || []).find(
-      x =>
-        x.id === sessionId ||
-        String(x.n) === String(sessionId)
-    );
-
-  if (!se) {
-    toast(
-      'Session could not be found.',
-      'warn'
-    );
-    return;
-  }
-
-  if (se.status !== 'checked_in') {
-    toast(
-      'Only a checked-in session can be completed.',
-      'warn'
-    );
-    return;
-  }
-
-  const completedAt =
-    new Date().toISOString();
-
-  /*
-   * Complete THIS exact session.
-   */
-  const {
-    data: completedSession,
-    error: sessErr
-  } = await supabaseClient
-    .from('sessions')
-    .update({
-      status: 'completed',
-
-      completed_at:
-        completedAt,
-
-      confirmed_by:
-        currentUser.id,
-
-      note:
-        note || se.notes || null,
-
-      updated_at:
-        completedAt
-    })
-    .eq('id', se.id)
-    .eq('subscription_id', subId)
-    .eq('status', 'checked_in')
-    .select()
-    .maybeSingle();
-
-  if (sessErr) {
-    console.error(
-      'doConfirm session error:',
-      sessErr
-    );
-
-    toast(
-      `Failed to confirm session: ${sessErr.message}`,
-      'warn'
-    );
-
-    return;
-  }
-
-  /*
-   * If no row was returned, the session was probably
-   * already changed by another action/tab.
-   */
-  if (!completedSession) {
-    toast(
-      'This session has already been completed or is no longer pending.',
-      'warn'
-    );
-
-    await loadAllDashboardData();
-
-    return;
-  }
-
-  /*
-   * Calculate completed sessions from the actual
-   * session records instead of blindly doing:
-   *
-   * sub.completed + 1
-   *
-   * This prevents the counter from drifting away
-   * from session history.
-   */
-  const completedSessions =
-    (sub.sessions || []).filter(
-      s =>
-        s.id === se.id ||
-        s.status === 'completed'
-    ).length;
-
-  /*
-   * Better: count the completed rows directly
-   * from Supabase so this is authoritative.
-   */
-  const {
-    count,
-    error: countErr
-  } = await supabaseClient
-    .from('sessions')
-    .select(
-      'id',
-      {
-        count: 'exact',
-        head: true
-      }
-    )
-    .eq('subscription_id', subId)
-    .eq('status', 'completed');
-
-  if (countErr) {
-    console.error(
-      'Completed session count error:',
-      countErr
-    );
-
-    toast(
-      'Session completed, but progress could not be calculated.',
-      'warn'
-    );
-
-    await loadAllDashboardData();
-
-    return;
-  }
-
-  const totalSessions =
-    Number(sub.totalSessions || 0);
-
-  const newCompleted =
-    Math.min(
-      Number(count || 0),
-      totalSessions
-    );
-
-  const newStatus =
-    newCompleted >= totalSessions &&
-    totalSessions > 0
-      ? 'completed'
-      : 'active';
-
-  /*
-   * Keep subscription progress synchronized
-   * with actual completed session records.
-   */
-  const {
-    error: subErr
-  } = await supabaseClient
-    .from('subscriptions')
-    .update({
-      completed_sessions:
-        newCompleted,
-
-      status:
-        newStatus
-    })
-    .eq('id', subId);
-
-  if (subErr) {
-    console.error(
-      'Subscription progress update error:',
-      subErr
-    );
-
-    toast(
-      `Session completed, but progress could not be updated: ${subErr.message}`,
-      'warn'
-    );
-
-    await loadAllDashboardData();
-
-    return;
-  }
-
-  closeModal();
-
-  await loadAllDashboardData();
-
-  const percentage =
-    totalSessions
-      ? Math.round(
-          (newCompleted /
-            totalSessions) * 100
-        )
-      : 0;
-
-  toast(
-    `✓ Session #${pad(se.n)} completed. Your subscription is now ${percentage}% complete (${newCompleted}/${totalSessions}).`,
-    'ok'
-  );
-
-  if (
-    newStatus === 'completed'
-  ) {
-    setTimeout(
-      () =>
-        toast(
-          '🎉 Subscription completed — all sessions delivered!',
-          'ok'
-        ),
-      800
-    );
-  }
-}
-
-
-async function undoConfirmSession(subId, sessionId){
-  const sub = getSub(subId);
-  if(!sub){ toast('Subscription not found.', 'warn'); return; }
-  const se = (sub.sessions||[]).find(x=>x.id===sessionId);
-  if(!se){ toast('Session not found.', 'warn'); return; }
-  if(se.status !== 'completed'){
-    toast('Only a completed session can be undone.', 'warn');
-    return;
-  }
-  if(!confirm(`Undo confirmation for Session #${pad(se.n)}?\nThis will set it back to 'checked in' and reduce progress by 1.`)) return;
-
-  const { error: sessErr } = await supabaseClient
-    .from('sessions')
-    .update({
-      status: 'checked_in',
-      completed_at: null,
-      confirmed_by: null,
-      updated_at: new Date().toISOString()
-    })
-    .eq('id', se.id)
-    .eq('subscription_id', subId);
-
-  if(sessErr){
-    console.error('undoConfirm session error:', sessErr);
-    toast(`Failed to undo: ${sessErr.message}`, 'warn');
-    return;
-  }
-
-  // Recount completed from DB (authoritative)
-  const { count, error: countErr } = await supabaseClient
-    .from('sessions')
-    .select('id', { count: 'exact', head: true })
-    .eq('subscription_id', subId)
-    .eq('status', 'completed');
-
-  if(countErr){
-    console.error('Count error after undo:', countErr);
-    await loadAllDashboardData();
-    toast('Session undone, but progress recount failed.', 'warn');
-    return;
-  }
-
-  const newCompleted = Math.max(0, Number(count||0));
-  const totalSessions = Number(sub.totalSessions||0);
-  const newStatus = newCompleted >= totalSessions && totalSessions>0 ? 'completed' : 'active';
-
-  // Update local cache to prevent flash to zero
-  if(!S._lastCompleted) S._lastCompleted = {};
-  S._lastCompleted[sub.id] = newCompleted;
-
-  const { error: subErr } = await supabaseClient
-    .from('subscriptions')
-    .update({
-      completed_sessions: newCompleted,
-      status: newStatus
-    })
-    .eq('id', subId);
-
-  if(subErr){
-    console.error('Subscription update after undo error:', subErr);
-    toast(`Session undone, but subscription update failed: ${subErr.message}`, 'warn');
-    await loadAllDashboardData();
-    return;
-  }
-
-  await logActivity(`Undo confirmed — ${clientName(sub)} · Session #${pad(se.n)} back to checked-in`);
-  closeModal();
-  await loadAllDashboardData();
-  toast(`↩ Session #${pad(se.n)} undone — back to awaiting confirmation (${newCompleted}/${totalSessions})`, 'warn');
-}
-
-function openUndoConfirmModal(subId, sessionId){
-  const sub = getSub(subId);
-  const se = (sub.sessions||[]).find(x=>x.id===sessionId);
-  if(!sub || !se) return;
-  openModal(`
-    <header><h3>Undo Session #${pad(se.n)}</h3><button class="iconBtn" onclick="closeModal()">✕</button></header>
-    <p class="mSub">${esc(clientName(sub))} · ${esc(serviceName(sub))} · Completed ${fmtTime(se.completedAt)}</p>
-    <div class="mBody">
-      <div class="cfCard" style="background:var(--red-bg);border:1px solid rgba(191,66,41,.18)">
-        <div style="font-size:13px;line-height:1.5">This will revert <b>Session #${pad(se.n)}</b> from <b>Completed</b> back to <b>Checked-in (awaiting confirmation)</b>.<br><br>Progress will go from <b>${sub.completed}/${sub.totalSessions}</b> to <b>${Math.max(0, sub.completed-1)}/${sub.totalSessions}</b>.</div>
-      </div>
-      <label>Reason for undo (optional)<textarea id="undoReason" rows="2" placeholder="e.g. Confirmed by mistake…"></textarea></label>
-    </div>
-    <footer><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="undoConfirmSession('${subId}','${sessionId}')">↩ Undo Confirmation</button></footer>
-  `);
-}
-
-
-async function addNote(e, subId) {
-  e.preventDefault();
-  const sub = getSub(subId);
-  const txt = e.target.note.value.trim();
-  if (!txt || !sub) return;
-
-  const currentNotes = sub.notes || [];
-  const newNotes = [...currentNotes, { date: todayISO(), text: txt }];
-  await supabaseClient.from('subscriptions').update({ notes: newNotes }).eq('id', subId);
-  
-  await loadAllDashboardData();
-  toast('Note saved.', 'ok');
-}
-
-function pauseSub(subId) {
-  const sub = getSub(subId);
-  openModal(`
-    <header><h3>Pause subscription</h3><button class="iconBtn" onclick="closeModal()">✕</button></header>
-    <p class="mSub">${esc(clientName(sub))} · ${esc(serviceName(sub))} — the clock stops; the end date extends automatically on resume.</p>
-    <div class="mBody"><label>Reason (optional)<textarea id="pzReason" rows="2" placeholder="e.g. Traveling for two weeks…"></textarea></label></div>
-    <footer><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-pine" onclick="doPause('${subId}')">⏸ Pause</button></footer>
-  `);
-}
-
-async function doPause(subId) {
-  const sub = getSub(subId);
-  if (!sub) {
-    toast('Subscription not found.', 'warn');
-    return;
-  }
-
-  const r = $('#pzReason')?.value.trim();
-
-  const currentNotes = Array.isArray(sub.notes)
-    ? sub.notes
-    : [];
-
-  const updatePayload = {
-    status: 'paused',
-    paused_at: new Date().toISOString()
-  };
-
-  if (r) {
-    updatePayload.notes = [
-      ...currentNotes,
-      {
-        date: todayISO(),
-        text: 'Subscription paused. Reason: ' + r
-      }
-    ];
-  }
-
-  const { error } = await supabaseClient
-    .from('subscriptions')
-    .update(updatePayload)
-    .eq('id', subId);
-
-  if (error) {
-    console.error('Pause subscription error:', error);
-    toast(`Failed to pause subscription: ${error.message}`, 'warn');
-    return;
-  }
-
-  closeModal();
-  await loadAllDashboardData();
-
-  toast(
-    'Subscription paused for ' + firstName(clientName(sub)) + '.',
-    'ok'
-  );
-}
-
-async function resumeSub(subId) {
-  const sub = getSub(subId);
-
-  if (!sub) {
-    toast('Subscription not found.', 'warn');
-    return;
-  }
-
-  let extendedDays = 0;
-  let newEndDate = sub.endDate || null;
-
-  // Only extend the end date if one actually exists.
-  if (sub.pausedAt && sub.endDate) {
-    const pausedAt = new Date(sub.pausedAt);
-
-    if (!Number.isNaN(pausedAt.getTime())) {
-      extendedDays = Math.max(
-        1,
-        Math.ceil((Date.now() - pausedAt.getTime()) / 86400000)
-      );
-
-      newEndDate = addDays(sub.endDate, extendedDays);
-    }
-  }
-
-  const updatePayload = {
-    status: 'active',
-    end_date: newEndDate,
-    paused_at: null
-  };
-
-  if (sub.pausedAt) {
-    const currentNotes = Array.isArray(sub.notes) ? sub.notes : [];
-
-    const resumeNote = extendedDays > 0
-      ? `Resumed — end date extended by ${extendedDays} days to cover the pause.`
-      : 'Subscription resumed. No end date was set, so the end date was not changed.';
-
-    updatePayload.notes = [
-      ...currentNotes,
-      {
-        date: todayISO(),
-        text: resumeNote
-      }
-    ];
-  }
-
-  const { error } = await supabaseClient
-    .from('subscriptions')
-    .update(updatePayload)
-    .eq('id', subId);
-
-  if (error) {
-    console.error('Resume subscription error:', error);
-    toast(`Failed to resume subscription: ${error.message}`, 'warn');
-    return;
-  }
-
-  await loadAllDashboardData();
-
-  if (extendedDays > 0) {
-    toast(`Resumed — end date extended ${extendedDays} days.`, 'ok');
-  } else {
-    toast('Subscription resumed.', 'ok');
-  }
-}
-
-async function activateSub(subId) {
-  await supabaseClient.from('subscriptions').update({ status: 'active' }).eq('id', subId);
-  await loadAllDashboardData(); toast('Subscription activated.', 'ok');
-}
-
-async function completeSub(subId) {
-  await supabaseClient.from('subscriptions').update({ status: 'completed' }).eq('id', subId);
-  await loadAllDashboardData(); toast('Marked as completed.', 'ok');
-}
-
-function cancelSub(subId) {
-  const sub = getSub(subId);
-  openModal(`
-    <header><h3>Cancel subscription?</h3><button class="iconBtn" onclick="closeModal()">✕</button></header>
-    <p class="mSub">${esc(clientName(sub))} · ${esc(serviceName(sub))}. Session history and records are kept — the plan stops immediately.</p>
-    <footer><button class="btn btn-ghost" onclick="closeModal()">Keep it</button><button class="btn btn-danger" onclick="doCancel('${subId}')">Cancel subscription</button></footer>
-  `);
-}
-
-async function doCancel(subId) {
-  await supabaseClient.from('subscriptions').update({ status: 'cancelled' }).eq('id', subId);
-  closeModal(); await loadAllDashboardData(); toast('Subscription cancelled.', 'warn');
-}
-
-async function reactivateSub(subId) {
-  await supabaseClient.from('subscriptions').update({ status: 'active' }).eq('id', subId);
-  await loadAllDashboardData(); toast('Subscription re-activated.', 'ok');
-}
-
-/* ---------------- EDIT ASSIGNED SERVICE ---------------- */
-
-function openEditSubscription(subId) {
-  const sub = getSub(subId);
-
-  if (!sub) {
-    toast('Subscription not found.', 'warn');
-    return;
-  }
-
-  const client = getClient(sub.clientId);
-
-  if (!client) {
-    toast('Client not found.', 'warn');
-    return;
-  }
-
-  const service = getService(sub.serviceId);
-
-  if (!service) {
-    toast('Assigned service not found.', 'warn');
-    return;
-  }
-
-  /*
-   * Load the existing subscription into the same
-   * wizard state used when creating an assignment.
-   */
-  WA = {
-    step: 2,
-
-    editing: true,
-    editingSubId: sub.id,
-
-    clientId: sub.clientId,
-    newClient: null,
-
-    serviceId: sub.serviceId,
-
-    rate: sub.rate ?? null,
-    type: sub.type || 'Session pack',
-
-    sessions: Math.max(
-      1,
-      Number(sub.totalSessions || 1)
-    ),
-
-    start: sub.startDate || todayISO(),
-    end: sub.endDate || '',
-
-    days: new Set(
-      Array.isArray(sub.schedule)
-        ? sub.schedule
-        : ['Mon', 'Wed', 'Fri']
-    ),
-
-    time: sub.time || '09:00',
-
-    auto: sub.auto ?? false,
-
-    pay: sub.paymentStatus || 'Unpaid',
-
-    note: Array.isArray(sub.notes) && sub.notes.length
-      ? (sub.notes[sub.notes.length - 1]?.text || '')
-      : '',
-
-    draft: sub.status === 'draft'
-  };
-
-  ui.endTouched = true;
-
-  renderWz();
-}
+function svcPreview(id) { StrakaServiceUI.open(id); }
 
 /* ---------------- 8. ASSIGNMENT WIZARD ---------------- */
 function openAssign() {
@@ -3626,29 +2051,36 @@ function wzStep1() {
   }
 
   wzShell(`
-    <div style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto">
+    <div class="wz-client-heading"><b>Choose a client</b><small>Select a connected client or add someone new.</small></div>
+    <label class="wz-client-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input id="wzClientSearch" type="search" placeholder="Search clients" aria-label="Search clients">
+    </label>
+    <div class="wz-client-list">
       ${S.clients.map(c => `
-        <label class="pickRow ${WA.clientId === c.id ? 'on' : ''}">
-          <input type="radio" name="wzCl" value="${c.id}" ${WA.clientId === c.id ? 'checked' : ''}>
-          <span class="ava sm">${esc(initials(c.name))}</span>
+        <label class="pickRow wz-client-row ${WA.clientId === c.id ? 'on' : ''}" data-wz-search="${esc([c.name,c.phone].join(' ').toLowerCase())}">
+          <input type="radio" name="wzCl" value="${esc(c.id)}" ${WA.clientId === c.id ? 'checked' : ''}>
+          <span class="wz-client-avatar">${esc(initials(c.name))}${c.avatar_url? `<img src="${esc(c.avatar_url)}" alt="" onerror="this.remove()">`:''}</span>
           <span class="prTxt">
             <b>${esc(c.name)}</b>
-            <small>${esc(c.phone || '')} · since ${esc(c.since || '—')}</small>
+            <small>${esc(c.phone && c.phone!=='No phone'?c.phone:(c.status==='paused'?'Connection paused':'Connected client'))}</small>
           </span>
-          <span class="prRate">
+          <span class="wz-client-count">
             ${S.subs.filter(s => s.clientId === c.id && s.status === 'active').length} active
           </span>
+          <span class="wz-client-radio" aria-hidden="true"></span>
         </label>
       `).join('')}
-
-      <label class="pickRow ${WA.newClient ? 'on' : ''}" id="wzNewRow">
+      <p class="wz-client-no-results" id="wzNoClients" hidden>No clients match your search.</p>
+    </div>
+      <label class="pickRow wz-client-row wz-new-client ${WA.newClient ? 'on' : ''}" id="wzNewRow">
         <input type="radio" name="wzCl" value="__new" ${WA.newClient ? 'checked' : ''}>
+        <span class="wz-client-add" aria-hidden="true">＋</span>
         <span class="prTxt">
-          <b>＋ New client</b>
+          <b>New client</b>
           <small>Add someone not on your roster yet</small>
         </span>
+        <span class="wz-client-radio" aria-hidden="true"></span>
       </label>
-    </div>
 
     <div id="wzNewForm"
       style="display:${WA.newClient ? 'grid' : 'none'};
@@ -3678,6 +2110,15 @@ function wzStep1() {
     `<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
      <button class="btn btn-pine" id="wzNext">Next → Select service</button>`;
 
+  $('#wzClientSearch').addEventListener('input',e=>{
+    const query=e.target.value.trim().toLowerCase();
+    let visible=0;
+    $$('#wzBody [data-wz-search]').forEach(row=>{
+      row.hidden=!row.dataset.wzSearch.includes(query);
+      if(!row.hidden)visible++;
+    });
+    $('#wzNoClients').hidden=visible>0;
+  });
   $$('#wzBody input[name=wzCl]').forEach(r =>
     r.addEventListener('change', () => {
       $$('#wzBody .pickRow').forEach(p =>
@@ -4483,35 +2924,9 @@ async function archiveService(id, shouldArchive) {
 }
 
 function openProfileEdit() {
-  const I = S.instructor;
-  openModal(`
-    <header><h3>Edit Profile</h3><button class="iconBtn" onclick="closeModal()">✕</button></header>
-    <div class="mBody">
-      <div class="fRow">
-        <label>Display name<input id="pfName" type="text" value="${esc(I.name)}"></label>
-        <label>Username<input id="pfHandle" type="text" value="${esc(I.handle)}"></label>
-      </div>
-      <label>Specialties (comma-separated)<input id="pfSpecs" type="text" value="${esc(I.specs.join(', '))}"></label>
-      <label>Short bio<textarea id="pfBio" rows="3">${esc(I.bio)}</textarea></label>
-      <label>Social links (one per line: Label · handle)<textarea id="pfSocial" rows="3">${I.socials.map(s => s.label + ' · ' + s.handle).join('\n')}</textarea></label>
-    </div>
-    <footer><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-pine" onclick="saveProfile()">Save profile</button></footer>
-  `);
-}
-
-async function saveProfile() {
-  const I = S.instructor;
-  const newName = $('#pfName').value.trim() || I.name;
-  const newHandle = $('#pfHandle').value.trim().replace(/^@/, '') || I.handle;
-  const newSpecs = $('#pfSpecs').value.split(',').map(s => s.trim()).filter(Boolean);
-  const newBio = $('#pfBio').value.trim();
-  const newSocials = $('#pfSocial').value.split('\n').map(l => { const [label, ...h] = l.split('·'); return label && h.length ? { label: label.trim(), handle: h.join('·').trim() } : null; }).filter(Boolean);
-
-  await supabaseClient.from('profiles').update({ full_name: newName, username: newHandle, preferred_channel: newSpecs[0] }).eq('id', currentUser.id);
-  await supabaseClient.from('instructor_profiles').update({ bio: newBio }).eq('id', currentUser.id);
-  
-  I.name = newName; I.handle = newHandle; I.specs = newSpecs; I.bio = newBio; I.socials = newSocials;
-  closeModal(); renderAll(); toast('Profile updated.', 'ok');
+  showPage('profile');
+  const field = document.getElementById('pfName');
+  if(field) field.focus();
 }
 
 function getOriginBase(){
@@ -4689,6 +3104,7 @@ function bindGlobalEvents() {
     if (act === 'svcArchive') archiveService(id, true);
     if (act === 'svcRestore') archiveService(id, false);
     if (act === 'svcMenu') { e.stopPropagation(); btn.nextElementSibling?.classList.toggle('open'); }
+    if (act === 'connectionDecision') decideConnection(id,btn.dataset.status);
     if (act === 'assign') openAssign();
     if (act === 'editSub') openEditSubscription(id);
     if (act === 'confirm') openConfirm(id, sessId);
@@ -4939,13 +3355,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSb()});
  $('#sbCollapse')?.addEventListener('click',()=>{sb.classList.toggle('rail');$('#mainCol')?.classList.toggle('rail')});
 
 /* 2 · relocate live sections */
-[['masthead','profileMount'],['clients','clientsMount'],['connWrap','connMount']].forEach(([id,mount])=>{
+[['clients','clientsMount'],['connWrap','connMount']].forEach(([id,mount])=>{
  const el=document.getElementById(id),m=document.getElementById(mount);
  if(el&&m&&el.parentElement!==m){el.classList.remove('reveal');el.classList.add('in');m.appendChild(el);}
 });
 
 /* 3 · router */
-const PAGES=['dash','profile','clients','explore','notifs','messages','sub','help','settings'];
+const PAGES=['dash','profile','clients','notifs','messages','sub','help','settings'];
 const ALIAS={notif:'notifs'};
 const TITLES={dash:'Dashboard',profile:'Profile',clients:'Clients',explore:'Explore',notifs:'Notifications',messages:'Messages',sub:'Subscription',help:'Help & FAQ',settings:'Settings'};
 let currentPage='dash',detailOrigin='clients';
@@ -5474,51 +3890,69 @@ document.addEventListener('click',e=>{
 /* 9 · profile: photo upload + details */
 function fileToDataURL(file,maxW){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,maxW/img.width);const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85))};img.onerror=rej;img.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 function applyAvatar(u){
- const img=`<img src="${u}" alt="">`;
+ const img='<img src="'+esc(u)+'" alt="">';
  const tb=$('#tbAva');if(tb)tb.innerHTML=img;
- $$('.ava').forEach(a=>{a.innerHTML=img});
- const sa=$('#sideAva');if(sa){sa.style.backgroundImage=`url(${u})`;sa.style.backgroundSize='cover';sa.style.backgroundPosition='center';sa.textContent='';}
+ const sa=$('#sideAva');if(sa){sa.style.backgroundImage='url('+JSON.stringify(u)+')';sa.style.backgroundSize='cover';sa.style.backgroundPosition='center';sa.textContent='';}
+ if(typeof renderCelsiorCard==='function')renderCelsiorCard();
+ if(S&&S.instructor){S.instructor.avatar_url=u;renderMast();}
 }
  $('#avaUploadBtn')?.addEventListener('click',()=>$('#avaInput')?.click());
  $('#avaInput')?.addEventListener('change',async()=>{
- const f=$('#avaInput').files&&$('#avaInput').files[0];if(!f)return;
- const url=await fileToDataURL(f,320);
- let final=null;
+ const input=$('#avaInput'),f=input.files&&input.files[0];if(!f||!profile)return;
  try{
-  const blob=await (await fetch(url)).blob();
-  const path='instructors/'+profile.id+'.jpg';
-  const up=await supabaseClient.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:true});
-  if(!up.error)final=supabaseClient.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
- }catch(e){}
- if(final){try{await supabaseClient.from('profiles').update({avatar_url:final}).eq('id',profile.id);}catch(e){}profile.avatar_url=final;localStorage.removeItem('straka_avatar');}
- else{localStorage.setItem('straka_avatar',url);toast('Photo applied on this device — create a public "avatars" bucket to persist it','warn');}
- applyAvatar(final||url);toast('Profile photo updated','ok');$('#avaInput').value='';
+  if(!f.type.startsWith('image/'))throw new Error('Choose an image file.');
+  const url=await fileToDataURL(f,320),blob=await (await fetch(url)).blob();
+  const path='instructors/'+profile.id+'/'+Date.now()+'.jpg',storage=supabaseClient.storage.from('avatars');
+  const up=await storage.upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+  const publicUrl=storage.getPublicUrl(path).data.publicUrl;
+  const r=await supabaseClient.from('profiles').update({avatar_url:publicUrl,updated_at:new Date().toISOString()}).eq('id',profile.id);
+  if(r.error)throw r.error;
+  try{localStorage.removeItem('straka_avatar_removed_'+profile.id);}catch(e){}
+  window.syncInstructorAvatar(publicUrl);toast('Profile photo updated','ok');
+ }catch(err){toast('Could not save photo: '+(err.message||'Please try again'),'warn');}
+ finally{input.value='';}
 });
  $('#avaRemoveBtn')?.addEventListener('click',async()=>{
- localStorage.removeItem('straka_avatar');
- try{await supabaseClient.from('profiles').update({avatar_url:null}).eq('id',profile.id);}catch(e){}
- profile.avatar_url=null;
- const ini=initials(profile.full_name||profile.username||'Instructor');
- $$('.ava').forEach(a=>a.textContent=ini);
- const tb=$('#tbAva');if(tb)tb.textContent=ini;
- const sa=$('#sideAva');if(sa){sa.style.backgroundImage='';sa.textContent=ini;}
- toast('Photo removed','ok');
+ if(!profile)return;
+ try{
+  const r=await supabaseClient.from('profiles').update({avatar_url:null,updated_at:new Date().toISOString()}).eq('id',profile.id);
+  if(r.error)throw r.error;
+  try{localStorage.setItem('straka_avatar_removed_'+profile.id,'1');}catch(e){}
+  window.syncInstructorAvatar(null);toast('Photo removed','ok');
+ }catch(err){toast('Could not remove photo: '+(err.message||'Please try again'),'warn');}
 });
 function fillProfileForm(){
  if(typeof profile==='undefined'||!profile)return;
  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||''};
- set('pfName',profile.full_name);set('pfUser',profile.username);set('pfPhone',profile.phone);set('pfSpec',profile.specialty);set('pfBio',profile.bio);
+ set('pfName',profile.full_name);set('pfUser',profile.username);set('pfPhone',profile.phone);
+ set('pfLocation',profile.location);set('pfBio',instructorProfile&&instructorProfile.bio);
 }
  $('#pfReset')?.addEventListener('click',fillProfileForm);
  $('#pfSave')?.addEventListener('click',async()=>{
- const patch={full_name:$('#pfName').value.trim(),bio:$('#pfBio').value.trim(),phone:$('#pfPhone').value.trim(),specialty:$('#pfSpec').value.trim()};
- if(!patch.full_name){toast('Name can\'t be empty','warn');return;}
- let {error}=await supabaseClient.from('profiles').update(patch).eq('id',profile.id);
- if(error){const r2=await supabaseClient.from('profiles').update({full_name:patch.full_name}).eq('id',profile.id);error=r2.error;
-  if(!error)toast('Saved name — add phone/specialty/bio columns to profiles for the rest','warn');}
- if(error){toast('Save failed: '+error.message,'warn');return;}
- Object.assign(profile,patch);refreshIdentityUI();toast('Profile saved','ok');
-});
+ if(!profile||!currentUser)return;
+ const button=$('#pfSave');
+ const patch={full_name:$('#pfName').value.trim(),username:$('#pfUser').value.trim().replace(/^@/,'')||null,
+   phone:$('#pfPhone').value.trim()||null,location:$('#pfLocation').value.trim()||null};
+ const bio=$('#pfBio').value.trim()||null;
+ if(!patch.full_name){toast("Name can't be empty",'warn');return;}
+ button.disabled=true;button.textContent='Saving…';
+ try{
+   const r=await supabaseClient.from('profiles').update(patch).eq('id',profile.id);
+   if(r.error)throw r.error;
+   Object.assign(profile,patch);
+   const b=await supabaseClient.from('instructor_profiles').upsert({id:profile.id,bio,updated_at:new Date().toISOString()},{onConflict:'id'});
+   if(b.error)throw b.error;
+   instructorProfile={...(instructorProfile||{}),bio};
+   S.instructor.name=patch.full_name;S.instructor.handle=patch.username||'coach';
+   S.instructor.bio=bio||'Professional Coach & Fitness Trainer';
+   S.instructor.profileUrl=new URL('/clients/?coach='+encodeURIComponent(profile.username||profile.full_name),window.location.origin).href;
+   S.instructor.socials=[{label:'Location',handle:profile.location||'Remote'},{label:'Channel',handle:profile.preferred_channel||'Direct'}];
+   refreshIdentityUI();renderMast();
+   const link=$('#profLink');if(link)link.textContent=buildShareLink();
+   toast('Profile saved','ok');
+ }catch(err){refreshIdentityUI();toast('Could not save all profile details: '+(err.message||'Please try again'),'warn');}
+ finally{button.disabled=false;button.textContent='Save changes';}
+ });
 
 /* 10 · service image banners */
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
@@ -5794,7 +4228,7 @@ const NKEY='straka_browser_notif';
 const swOK='serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
 if(swOK){
  window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('/sw.js').then(reg=>{
+  navigator.serviceWorker.register('/instructor/sw.js').then(reg=>{
    const offer=w=>{
     if(!w||!navigator.serviceWorker.controller||document.getElementById('swBar'))return;
     const bar=document.createElement('div');bar.id='swBar';bar.className='swBar';
@@ -5908,5 +4342,6 @@ window.addEventListener('load',()=>{
 });
 })();
 </script>
+<script>window.StrakaServiceLookup=id=>(S.services||[]).find(s=>String(s.id)===String(id));</script>
 </body>
 </html>

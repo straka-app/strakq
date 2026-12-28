@@ -14,37 +14,14 @@
 <meta name="description" content="Straka Client Passport — programs, sessions, progress and the instructors you train with."/>
 
 <!-- ===== Tailwind (utility layer, themed to Straka tokens) ===== -->
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="/js/sdk-loader.js?v=dashboard-fix-1"></script>
 <script src="/js/connections.js"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        pine:  {50:'#EDF5EF',100:'#DCEBE0',200:'#B9D6C2',300:'#8FB49C',400:'#5F7266',500:'#3A5145',600:'#1E7A4F',700:'#155138',800:'#0E3B2B',900:'#0A2E21',950:'#06231A'},
-        lime:  {DEFAULT:'#D6F45A',hi:'#E3FA80',deep:'#B8D93F',soft:'#EDF8C4'},
-        gold:  {DEFAULT:'#EFA51C',deep:'#D98E0F'},
-        paper: '#F2F4EB',
-        coral: '#E05B3A',
-      },
-      fontFamily: {
-        disp: ['"Bricolage Grotesque"','sans-serif'],
-        body:['"IBM Plex Sans"','sans-serif'],
-        mono:['"IBM Plex Mono"','monospace'],
-      },
-      boxShadow: {
-        soft:'0 1px 2px rgba(19,41,31,.05), 0 2px 10px -2px rgba(19,41,31,.06)',
-        lift:'0 1px 2px rgba(19,41,31,.05), 0 12px 32px -8px rgba(19,41,31,.16)',
-      }
-    }
-  }
-}
-</script>
+
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%230E3B2E' stroke-width='14' stroke-dasharray='180 60' stroke-linecap='round'/><circle cx='50' cy='50' r='12' fill='%23EFA51C'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* ============================================================
    STRAKA · DESIGN SYSTEM v2
@@ -538,6 +515,9 @@ color:#F2F6EF;transition:opacity .6s ease,visibility .6s ease;
 
 
 </style>
+<link rel="stylesheet" href="./console-ui.css?v=client-topbar-restore-2">
+<link rel="stylesheet" href="../assets/service-cards.css?v=ui-2">
+<script src="../js/service-card.js?v=ui-2"></script>
 </head>
 <body>
 
@@ -585,9 +565,11 @@ color:#F2F6EF;transition:opacity .6s ease,visibility .6s ease;
 
   <!-- ================= CONTENT ================= -->
   <main class="content" id="content">
+    <div id="clientStartupStatus" class="startup-status" role="status" hidden></div>
     <section class="view active" id="v-subs"></section>
     <section class="view" id="v-explore"></section>
     <section class="view" id="v-profile"></section>
+    <section class="view" id="v-settings"></section>
     <section class="view" id="v-sub"></section>
     <section class="view" id="v-inst"></section>
     <section class="view narrow" id="v-notifs"></section>
@@ -626,7 +608,7 @@ color:#F2F6EF;transition:opacity .6s ease,visibility .6s ease;
   </div>
 </div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 
 /* ============================================================
@@ -1013,21 +995,27 @@ function tick(){
 /* ============================================================
    NAVIGATION
 ============================================================ */
-async function show(name,param,replace){
-  if(!replace) hist.push(cur);
-  cur={name:name,param:param||null};
+async function show(name,param,replace,skipRefresh=false){
+  if(!replace)hist.push(cur);
+  cur={name,param:param||null};
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  const el=$('#v-'+name); if(el) el.classList.add('active');
+  const el=$('#v-'+name);if(el)el.classList.add('active');
   window.scrollTo({top:0,behavior:'instant'});
-  const tab=['subs','explore','profile'].includes(name)?name:null;
+  const tab=name==='settings'?'profile':(['subs','explore','profile'].includes(name)?name:null);
   document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   document.querySelectorAll('.ritem[data-rail]').forEach(b=>b.classList.toggle('active',b.dataset.rail===tab));
-  try{
-    await refreshForView(name,param);
-  }catch(e){ console.warn('refreshForView failed',e); }
-  render(name,param);
+  function paint(){
+    try{render(name,param);}catch(e){
+      console.error('View render failed:',name,e);
+      if(el)el.innerHTML='<div class="empty">This view could not display. <button class="btn ghost sm" onclick="location.reload()">Retry</button></div>';
+    }
+  }
+  paint();
+  if(skipRefresh||!S.ready)return;
+  try{await window.strakaDeadline(refreshForView(name,param),15000,'View refresh');}
+  catch(e){console.warn('View refresh failed:',e);}
+  if(cur.name===name&&cur.param===(param||null))paint();
 }
-
 async function refreshForView(name,param){
   if(!sb || !S.uid) return;
   try{
@@ -1036,8 +1024,10 @@ async function refreshForView(name,param){
       if(typeof reconcileClientCompleted==='function') reconcileClientCompleted();
     }else if(name==='explore' || name==='inst'){
       await loadInstructors();
+    }else if(name==='settings'){
+      await loadClientProfile();
     }else if(name==='profile'){
-      await loadProfile();
+      await Promise.all([loadProfile(),loadClientProfile()]);
     }else if(name==='msgs' || name==='thread'){
       await Promise.all([loadConnections(),loadInbox(),probeMessages()]);
     }else if(name==='notifs'){
@@ -1055,7 +1045,7 @@ async function refreshForView(name,param){
 function goBack(){ const p=hist.pop(); if(p){ cur=p; show(cur.name,cur.param,true); } else show('subs',null,true); }
 function render(name,param){
   const f={
-    subs:renderSubs, explore:renderExplore, profile:renderProfile,
+    subs:renderSubs, explore:renderExplore, profile:renderProfile, settings:()=>window.renderClientSettings(),
     sub:()=>renderSub(param), inst:()=>renderInst(param),
     notifs:renderNotifs, msgs:renderMsgs, thread:()=>renderThread(param), myinst:renderMyInst
   }[name];
@@ -1072,7 +1062,7 @@ async function loadProfile(){
   delete S.errors.profile;
   S.profile=data;
   diag(!!data,'Client profile loaded', data? '' : 'no profiles row for this user');
-  redeemPendingInvite();   // ← ADD THIS LINE (fire-and-forget, doesn't slow boot)
+  redeemPendingInvite().catch(e=>console.warn('Invite redemption failed:',e));
 }
 async function loadClientProfile(){
   const { data, error } = await sb.from('client_profiles').select('*').eq('id',S.uid).maybeSingle();
@@ -1307,13 +1297,13 @@ async function setupRealtime(){
       const from=payload.new && payload.new.sender_id;
       if(cur && cur.name==='thread' && cur.param===from) loadThreadMessages(cur.param);
       loadInbox().then(()=>updateBadges());
-      if(from) banner('✉️','New message',instNameOf(from));
+      if(from){ banner('✉️','New message',instNameOf(from)); if(window.clientBrowserNotice)window.clientBrowserNotice('New message',instNameOf(from)); }
     });
   }
     // Listen for new notifications for this client
     try{
       ch.on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'recipient_id=eq.'+S.uid},payload=>{
-        loadStoredNotifications().then(()=>{ updateBadges(); if(cur.name==='notifs') renderNotifs(); if(payload.new) banner(payload.new.icon||'<svg class="hi hi-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>', payload.new.title||'New notification', payload.new.body||''); ringBell(); });
+        loadStoredNotifications().then(()=>{ updateBadges(); if(cur.name==='notifs') renderNotifs(); if(payload.new&&window.clientBrowserNotice)window.clientBrowserNotice(payload.new.title||'New notification',payload.new.body); if(payload.new) banner(payload.new.icon||'<svg class="hi hi-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>', payload.new.title||'New notification', payload.new.body||''); ringBell(); });
       });
       ch.on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+S.uid},payload=>{
         loadStoredNotifications().then(()=>{ updateBadges(); if(cur.name==='notifs') renderNotifs(); });
@@ -1379,6 +1369,7 @@ async function sendMsg(them){
 async function handleAct(act,el){
   const parts=String(act).split(':');
   const k=parts[0], arg=parts.slice(1).join(':');
+  if(k==='edit-client-profile'){profileEditMode=true;await show('profile');document.getElementById('edit_full_name')?.focus();return;}
   if(k==='connect'){
     if(el){ el.disabled=true; const t=el.textContent; el.textContent='Sending…'; await actConnect(arg); if(cur.name!=='inst'){ el.disabled=false; el.textContent=t; } }
     else await actConnect(arg);
@@ -1639,19 +1630,24 @@ function exploreMatches(){
   return list.sort((a,b)=>
     ((b.isConnected?1:0)-(a.isConnected?1:0)) || String(a.full_name).localeCompare(String(b.full_name)));
 }
+function coachPortrait(i,extra=''){
+  return '<span class="coach-portrait avwrap '+extra+'" aria-hidden="true">'+avHtml(i.avatar_url,i.full_name)+'</span>';
+}
 function exploreCard(i,idx){
   const conn=i.connection;
-  const badge=conn?
-    (conn.status==='active'? '<span class="nconn">CONNECTED ✓</span>'
-      : (conn.status==='pending'||conn.status==='paused')? '<span class="nconn pend">'+esc(connLabel(conn.status))+'</span>'
-      : '') : '';
-  return '<button class="ncard rise" style="animation-delay:'+(idx*0.04).toFixed(2)+'s" data-go="inst:'+i.id+'">'
-    +badge
-    +'<span class="nav-emoji avwrap" style="background:'+tileColor(i.id)+'">'+avHtml(i.avatar_url,i.full_name)+'</span>'
-    +'<b>'+esc(i.full_name)+'</b>'
-    +'<small>'+(i.username?'@'+esc(i.username):'')+(i.location?((i.username?' · ':'')+esc(i.location)):'')+'</small>'
-    +(i.bio?('<p class="nbio">'+esc(i.bio)+'</p>'):'')
-    +'<span class="nmeta">'+esc(exploreMeta(i))+'</span>'
+  const count=visibleServices(i).length;
+  const status=conn&&['active','pending','paused'].includes(conn.status)?connLabel(conn.status):
+    (i.accepting_clients===false?'Not accepting clients':'Accepting clients');
+  return '<button type="button" class="coach-card rise" style="animation-delay:'+(idx*0.04).toFixed(2)+'s" data-go="inst:'+esc(i.id)+'">'
+    +'<span class="coach-cover"><span class="coach-cover-label">Instructor</span><span class="coach-status">'+esc(status)+'</span></span>'
+    +'<span class="coach-card-body">'
+    +coachPortrait(i)
+    +'<span class="coach-card-name">'+esc(i.full_name)+'</span>'
+    +'<span class="coach-card-handle">'+(i.username?'@'+esc(i.username):'Straka instructor')+'</span>'
+    +(i.location?'<span class="coach-location">'+esc(i.location)+'</span>':'')
+    +(i.bio?'<span class="coach-card-bio">'+esc(i.bio)+'</span>':'')
+    +'<span class="coach-card-foot"><span>'+count+' service'+(count===1?'':'s')+'</span><span class="coach-view">View profile <span aria-hidden="true">→</span></span></span>'
+    +'</span>'
     +'</button>';
 }
 function renderExplore(){
@@ -1683,22 +1679,7 @@ function svcAbbrClass(name){
 }
 
 function exploreServiceCard(s,i){
-  const img = s.image_url || s.cover_image || s.cover || s.thumbnail_url || s.image || null;
-  const abbr = svcAbbrev(s.name);
-  const abbrCls = svcAbbrClass(s.name);
-  const bg = tileColor(s.id || s.name);
-  const rate = (s.rate!=null? fmtMoney(s.rate)+(s.unit?' '+s.unit:'') : 'Ask for pricing');
-  return '<button class="explore-svc-card rise" data-go="inst:'+i.id+'">'
-    +'<div class="explore-svc-media" style="background:'+(img? '#000' : bg)+'">'
-      +(img? '<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.remove(); this.parentElement.style.background=\''+bg+'\'; this.parentElement.innerHTML=\'<span class=\\\'explore-svc-abbr '+abbrCls+'\\\'>'+esc(abbr)+'</span>\'">'
-            : '<span class="explore-svc-abbr '+abbrCls+'">'+esc(abbr)+'</span>')
-    +'</div>'
-    +'<div class="explore-svc-body">'
-      +'<b>'+esc(s.name)+'</b>'
-      +'<small>'+esc(i.full_name)+(i.location?' · '+esc(i.location):'')+'</small>'
-      +'<div class="explore-svc-foot"><span class="pr">'+esc(rate)+'</span><span class="go">›</span></div>'
-    +'</div>'
-  +'</button>';
+  return StrakaServiceUI.card(s,{instructor:i.full_name});
 }
 
 function updateExploreResults(){
@@ -1733,12 +1714,7 @@ function renderInst(id){
   const conn=i.connection;
   const first=esc(i.full_name.split(' ')[0]);
 
-  const svcHtml=vis.length? vis.map(s=>
-    '<div class="prog-row"><div style="flex:1"><b>'+esc(s.name)
-    +(s.visibility==='private'? ' <span class="chip info">PRIVATE · CONNECTED</span>':'')+'</b>'
-    +(s.description?('<small>'+esc(s.description)+'</small>'):'')
-    +'</div><span class="pr">'+(s.rate!=null? esc(fmtMoney(s.rate)+(s.unit?' '+esc(s.unit):'')) : 'Ask for pricing')+'</span></div>'
-  ).join('') : '<div class="msgnote">NO LIVE SERVICES LISTED</div>';
+  const svcHtml=vis.length? '<div class="explore-svc-grid">'+vis.map(s=>StrakaServiceUI.card(s,{instructor:i.full_name})).join('')+'</div>' : '<div class="msgnote">NO LIVE SERVICES LISTED</div>';
 
   let connHtml='';
   if(!conn){
@@ -1769,22 +1745,22 @@ function renderInst(id){
   $('#v-inst').innerHTML=
     backbar(i.full_name)
     +errbarHtml('instructors','instructorProfiles','services')
-    +'<div class="ihero rise" style="background:'+heroBg(i.id)+'">'
-    +  '<div class="row">'
-    +    '<span class="big-av avwrap">'+avHtml(i.avatar_url,i.full_name)+'</span>'
-    +    '<div><h2>'+esc(i.full_name)+'</h2><div class="hnd">'+(i.username?'@'+esc(i.username):'')+(i.location?((i.username?' · ':'')+esc(i.location)):'')+'</div></div>'
+    +'<div class="coach-profile-hero rise">'
+    +  '<div class="coach-cover"><span class="coach-cover-label">Instructor profile</span>'
+    +    '<span class="coach-status">'+(i.accepting_clients===false?'Not accepting clients':'Accepting clients')+'</span></div>'
+    +  '<div class="coach-profile-identity">'+coachPortrait(i,'coach-portrait-lg')
+    +    '<div><h2>'+esc(i.full_name)+'</h2><p class="coach-card-handle">'+(i.username?'@'+esc(i.username):'Straka instructor')+'</p></div>'
     +  '</div>'
-    +  '<div class="imeta">'
-    +(i.location?('<span>📍 '+esc(i.location)+'</span>'):'')
-    +(i.phone?('<span>📞 '+esc(i.phone)+'</span>'):'')
-    +    '<span>📋 '+vis.length+' service'+(vis.length===1?'':'s')+'</span>'
-    +    '<span>'+(i.accepting_clients===false?'🚫 Not accepting clients':'✓ Accepting clients')+'</span>'
-    +(i.created_at?('<span>🗓 Since '+esc(monthYear(i.created_at))+'</span>'):'')
+    +  '<div class="coach-profile-facts">'
+    +    (i.location?'<span>'+esc(i.location)+'</span>':'')
+    +    (i.phone?'<span>'+esc(i.phone)+'</span>':'')
+    +    '<span>'+vis.length+' service'+(vis.length===1?'':'s')+'</span>'
+    +    (i.created_at?'<span>Member since '+esc(monthYear(i.created_at))+'</span>':'')
     +  '</div>'
     +'</div>'
     +'<div class="inst-grid">'
     +'<div>'
-    +  '<div class="ibio">'+(i.bio? esc(i.bio) : '<span style="color:var(--mut)">No bio yet — ask them about their approach next session.</span>')+'</div>'
+    +  '<div class="coach-about"><h3>About the instructor</h3><p>'+(i.bio? esc(i.bio) : 'This instructor has not added a bio yet.')+'</p></div>'
     +  '<div class="block-title">Services <small>'+vis.length+' LIVE</small></div>'
     +  svcHtml
     +'</div>'
@@ -1829,14 +1805,13 @@ function renderProfile(){
     +'<label class="flabel">Phone / WhatsApp<input id="edit_phone" class="finput" type="tel" value="'+esc(p.phone||'')+'" placeholder="+234..."/></label>'
     +'<label class="flabel">Location<input id="edit_location" class="finput" type="text" value="'+esc(p.location||'')+'" placeholder="Abuja, Nigeria"/></label>'
     +'<label class="flabel" style="grid-column:1/-1">Avatar URL<input id="edit_avatar_url" class="finput" type="url" value="'+esc(p.avatar_url||'')+'" placeholder="https://..."/></label>'
-    +'<label class="flabel" style="grid-column:1/-1">Bio<textarea id="edit_bio" class="finput" rows="3" placeholder="Tell coaches about you">'+esc(p.bio||'')+'</textarea></label>'
     +'<label class="flabel">Experience<select id="edit_experience" class="finput"><option value="">Select</option><option value="beginner" '+(cp.experience_level==='beginner'?'selected':'')+'>Beginner</option><option value="intermediate" '+(cp.experience_level==='intermediate'?'selected':'')+'>Intermediate</option><option value="advanced" '+(cp.experience_level==='advanced'?'selected':'')+'>Advanced</option></select></label>'
     +'<label class="flabel">Primary goal<input id="edit_goal" class="finput" type="text" value="'+esc(cp.primary_goal||cp.goal||'')+'" placeholder="e.g. Strength, Fat loss"/></label>'
     +'</div>'
     +'<button id="saveProfileBtn" class="btn lime" style="margin-top:14px;width:100%" onclick="saveProfileEdits()">Save changes</button>'
     +'</div>';
 
-  const profileCardHtml = '<div class="pcard rise">'
+  const profileCardHtml = '<div class="pcard rise client-passport">'
     +  '<span class="pav avwrap">'+avHtml(p.avatar_url,p.full_name||'C')+'</span>'
     +  '<div><h2>'+esc(p.full_name||'Client')+'</h2>'
     +  '<div class="ph">'+(p.username?'@'+esc(p.username)+' · ':'')+(p.location?esc(p.location)+' · ':'')+'member since '+(p.created_at?esc(monthYear(p.created_at)):'—')+'</div></div>'
@@ -1866,8 +1841,7 @@ function renderProfile(){
       +det('Preferred channel',p.preferred_channel)
       +det('Experience level',cp.experience_level)
       +det('Primary goal',cp.primary_goal||cp.goal)
-      +det('Bio',p.bio)
-      +'<div style="margin-top:14px;display:flex;gap:8px"><button class="btn ghost" onclick="toggleProfileEdit()">Edit profile</button><button class="btn ghost" data-act="signout:">Sign out</button></div>'
+      +'<div class="client-profile-actions"><button class="btn ghost sm" onclick="toggleProfileEdit()">Edit profile</button><button class="btn ghost sm" data-go="settings:">Account settings</button></div>'
     ));
 }
 
@@ -1898,22 +1872,15 @@ async function saveProfileEdits(){
   try{
     const { error } = await sb.from('profiles').update(updates).eq('id', S.uid);
     if(error) throw error;
-    // NOTE: neither 'profiles' nor 'client_profiles' has a 'bio' column in your schema —
-    // there's currently nowhere to save it, so the #edit_bio field is not persisted.
-    // Add a `bio text` column to client_profiles (see connections.sql) to enable this, then
-    // set cpUpdates.bio = ($('#edit_bio')?.value||'').trim() || null below.
-    try{
-      const cpUpdates={};
-      const exp=$('#edit_experience')?.value;
-      const goal=$('#edit_goal')?.value;
-      if(exp!==undefined) cpUpdates.experience_level=exp||null;
-      if(goal!==undefined) cpUpdates.primary_goal=goal||null;
-      if(Object.keys(cpUpdates).length){
-        cpUpdates.updated_at=new Date().toISOString();
-        const { error: e2 } = await sb.from('client_profiles').upsert({ id: S.uid, ...cpUpdates }, { onConflict:'id' });
-        if(e2) console.warn('client_profiles upsert failed', e2.message);
-      }
-    }catch(e){}
+    S.profile={...(S.profile||{}),...updates};
+    const cpUpdates={
+      experience_level:$('#edit_experience')?.value||null,
+      primary_goal:($('#edit_goal')?.value||'').trim()||null,
+      updated_at:new Date().toISOString()
+    };
+    const {error:cpError}=await sb.from('client_profiles').upsert({id:S.uid,...cpUpdates},{onConflict:'id'});
+    if(cpError)throw cpError;
+    S.clientProfile={...(S.clientProfile||{}),...cpUpdates};
     S.profile={...(S.profile||{}), ...updates};
     profileEditMode=false;
     banner('✅','Profile updated','Your changes are live');
@@ -2120,90 +2087,59 @@ function bootFail(title,msg){
     +'<small style="text-transform:none;letter-spacing:.04em;line-height:1.7;color:#AECBB8">'+esc(msg)+'</small>'
     +'<button class="btn lime" onclick="location.reload()">Reload</button></div>';
 }
+function clientStartupStatus(message,retry=false){
+  const el=document.getElementById('clientStartupStatus');if(!el)return;
+  el.hidden=!message;el.textContent=message||'';
+  if(message&&retry){const b=document.createElement('button');b.type='button';b.textContent='Retry';b.onclick=()=>location.reload();el.appendChild(b);}
+}
 async function init(){
   try{
-    if(typeof supabase==='undefined'||!supabase.createClient){
-      bootFail('SDK failed to load','The Supabase JS SDK could not be loaded from the CDN. Check your connection and reload.');
-      return;
-    }
-    if(!SUPABASE_URL||!SUPABASE_ANON_KEY||/YOUR_/.test(SUPABASE_URL+SUPABASE_ANON_KEY)){
-      bootFail('Configuration missing','Open this file and set SUPABASE_URL and SUPABASE_ANON_KEY (the public anon key only) in the CONFIG block at the top of the script. Copy them from your existing production clients.html.');
-      return;
-    }
+    setBoot('Loading connection…');
+    await window.strakaSdkReady;
+    if(!window.supabase?.createClient)throw new Error('Supabase SDK could not load. Check your internet connection.');
     sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-
     setBoot('Authenticating…');
-    const { data:{session}, error } = await sb.auth.getSession();
-    if(error) throw error;
-    if(!session||!session.user){ window.location.replace(LOGIN_PAGE); return; }
-    S.uid=session.user.id;
-    S.email=session.user.email||'';
-    diag(true,'Auth user',S.email||S.uid);
-
+    const {data:{session},error}=await window.strakaDeadline(sb.auth.getSession(),15000,'Sign-in check');
+    if(error)throw error;
+    if(!session?.user){window.location.replace(LOGIN_PAGE);return;}
+    S.uid=session.user.id;S.email=session.user.email||'';
     sb.auth.onAuthStateChange(ev=>{
-      if(ev==='SIGNED_OUT'){
-        try{ if(S.channel) sb.removeChannel(S.channel); }catch(e){}
-        window.location.replace(LOGIN_PAGE);
-      }
+      if(ev==='SIGNED_OUT'){try{if(S.channel)sb.removeChannel(S.channel);}catch(e){}window.location.replace(LOGIN_PAGE);}
     });
-
-    setBoot('Loading your profile…');
-    await loadProfile();
-    if(!S.profile) console.warn('! No profiles row for this user — rendering with fallback identity');
-
-    setBoot('Loading programs & sessions…');
-    await Promise.all([loadClientProfile(),loadSubscriptions(),loadSessions(),loadConnections()]);
+    hideBoot();clientStartupStatus('Loading your account…');
+    show('subs',null,true,true);
+    const startupView=cur;
+    const failed=[];
+    async function load(label,fn){
+      try{await window.strakaDeadline(fn(),12000,label);}
+      catch(e){failed.push(label);console.warn(label,e);}
+    }
+    await Promise.all([load('Profile',loadProfile),load('Training profile',loadClientProfile),
+      load('Programs',loadSubscriptions),load('Sessions',loadSessions),load('Connections',loadConnections)]);
     reconcileClientCompleted();
-
-    setBoot('Loading instructors…');
-    await loadInstructors();
-
-    setBoot('Loading notifications…');
-    await Promise.all([probeMessages(),loadStoredNotifications(),loadInbox()]);
-
-    setupRealtime();
-
-    S.ready=true;
-    S.lastSync=new Date();
-    try{ const u=new URL(SUPABASE_URL); const w=$('#wsUrl'); if(w) w.textContent=u.host; }catch(e){}
-    const usr=$('#wsUser'); if(usr) usr.textContent=S.email||S.uid;
-
-    console.log('%cCoachDeck client passport — data layer ready','color:#D6F45A;font-weight:700');
-    hideBoot();
-    updateBadges();
-    // Handle production share links: ?coach=, ?instructor=, ?sub=, ?invite=, ?ref=
-    try{
-      const params = new URLSearchParams(window.location.search);
-      const coachParam = params.get('coach') || params.get('instructor') || params.get('c');
-      const subParam = params.get('sub') || params.get('subscription');
-      const inviteCode = params.get('invite');
-      const ref = params.get('ref');
-
-      if(inviteCode){
-        // The actual redemption already ran in redeemPendingInvite() (fired from loadProfile(),
-        // reading the code auth.html stored in localStorage['straka-invite']). Just land here.
-        show('myinst', null, true);
-      } else if(coachParam){
-        // Open instructor profile by handle or id
-        const found = [...S.instructors.values()].find(i=> i.id===coachParam || i.username===coachParam || (i.full_name&&i.full_name.toLowerCase().replace(/\s+/g,'-')===coachParam.toLowerCase()));
-        if(found){ show('inst', found.id, true); }
-        else {
-          // If not in list yet, try fetch directly
-          show('explore', null, true);
-          exploreQ = coachParam; setTimeout(()=>updateExploreResults(), 300);
-        }
-      } else if(subParam){
-        show('sub', subParam, true);
-      } else if(ref){
-        show('subs',null,true);
-      } else {
-        show('subs',null,true);
-      }
-    }catch(e){ show('subs',null,true); }
-
+    await Promise.all([load('Instructors',loadInstructors),load('Notifications',loadStoredNotifications),
+      load('Messages',async()=>{await probeMessages();await loadInbox();})]);
+    S.ready=true;S.lastSync=new Date();
+    try{setupRealtime().catch(e=>console.warn('Realtime unavailable:',e));}catch(e){console.warn('Realtime unavailable:',e);}
+    try{updateBadges();}catch(e){console.warn('Badge update failed:',e);}
+    const incomplete=failed.length||Object.keys(S.errors).length;
+    clientStartupStatus(incomplete?'Some account information could not load.':'',!!incomplete);
+    if(cur!==startupView){show(cur.name,cur.param,true,true);return;}
+    const params=new URLSearchParams(window.location.search);
+    const coach=params.get('coach')||params.get('instructor')||params.get('c');
+    const sub=params.get('sub')||params.get('subscription');
+    if(params.get('invite'))show('myinst',null,true,true);
+    else if(coach){
+      const found=[...S.instructors.values()].find(i=>i.id===coach||i.username===coach||
+        (i.full_name&&i.full_name.toLowerCase().replace(/\s+/g,'-')===coach.toLowerCase()));
+      if(found)show('inst',found.id,true,true);
+      else{exploreQ=coach;show('explore',null,true,true);}
+    }else if(sub)show('sub',sub,true,true);
+    else show('subs',null,true,true);
   }catch(err){
-    console.error('✗ Boot failed:',err);
-    bootFail('Could not start',(err&&err.message)?err.message:String(err));
+    console.error('Client startup failed:',err);
+    if(document.getElementById('boot'))bootFail('Could not start',err.message||String(err));
+    else clientStartupStatus('Could not start. '+(err.message||''),true);
   }
 }
 
@@ -2244,6 +2180,15 @@ window.addEventListener('beforeunload',()=>{ try{ if(sb&&S.channel) sb.removeCha
 
 tick(); setInterval(tick,20000);
 init();
+</script>
+<script src="./console-settings.js"></script>
+<script src="./profile-ui.js"></script>
+<script>
+window.StrakaServiceLookup=function(id){
+  const s=S.servicesById.get(id);if(!s||s.archived)return null;
+  const i=S.instructors.get(s.instructor_id);if(!i||!visibleServices(i).some(v=>String(v.id)===String(id)))return null;
+  return {...s,instructorName:i.full_name,instructorId:i.id,instructorAvatar:i.avatar_url};
+};
 </script>
 </body>
 </html>
