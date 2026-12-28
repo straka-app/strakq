@@ -4,7 +4,7 @@
  * - Supabase, Paystack and every non-GET request are NEVER cached or touched.
  * Bump VERSION whenever you want every device to pick up a fresh shell.
  */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const SHELL_CACHE = 'straka-shell-' + VERSION;
 const RUNTIME_CACHE = 'straka-runtime-' + VERSION;
 
@@ -42,7 +42,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keep = [SHELL_CACHE, RUNTIME_CACHE];
     const names = await caches.keys();
-    await Promise.all(names.filter((n) => n.startsWith('straka-') && !keep.includes(n)).map((n) => caches.delete(n)));
+    await Promise.all(names.filter((n) => /^straka-(shell|runtime)-/.test(n) && !keep.includes(n)).map((n) => caches.delete(n)));
     if (self.registration.navigationPreload) { try { await self.registration.navigationPreload.enable(); } catch (e) {} }
     await self.clients.claim();
   })());

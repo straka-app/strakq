@@ -48,6 +48,10 @@
       panel('Notifications','Choose how you receive updates.','bell',
         row('bell','Browser notifications',notificationState(),available?toggle('browserNotifications','Browser notifications',prefs.browserNotifications&&Notification.permission==='granted'):'<span class="chip scheduled">Unavailable</span>')+
         row('bell','In-app activity','Review your latest notifications.', '<button class="btn ghost sm" data-go="notifs:">View</button>'))+
+      panel('Straka app','Install Client Passport and manage app updates.','settings',
+        row('user','Install app','Add Client Passport to your home screen or desktop.','<button type="button" class="btn ghost sm" data-pwa-install>Install</button>')+
+        row('user','iPhone and iPad','Open the Safari installation guide.','<button type="button" class="btn ghost sm" data-pwa-guide>Guide</button>')+
+        row('motion','App updates','Check for a newer version of Client Passport.','<button type="button" class="btn ghost sm" data-pwa-check>Check</button>'))+
       panel('Training profile','Your current training preferences.','shield',
         row('shield','Experience level',esc(S.clientProfile&&S.clientProfile.experience_level||'Not set'),'<button class="btn ghost sm" data-act="edit-client-profile:">Edit</button>')+
         row('user','Primary goal',esc(S.clientProfile&&S.clientProfile.primary_goal||'Not set'),'<button class="btn ghost sm" data-act="edit-client-profile:">Edit</button>'))+

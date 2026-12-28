@@ -1,0 +1,16 @@
+.client-pwa-update{position:fixed;z-index:160;right:20px;bottom:20px;display:flex;align-items:center;gap:12px;max-width:min(440px,calc(100vw - 32px));padding:14px 16px;border:1px solid #42634c;border-radius:16px;background:#0e3b2e;color:#f2f6ef;box-shadow:0 12px 36px #061b1455;font:14px/1.4 var(--body,system-ui)}
+.client-pwa-update[hidden]{display:none!important}
+.client-pwa-update b,.client-pwa-update small{display:block}
+.client-pwa-update small{color:#bed0c2;margin-top:3px}
+.client-pwa-update button,.client-pwa-dialog button{width:auto;border:0;border-radius:10px;padding:9px 13px;font:700 13px var(--body,system-ui);cursor:pointer}
+.client-pwa-update [data-pwa-apply],.client-pwa-dialog .pwa-done{background:#d6f45a;color:#06231a;white-space:nowrap}
+.client-pwa-update [data-pwa-dismiss]{background:transparent;color:#eaf2ec;padding:8px}
+.client-pwa-dialog{width:min(440px,calc(100vw - 28px));max-height:90dvh;overflow:auto;border:1px solid var(--line,#dce4d2);border-radius:20px;padding:22px;background:var(--card,#fff);color:var(--ink,#13291f);box-shadow:0 20px 60px #061b1445;font:15px/1.5 var(--body,system-ui)}
+.client-pwa-dialog::backdrop{background:#061b1490;backdrop-filter:blur(3px)}
+.client-pwa-dialog h2{font:800 23px var(--disp,system-ui);margin:0 0 8px}
+.client-pwa-dialog p{color:var(--mut,#5f7266);margin:0 0 12px}
+.client-pwa-dialog ol{padding-left:23px;margin:12px 0 18px}
+.client-pwa-dialog li{padding:4px 0}
+.client-pwa-dialog .pwa-actions{display:flex;justify-content:flex-end;gap:8px}
+.client-pwa-status{margin:10px 0;color:var(--mut,#5f7266);font-size:13px}
+@media(max-width:960px){.client-pwa-update{bottom:calc(80px + env(safe-area-inset-bottom));right:12px;left:12px;max-width:none}}
