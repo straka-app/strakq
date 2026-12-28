@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Straka — Admin</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%230E3B2E' stroke-width='14' stroke-dasharray='180 60' stroke-linecap='round'/><circle cx='50' cy='50' r='12' fill='%23EFA51C'/></svg>">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E3B2E">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -12,38 +16,37 @@
 :root{--bg:#ECF0E6;--paper:#FBFCF8;--ink:#132A21;--mut:#5C6E63;--pine:#0E3B2E;--pine2:#0A2A21;--pine3:#135141;--line:rgba(19,40,31,.14);--line2:rgba(19,40,31,.08);--gold:#EFA51C;--gold2:#D98E0F;--gold-hi:#F7C766;--gold-ink:#7A4E00;--amber-bg:#FBF1DA;--ok:#1F8A5B;--ok-bg:#E2F1E7;--red:#BF4229;--red-bg:#F7E5E0;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace}
 *{margin:0;padding:0;box-sizing:border-box}button{font-family:inherit;cursor:pointer}
 body{font:15px/1.5 var(--body);color:var(--ink);background:var(--bg);min-height:100vh;padding:34px 20px}
-.wrap{max-width:1060px;margin:0 auto}
+.wrap{max-width:1100px;margin:0 auto}
 h1{font:800 30px var(--disp);letter-spacing:-.02em}.sub{color:var(--mut);font-size:13.5px;margin:4px 0 20px}
-/* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
 .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(13,37,29,.05)}
 .stat small{display:block;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .stat b{display:block;font:600 24px var(--mono);letter-spacing:-.02em;margin-top:4px;word-break:break-word}
 .stat em{font-style:normal;font-size:12px;color:var(--mut)}
 .stat.alert{background:var(--amber-bg);border-color:rgba(217,142,15,.4)}.stat.alert b{color:var(--gold-ink)}
-/* tabs */
-.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.tab{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:600 13px var(--body);color:var(--mut);display:inline-flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tab{flex:none;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:600 13px var(--body);color:var(--mut);display:inline-flex;align-items:center;gap:8px}
 .tab.on{background:linear-gradient(180deg,var(--pine3),var(--pine));color:#F3F7EF;border-color:var(--pine)}
 .tab .cnt{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--gold);color:#221703;font:600 11px var(--mono);display:inline-flex;align-items:center;justify-content:center}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(13,37,29,.06),0 8px 24px -14px rgba(13,37,29,.18);overflow:hidden;margin-bottom:18px}
 .pHead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line2);font:700 15px var(--disp);flex-wrap:wrap}
 .pHead .btn,.pHead .grow{margin-left:auto}
+.pHead .btn+.btn{margin-left:0}
 .pBody{padding:18px}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+th{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);white-space:nowrap}
 td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
 tr:last-child td{border-bottom:none}
-input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:400 13px var(--body);background:#fff;outline:none;width:100%;min-width:70px}
+input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:400 13px var(--body);background:#fff;outline:none;width:100%;min-width:70px;color:var(--ink)}
 input:focus,select:focus,textarea:focus{border-color:var(--pine)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--body);padding:8px 14px;border-radius:9px;border:1px solid transparent;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--body);padding:8px 14px;border-radius:9px;border:1px solid transparent;text-decoration:none;color:inherit}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .btn-pine{background:linear-gradient(180deg,var(--pine3),var(--pine));color:#F3F7EF}
 .btn-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold2));color:#221703}
 .btn-ghost{background:none;border-color:rgba(19,40,31,.28);color:var(--ink)}
 .btn-danger{background:none;border-color:rgba(191,66,41,.4);color:var(--red)}
 .btn-sm{padding:6px 10px;font-size:12px}
-.chip{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.chip{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:4px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
 .chip.on{background:var(--ok-bg);color:var(--ok)}.chip.off{background:var(--red-bg);color:var(--red)}.chip.wait{background:var(--amber-bg);color:var(--gold-ink)}.chip.mut{background:rgba(19,40,31,.08);color:var(--mut)}
 .locked{padding:60px 20px;text-align:center;color:var(--mut)}
 .empty{padding:26px 18px;color:var(--mut);font-size:13.5px;text-align:center}
@@ -54,14 +57,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--pine)}
 .switch input:checked+i{background:var(--ok)}
 .switch input:checked+i::after{left:19px}
 small.m{color:var(--mut);font-size:12px}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:var(--ok-bg);color:#14583B;border-bottom:1px solid rgba(31,138,91,.25);font-size:13.5px}
+.banner .btn{margin-left:auto}
 /* requests */
-.reqCard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line2)}
+.reqCard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:10px 14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line2)}
 .reqCard:first-child{border-top:none}
 .reqCard.claimed{background:linear-gradient(90deg,rgba(31,138,91,.08),transparent 60%);box-shadow:inset 3px 0 0 var(--ok)}
 .reqCard b{display:block;font-size:14px}.reqCard small{display:block;color:var(--mut);font-size:12px;margin-top:2px;word-break:break-word}
 .reqAct{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .reqAct label{display:flex;align-items:center;gap:6px;font:600 11px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 .reqAct label input{width:58px;min-width:0}
+.reqMeta{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;padding-top:2px}
+.reqMeta .kv{background:rgba(19,40,31,.05);border-radius:8px;padding:4px 9px}
+.reqMeta .kv b{display:inline;font-size:12.5px}
+.reqMeta .warn{background:var(--red-bg);color:var(--red);border-radius:8px;padding:4px 9px;font-weight:600}
 .pulse{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--ok);margin-right:6px;animation:pl 1.6s infinite}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(31,138,91,.5)}70%{box-shadow:0 0 0 8px rgba(31,138,91,0)}100%{box-shadow:0 0 0 0 rgba(31,138,91,0)}}
 .toolbar{display:flex;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
@@ -77,56 +86,122 @@ small.m{color:var(--mut);font-size:12px}
 .prevAcct small{display:block;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .prevAcct .n{font:600 16px var(--mono);color:var(--pine);letter-spacing:.04em}
 pre.sql{background:#0A2A21;color:#DDEBDD;border-radius:10px;padding:14px;font:12px/1.55 var(--mono);overflow:auto;max-height:340px;white-space:pre}
-details summary{cursor:pointer;font:600 13px var(--body);padding:2px 0}
+details{margin-bottom:6px}details summary{cursor:pointer;font:600 13px var(--body);padding:2px 0}
 .chk{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:13px}
 .chk div{display:flex;gap:8px;align-items:flex-start}
+ol.how{margin:8px 0 0 18px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+ol.how code,.pBody code{font:12px var(--mono);background:rgba(19,40,31,.07);padding:2px 6px;border-radius:5px;word-break:break-all}
+/* revenue */
+.revStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px 18px 4px}
+.chartBox{padding:8px 12px 14px}
+.chartBox svg{width:100%;height:auto;display:block}
+.chartBox .bar{fill:var(--pine3)}.chartBox .bar.cur{fill:var(--gold)}.chartBox .bar:hover{opacity:.8}
+.chartBox text{font:500 11px var(--mono);fill:var(--mut)}
+.chartBox .grid{stroke:var(--line2);stroke-width:1}
+.delta.up{color:var(--ok)}.delta.down{color:var(--red)}
+/* audit */
+.audRow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:start;padding:11px 18px;border-top:1px solid var(--line2);font-size:13px}
+.audRow:first-child{border-top:none}
+.audRow time{font:500 11px var(--mono);color:var(--mut)}
+.audRow small{color:var(--mut)}
+.audDet{grid-column:2/-1;background:rgba(19,40,31,.05);border-radius:8px;padding:8px 10px;font:11.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;display:none}
+.audRow.open .audDet{display:block}
+.audRow button{background:none;border:none;color:var(--mut);font-size:12px;text-decoration:underline}
+
+/* tiers */
+.tierGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;padding:16px 18px}
+.tCard{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:12px}
+.tCard.off{background:rgba(19,40,31,.03)}
+.tTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tTop b{font:700 15px var(--disp)}
+.tTop .tSub{display:block;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
+.tToggles{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;background:rgba(19,40,31,.045)}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}
+.tgl small{color:var(--mut);font-weight:400;display:block}
+.tFields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tFields .full{grid-column:1/-1}
+.tFoot{display:flex;justify-content:space-between;gap:8px}
+.pmRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.pmRow:last-of-type{border-bottom:none}
+.pmRow b{display:block}.pmRow small{color:var(--mut);font-size:12.5px}
+.urlBox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.urlBox code{flex:1;min-width:200px}
+@media(max-width:560px){.tierGrid{grid-template-columns:1fr;padding:12px}.tFields{grid-template-columns:1fr}}
 #toasts{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:99;max-width:calc(100vw - 40px)}
 .toast{background:rgba(10,42,33,.94);color:#F2F6EF;border-radius:12px;padding:11px 15px;font-size:13px;border-left:4px solid var(--gold)}
 .toast.ok{border-left-color:#3FBF82}
 @media(max-width:860px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats,.revStats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .reqCard{grid-template-columns:1fr 1fr}.reqAct{grid-column:1/-1;justify-content:flex-start}
  .acctRow{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}
+ .audRow{grid-template-columns:1fr}.audDet{grid-column:1}
 }
 @media(max-width:560px){body{padding:22px 14px}.reqCard{grid-template-columns:1fr}.acctRow{grid-template-columns:1fr}.reqAct .btn{flex:1}}
-@media(max-width:760px){.scrollX{overflow-x:auto}table{min-width:640px}}
+@media(max-width:760px){.scrollX{overflow-x:auto}table{min-width:700px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Straka Admin</h1>
-<p class="sub">Plan requests, tiers, instructor access and payment details. Changes apply to the instructor console instantly.</p>
+<p class="sub">Plan requests, billing, discounts, revenue and instructor access. Changes apply to the instructor console instantly.</p>
+<div style="margin:-8px 0 16px"><button class="btn btn-ghost btn-sm" id="alertBtn" type="button" hidden>🔔 Turn on desktop alerts</button></div>
 <div class="stats" id="stats"></div>
 <div class="tabs" id="tabs">
  <button class="tab on" data-tab="requests">Requests <span class="cnt" id="reqCnt" hidden>0</span></button>
  <button class="tab" data-tab="tiers">Tiers &amp; pricing</button>
  <button class="tab" data-tab="instructors">Instructors</button>
+ <button class="tab" data-tab="discounts">Billing &amp; discounts</button>
+ <button class="tab" data-tab="revenue">Revenue</button>
+ <button class="tab" data-tab="audit">Audit log</button>
  <button class="tab" data-tab="systems">Systems</button>
 </div>
 <div id="locked" class="panel locked" hidden>Admin access required — sign in with an admin account.</div>
 
-<!-- REQUESTS -->
 <div id="tab-requests">
- <div class="panel"><div class="pHead">Plan requests <span class="chip wait" id="reqSum">0 open</span><button class="btn btn-ghost btn-sm grow" id="reloadReq">Refresh</button></div><div id="reqList"></div></div>
- <div class="panel"><div class="pHead">Recently handled</div><div class="scrollX"><table><thead><tr><th>Instructor</th><th>Plan</th><th>Outcome</th><th>When</th></tr></thead><tbody id="reqHist"></tbody></table></div></div>
+ <div class="panel"><div class="pHead">Plan requests <span class="chip wait" id="reqSum">0 open</span><button class="btn btn-ghost btn-sm grow" id="reloadReq">Refresh</button></div><div id="confBanner"></div><div id="reqList"></div></div>
+ <div class="panel"><div class="pHead">Recently handled</div><div class="scrollX"><table><thead><tr><th>Instructor</th><th>Plan</th><th>Outcome</th><th>When</th><th></th></tr></thead><tbody id="reqHist"></tbody></table></div></div>
 </div>
 
-<!-- TIERS -->
 <div id="tab-tiers" hidden>
-<div class="panel"><div class="pHead">Platform tiers<button class="btn btn-pine btn-sm" id="addTier">+ Add tier</button></div>
-<div class="scrollX"><table><thead><tr><th>Name</th><th>Price ₦/mo</th><th>Max clients</th><th>Min months</th><th>Features (one per line)</th><th>Active</th><th></th></tr></thead><tbody id="tierRows"></tbody></table></div></div>
+<div class="panel"><div class="pHead">Plans &amp; tiers <span class="chip mut" id="tierSum"></span><button class="btn btn-ghost btn-sm grow" id="loadStd" type="button">Load Straka standard tiers</button><button class="btn btn-pine btn-sm" id="addTier" type="button">+ Add tier</button></div>
+<div class="tierGrid" id="tierCards"></div>
+<div style="padding:10px 18px;border-top:1px solid var(--line2)"><small class="m"><b>Active</b> = instructors can see the plan. <b>Coming soon</b> = they see it but can't buy it. Both switches save the moment you flip them. Billing periods and advance discounts live under <b>Billing &amp; discounts</b>.</small></div></div>
 </div>
 
-<!-- INSTRUCTORS -->
 <div id="tab-instructors" hidden>
 <div class="panel"><div class="pHead">Instructor subscriptions</div>
 <div class="toolbar"><input type="search" id="insQ" placeholder="Search name, username or email…"><select id="insF"><option value="">All instructors</option><option value="free">On Free</option><option value="paid">Paid &amp; active</option><option value="expiring">Ending ≤ 7 days</option><option value="pending">Request pending</option></select></div>
 <div class="scrollX"><table><thead><tr><th>Instructor</th><th>Tier</th><th>Paid</th><th>Status</th><th>Starts</th><th>Ends</th><th></th></tr></thead><tbody id="insRows"></tbody></table></div></div>
 </div>
 
-<!-- SYSTEMS -->
+<div id="tab-discounts" hidden>
+<div class="panel"><div class="pHead">Billing periods</div>
+<div class="pBody">
+ <div class="grid2" style="margin-top:0"><label class="fl">First subscription minimum (months)<input type="number" id="bFirst" min="1" max="24"></label>
+ <div><small class="m">After the first paid subscription, instructors can renew for any enabled period below. Advance discounts apply automatically at checkout.</small></div></div>
+ <div class="scrollX" style="margin-top:12px"><table><thead><tr><th>Period</th><th>Label shown</th><th>Offered</th><th>Advance discount %</th></tr></thead><tbody id="bTerms"></tbody></table></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn btn-pine" id="saveBilling" type="button">Save billing periods</button></div>
+</div></div>
+<div class="panel"><div class="pHead">Discount codes<button class="btn btn-pine btn-sm" id="addCode">+ Add code</button></div>
+<div class="scrollX"><table><thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Plan</th><th>Min months</th><th>Max uses</th><th>Used</th><th>Expires</th><th>Active</th><th></th></tr></thead><tbody id="codeRows"></tbody></table></div></div>
+</div>
+
+<div id="tab-revenue" hidden>
+<div class="panel"><div class="pHead">Revenue by month <small class="m" style="font:400 12px var(--body)">confirmed payments, last 12 months</small><button class="btn btn-ghost btn-sm grow" id="expCsv">Export payments CSV</button></div>
+<div class="revStats" id="revStats"></div><div class="chartBox" id="revChart"></div></div>
+<div class="panel"><div class="pHead">By plan</div><div class="scrollX"><table><thead><tr><th>Plan</th><th>Payments</th><th>Revenue</th><th>Share</th></tr></thead><tbody id="revPlans"></tbody></table></div></div>
+<div class="panel"><div class="pHead">Online payments (Paystack) <small class="m" style="font:400 12px var(--body)">latest 60 attempts</small></div><div class="scrollX"><table><thead><tr><th>When</th><th>Instructor</th><th>Plan</th><th>Amount</th><th>Channel</th><th>Status</th><th>Reference</th></tr></thead><tbody id="revAtt"></tbody></table></div></div>
+<div class="panel"><div class="pHead">Discounts given</div><div class="scrollX"><table><thead><tr><th>Code</th><th>Redemptions</th><th>Discount given</th></tr></thead><tbody id="revCodes"></tbody></table></div></div>
+</div>
+
+<div id="tab-audit" hidden>
+<div class="panel"><div class="pHead">Audit log <small class="m" style="font:400 12px var(--body)">who changed what, and when</small><button class="btn btn-ghost btn-sm grow" id="audReload">Refresh</button></div>
+<div class="toolbar"><input type="search" id="audQ" placeholder="Search the log…"><select id="audT"><option value="">Everything</option><option value="instructor_subscriptions">Subscriptions</option><option value="platform_tiers">Tiers</option><option value="platform_settings">Settings</option><option value="discount_codes">Discount codes</option></select></div>
+<div id="audList"></div><div style="padding:12px 18px;text-align:center" id="audMore"></div></div>
+</div>
+
 <div id="tab-systems" hidden>
-<div class="panel"><div class="pHead">Payment details shown to instructors<span class="m" style="font:400 12px var(--body);color:var(--mut)" id="payUpdated"></span></div>
+<div class="panel"><div class="pHead">Payment details shown to instructors<span style="font:400 12px var(--body);color:var(--mut)" id="payUpdated"></span></div>
 <div class="pBody">
  <div id="acctList"></div>
  <button class="btn btn-ghost btn-sm" id="addAcct" type="button">+ Add account</button>
@@ -137,9 +212,27 @@ details summary{cursor:pointer;font:600 13px var(--body);padding:2px 0}
  <div class="prevBox"><h4>What instructors see</h4><div id="payPrev"></div></div>
  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-pine" id="savePay" type="button">Save payment details</button></div>
 </div></div>
+
+<div class="panel"><div class="pHead">Online payments &amp; email alerts<button class="btn btn-ghost btn-sm grow" id="pingFn" type="button">Test connection</button></div>
+<div class="pBody">
+ <div class="pmRow"><div><b>Pay online with Paystack</b><small>Card, bank transfer and USSD. The plan activates automatically the moment payment succeeds.</small></div><label class="switch"><input type="checkbox" id="pmPaystack"><i></i></label></div>
+ <div class="pmRow"><div><b>Bank transfer (manual)</b><small>Instructors transfer to your account, upload a receipt, and you confirm.</small></div><label class="switch"><input type="checkbox" id="pmManual"><i></i></label></div>
+ <div class="chk" id="pingOut"></div>
+ <details style="margin-top:14px"><summary>Step-by-step setup (about 10 minutes)</summary>
+ <ol class="how">
+  <li><b>Paystack:</b> create an account at paystack.com → <b>Settings → API Keys &amp; Webhooks</b> → copy your <b>Test Secret Key</b> (<code>sk_test_…</code>).</li>
+  <li><b>Supabase:</b> Dashboard → <b>Edge Functions → Deploy a new function → Via Editor</b>. Name it exactly <code>straka-api</code>. In the editor, <b>replace everything inside the existing <code>index.ts</code></b> with the contents of <code>straka-api/index.ts</code> (one file only — don't add a second file) and click Deploy. Then open the function → <b>Details</b> and switch <b>Enforce JWT verification OFF</b> → Save.</li>
+  <li>Edge Functions → <b>Secrets</b> → add <code>PAYSTACK_SECRET_KEY</code>, <code>ADMIN_EMAIL</code> (straka.app@gmail.com) and <code>APP_URL</code> (your site, no trailing slash). For emails also add <code>RESEND_API_KEY</code> and <code>FROM_EMAIL</code>.</li>
+  <li>Click <b>Test connection</b> above. It shows the <b>Webhook URL</b> — paste it into Paystack → <b>Settings → API Keys &amp; Webhooks → Test Webhook URL</b> and save.</li>
+  <li>Switch on <b>Pay online with Paystack</b> here, then make a test purchase from an instructor account using Paystack's test card (see “Test payments” in Paystack's docs).</li>
+  <li><b>Going live:</b> finish Paystack's business verification, swap the secret for your <code>sk_live_…</code> key, and paste the same Webhook URL into Paystack's <b>Live Webhook URL</b>.</li>
+ </ol></details>
+ <p style="font-size:13px;color:var(--mut);margin-top:12px">Emails: new requests, payments and receipts go to <b>straka.app@gmail.com</b>; instructors are emailed when a plan is confirmed or declined.</p>
+</div></div>
+
 <div class="panel"><div class="pHead">Database setup<button class="btn btn-ghost btn-sm grow" id="chkSetup" type="button">Check setup</button></div>
 <div class="pBody"><details><summary>SQL to run once in the Supabase SQL editor</summary>
-<p class="m" style="margin:8px 0;color:var(--mut);font-size:13px">Creates the settings table, request-tracking columns and the access rules that let instructors request plans (but never activate them).</p>
+<p style="margin:8px 0;color:var(--mut);font-size:13px">Adds billing columns, discount codes, receipts storage, the audit log, access rules, and daily auto-expiry. Safe to re-run.</p>
 <pre class="sql" id="sqlBox"></pre><button class="btn btn-ghost btn-sm" id="copySql" type="button" style="margin-top:10px">Copy SQL</button></details>
 <div class="chk" id="chkOut"></div></div></div>
 </div>
@@ -149,23 +242,47 @@ details summary{cursor:pointer;font:600 13px var(--body);padding:2px 0}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
-const iso=d=>d.toISOString().slice(0,10);
-function toast(m,k){const t=document.createElement('div');t.className='toast '+(k||'');t.textContent=m;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),4200);}
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0)+'M':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
+const pad=n=>String(n).padStart(2,'0');
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+function addMonthsISO(iso,m){const d=new Date(iso+'T12:00:00');const day=d.getDate();d.setMonth(d.getMonth()+m);if(d.getDate()<day)d.setDate(0);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function toast(m,k){const t=document.createElement('div');t.className='toast '+(k||'');t.textContent=m;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),4600);}
 function ago(s){if(!s)return '';const m=Math.max(0,Math.round((Date.now()-new Date(s))/60000));if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';return Math.round(h/24)+' d ago';}
-function waLink(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('0'))d='234'+d.slice(1);return 'https://wa.me/'+d;}
+function waLink(p,text){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('0'))d='234'+d.slice(1);return 'https://wa.me/'+d+(text?'?text='+encodeURIComponent(text):'');}
 const daysTo=d=>d?Math.ceil((new Date(d+'T23:59:59')-new Date())/86400000):null;
-let TIERS=[],INSTRUCTORS=[],SUBS=[],PAY={accounts:[],instructions:'',whatsapp:''},curTab='requests',lastCounts=null;
+const monthsLbl=m=>m?m+' month'+(m>1?'s':''):'';
+const DEFAULT_BILLING={first_min_months:3,terms:[{months:1,label:'Monthly',enabled:true,discount_pct:0},{months:3,label:'Quarterly',enabled:true,discount_pct:0},{months:6,label:'6 months',enabled:true,discount_pct:0},{months:12,label:'Annual',enabled:true,discount_pct:0}]};
+let TIERS=[],INSTRUCTORS=[],SUBS=[],CODES=[],ATT=[],PM={paystack:false,manual:true},lastAttOK=null,PAY={accounts:[],instructions:'',whatsapp:''},BILL=JSON.parse(JSON.stringify(DEFAULT_BILLING)),lastCounts=null,lastConfirmed=null,AUD=[],audN=0,audEnd=false,audFailed=false,setupLoaded=false;
 
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+const TABS=['requests','tiers','instructors','discounts','revenue','audit','systems'];
 function showTab(t){
- curTab=t;
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
- ['requests','tiers','instructors','systems'].forEach(k=>{$('#tab-'+k).hidden=k!==t;});
+ TABS.forEach(k=>{$('#tab-'+k).hidden=k!==t;});
+ if(t==='audit'&&!AUD.length&&!audFailed)loadAudit(true);
+ if(t==='revenue')renderRevenue();
 }
 const tierOf=id=>TIERS.find(t=>String(t.id)===String(id));
 const who=id=>INSTRUCTORS.find(i=>i.id===id)||{};
 const nameOf=i=>i.full_name||i.username||i.email||'Unknown instructor';
 const pending=()=>SUBS.filter(s=>s.status==='pending');
+const billCfg=()=>({first:Number(BILL.first_min_months)||3,terms:(BILL.terms&&BILL.terms.length?BILL.terms:DEFAULT_BILLING.terms)});
+function expectedAmount(s){
+ const t=tierOf(s.tier_id);if(!t)return null;
+ const m=s.months||1,base=Number(t.price||0)*m;
+ const term=billCfg().terms.find(x=>Number(x.months)===m);
+ const sub=base-Math.round(base*(Number(term&&term.discount_pct)||0)/100);
+ const c=s.discount_code&&CODES.find(x=>String(x.code).toUpperCase()===String(s.discount_code).toUpperCase());
+ let cd=0;if(c)cd=c.type==='percent'?Math.round(sub*Number(c.value)/100):Math.min(Number(c.value)||0,sub);
+ return Math.max(0,sub-cd);
+}
+const revenueOf=s=>s.amount!=null?Number(s.amount):(expectedAmount(s)||0);
+function payments(){
+ return SUBS.filter(s=>s.paid&&(s.status==='active'||s.status==='expired')).map(s=>{
+  const d=new Date(s.payment_confirmed_at||(s.starts_on?s.starts_on+'T12:00:00':null)||s.created_at);
+  return{sub:s,amount:revenueOf(s),date:d,key:d.getFullYear()+'-'+pad(d.getMonth()+1)};
+ });
+}
 
 async function boot(){
  if(typeof supabaseClient==='undefined'){toast('supabase.js missing');return;}
@@ -174,7 +291,7 @@ async function boot(){
  const {data:prof}=await supabaseClient.from('profiles').select('role').eq('id',user.id).single();
  if(!prof||prof.role!=='admin'){
   $('#tabs').style.display='none';$('#stats').style.display='none';
-  ['requests','tiers','instructors','systems'].forEach(k=>$('#tab-'+k).hidden=true);
+  TABS.forEach(k=>$('#tab-'+k).hidden=true);
   const lk=$('#locked');lk.hidden=false;
   lk.innerHTML=`Admin access required.<br>
   <small style="display:block;margin-top:10px;line-height:1.7">
@@ -182,31 +299,44 @@ async function boot(){
   Set this profile's <b>role</b> to <code>admin</code> in the Supabase dashboard, then refresh this page.</small>`;
   return;
  }
+ try{const r=await supabaseClient.rpc('expire_overdue_subscriptions');if(r&&r.data>0)toast(r.data+' plan(s) reached their end date and were expired','ok');}catch(e){}
  await loadAll();
  if(!pending().length)showTab('tiers');
  subscribeRealtime();
  setInterval(()=>{if(!document.hidden)loadAll(true);},30000);
 }
 async function loadAll(quiet){
- const [t,p,s,st]=await Promise.all([
+ const [t,p,s,st,c,at]=await Promise.all([
   supabaseClient.from('platform_tiers').select('*').order('price'),
-  supabaseClient.from('profiles').select('id,full_name,username,email,phone').eq('role','instructor').order('full_name'),
+  supabaseClient.from('profiles').select('*').eq('role','instructor').order('full_name'),
   supabaseClient.from('instructor_subscriptions').select('*').order('created_at',{ascending:false}),
-  supabaseClient.from('platform_settings').select('value').eq('key','payment_details').maybeSingle()
+  supabaseClient.from('platform_settings').select('key,value').in('key',['payment_details','billing','payment_methods']),
+  supabaseClient.from('discount_codes').select('*').order('created_at',{ascending:false}),
+  supabaseClient.from('payment_attempts').select('*').order('created_at',{ascending:false}).limit(60)
  ]);
- TIERS=t.data||[];INSTRUCTORS=p.data||[];SUBS=s.data||[];
+ TIERS=t.data||[];INSTRUCTORS=p.data||[];SUBS=s.data||[];CODES=c.data||[];ATT=(at&&at.data)||[];
+ const bad=[['tiers',t],['instructors',p],['requests',s],['discount codes',c],['online payments',at]].filter(x=>x[1]&&x[1].error);
+ if(bad.length&&!window.__warnedSetup){window.__warnedSetup=true;console.warn('Admin load errors:',bad.map(x=>x[0]+': '+x[1].error.message));
+  toast('Some data could not load ('+bad.map(x=>x[0]).join(', ')+'). Run the Database setup SQL on the Systems tab, then refresh.');}
  if(s.error)toast('Could not load requests: '+s.error.message);
- if(st&&st.data&&st.data.value){PAY={accounts:[],instructions:'',whatsapp:'',...st.data.value};if(!quiet||!$('#acctList').children.length)renderPay();}
- else if(!$('#acctList').children.length)renderPay();
+ const rows=st.data||[],g=k=>{const r=rows.find(x=>x.key===k);return r?r.value:null;};
+ const pd=g('payment_details'),bl=g('billing'),pm=g('payment_methods');
+ PM={paystack:false,manual:true,...(pm||{})};renderPM();
+ if(pd){PAY={accounts:[],instructions:'',whatsapp:'',...pd};}
+ if(bl){BILL={...DEFAULT_BILLING,...bl};}
+ if(!setupLoaded||!quiet){renderPay();renderBilling();setupLoaded=true;}
  const open=pending(),claimed=open.filter(x=>x.payment_claimed_at).length;
  if(quiet&&lastCounts){
-  if(open.length>lastCounts.open){const n=open.find(x=>!lastCounts.ids.includes(x.id));toast('New plan request'+(n?' from '+nameOf(who(n.instructor_id)):''),'ok');}
-  else if(claimed>lastCounts.claimed){const n=open.find(x=>x.payment_claimed_at&&!lastCounts.claimedIds.includes(x.id));toast((n?nameOf(who(n.instructor_id)):'An instructor')+' reported a payment — confirm it','ok');}
+  if(open.length>lastCounts.open){const n=open.find(x=>!lastCounts.ids.includes(x.id));toast('New plan request'+(n?' from '+nameOf(who(n.instructor_id)):''),'ok');adminNotify('New plan request',(n?nameOf(who(n.instructor_id)):'An instructor')+' requested a plan.','req');}
+  else if(claimed>lastCounts.claimed){const n=open.find(x=>x.payment_claimed_at&&!lastCounts.claimedIds.includes(x.id));toast((n?nameOf(who(n.instructor_id)):'An instructor')+' reported a payment — confirm it','ok');adminNotify('Payment reported',(n?nameOf(who(n.instructor_id)):'An instructor')+' says they have paid — confirm it.','pay');}
  }
+ const okNow=ATT.filter(a=>a.status==='success').map(a=>a.id);
+ if(quiet&&lastAttOK){const fresh=ATT.find(a=>a.status==='success'&&!lastAttOK.includes(a.id));if(fresh){const nm=nameOf(who(fresh.instructor_id));toast('💳 '+nm+' paid online — plan activated','ok');adminNotify('Paystack payment received',nm+' paid '+money(fresh.amount_kobo/100)+' — plan activated automatically.','ps');}}
+ lastAttOK=okNow;
  lastCounts={open:open.length,claimed,ids:open.map(x=>x.id),claimedIds:open.filter(x=>x.payment_claimed_at).map(x=>x.id)};
  renderAll();
 }
-function renderAll(){renderStats();renderReqs();renderTiers();renderInstructors();}
+function renderAll(){renderPay2();renderStats();renderReqs();renderTiers();renderInstructors();renderCodes();if(!$('#tab-revenue').hidden)renderRevenue();}
 function subscribeRealtime(){
  try{supabaseClient.channel('admin-subs').on('postgres_changes',{event:'*',schema:'public',table:'instructor_subscriptions'},()=>loadAll(true)).subscribe();}catch(e){}
 }
@@ -214,13 +344,13 @@ function subscribeRealtime(){
 /* ---------- stats ---------- */
 function renderStats(){
  const open=pending(),claimed=open.filter(x=>x.payment_claimed_at).length;
- const act=SUBS.filter(s=>s.status==='active'&&s.paid);
- const mrr=act.reduce((a,s)=>a+Number((tierOf(s.tier_id)||{}).price||0),0);
- const exp=SUBS.filter(s=>s.status==='active'&&s.ends_on&&daysTo(s.ends_on)<=7).length;
+ const act=SUBS.filter(s=>s.status==='active'&&s.paid&&(!s.ends_on||s.ends_on>=todayISO()));
+ const mrr=act.reduce((a,s)=>a+revenueOf(s)/Math.max(1,s.months||1),0);
+ const exp=act.filter(s=>s.ends_on&&daysTo(s.ends_on)<=7).length;
  $('#stats').innerHTML=`
  <div class="stat ${open.length?'alert':''}"><small>Open requests</small><b>${open.length}</b><em>${claimed} payment${claimed===1?'':'s'} reported</em></div>
  <div class="stat"><small>Paid instructors</small><b>${act.length}</b><em>of ${INSTRUCTORS.length} total</em></div>
- <div class="stat"><small>Monthly revenue</small><b>${money(mrr)}</b><em>from active paid plans</em></div>
+ <div class="stat"><small>Monthly recurring</small><b>${money(Math.round(mrr))}</b><em>active plans, per month</em></div>
  <div class="stat"><small>Ending ≤ 7 days</small><b>${exp}</b><em>renewals to chase</em></div>`;
  const c=$('#reqCnt');c.textContent=open.length;c.hidden=!open.length;
  document.title=(open.length?'('+open.length+') ':'')+'Straka — Admin';
@@ -230,82 +360,164 @@ function renderStats(){
 function renderReqs(){
  const open=pending().sort((a,b)=>(!!b.payment_claimed_at-!!a.payment_claimed_at)||(new Date(a.created_at)-new Date(b.created_at)));
  $('#reqSum').textContent=open.length+' open';
+ $('#confBanner').innerHTML=lastConfirmed?`<div class="banner"><span>✅ <b>${esc(lastConfirmed.name)}</b> is now on <b>${esc(lastConfirmed.plan)}</b> until ${esc(lastConfirmed.ends)}.</span>${lastConfirmed.wa?`<a class="btn btn-pine btn-sm" href="${lastConfirmed.wa}" target="_blank" rel="noopener">Tell them on WhatsApp</a>`:''}<button class="btn btn-ghost btn-sm" id="dismissConf" type="button" ${lastConfirmed.wa?'':'style="margin-left:auto"'}>Dismiss</button></div>`:'';
  $('#reqList').innerHTML=open.map(s=>{
   const i=who(s.instructor_id),t=tierOf(s.tier_id)||{name:'Unknown tier',price:0},c=!!s.payment_claimed_at,wa=waLink(i.phone);
+  const exp=expectedAmount(s),paidAmt=revenueOf(s),mismatch=exp!=null&&s.amount!=null&&Math.abs(exp-Number(s.amount))>1;
   return `<div class="reqCard ${c?'claimed':''}" data-sid="${s.id}">
   <div><b>${esc(nameOf(i))}</b><small>${esc(i.email||'')}${i.phone?' · '+esc(i.phone):''}</small></div>
-  <div><b>${esc(t.name)}</b><small>${Number(t.price)>0?money(t.price)+'/mo':'Free'} · up to ${t.max_clients??'—'} clients${t.min_months?' · min '+t.min_months+' mo':''}</small></div>
+  <div><b>${esc(t.name)}</b><small>${Number(t.price)>0?money(t.price)+'/mo':'Free'} · up to ${t.max_clients??'—'} clients</small></div>
   <div>${c?`<span class="chip on"><span class="pulse"></span>Payment reported</span>`:`<span class="chip wait">Awaiting payment</span>`}<small>requested ${ago(s.created_at)}${c?' · reported '+ago(s.payment_claimed_at):''}</small></div>
   <div class="reqAct">
-   <label>Months<input type="number" data-f="months" min="1" max="36" value="${Math.max(1,t.min_months||1)}"></label>
+   <label>Months<input type="number" data-f="months" min="1" max="36" value="${Math.max(1,s.months||1)}"></label>
    <button class="btn btn-pine btn-sm" data-confirm>Confirm &amp; activate</button>
    <button class="btn btn-danger btn-sm" data-reject>Reject</button>
    ${wa?`<a class="btn btn-ghost btn-sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}
+  </div>
+  <div class="reqMeta">
+   <span class="kv">Period <b>${s.months?monthsLbl(s.months):'—'}</b></span>
+   <span class="kv">Expected <b>${Number(t.price)>0?money(paidAmt):'Free'}</b></span>
+   ${s.discount_code?`<span class="kv">Code <b>${esc(s.discount_code)}</b> (−${money(s.discount_amount)})</span>`:''}
+   ${s.payment_reference?`<span class="kv">Ref <b>${esc(s.payment_reference)}</b></span>`:''}
+   ${s.receipt_path?`<button class="btn btn-ghost btn-sm" data-receipt type="button">View receipt</button>`:(c?'<span class="kv" style="color:var(--mut)">No receipt attached</span>':'')}
+   ${mismatch?`<span class="warn">Amount ${money(s.amount)} ≠ computed ${money(exp)}</span>`:''}
   </div></div>`;
  }).join('')||'<div class="empty">No open requests. New ones appear here live.</div>';
  const done=SUBS.filter(s=>s.status!=='pending').slice(0,12);
  $('#reqHist').innerHTML=done.map(s=>{
-  const t=tierOf(s.tier_id)||{name:'—'};
-  const o={active:['on','Activated'],cancelled:['off','Cancelled / rejected'],expired:['mut','Replaced / expired']}[s.status]||['mut',s.status];
-  return `<tr><td>${esc(nameOf(who(s.instructor_id)))}</td><td>${esc(t.name)}</td><td><span class="chip ${o[0]}">${o[1]}</span></td><td><small class="m">${ago(s.payment_confirmed_at||s.created_at)}</small></td></tr>`;
- }).join('')||'<tr><td colspan="4" class="empty">Nothing yet.</td></tr>';
+  const t=tierOf(s.tier_id)||{name:'—'},i=who(s.instructor_id);
+  const o={active:['on','Activated'],cancelled:['off','Cancelled / rejected'],expired:['mut','Expired / replaced']}[s.status]||['mut',s.status];
+  const wa=s.status==='active'?waLink(i.phone,`Hi ${(nameOf(i)||'').split(' ')[0]}, your Straka ${t.name} plan is now active until ${s.ends_on}. Thank you for subscribing! 🎉`):'';
+  return `<tr><td>${esc(nameOf(i))}</td><td>${esc(t.name)}${s.months?' · '+monthsLbl(s.months):''}</td><td><span class="chip ${o[0]}">${o[1]}</span></td><td><small class="m">${ago(s.payment_confirmed_at||s.created_at)}</small></td><td>${wa?`<a class="btn btn-ghost btn-sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}</td></tr>`;
+ }).join('')||'<tr><td colspan="5" class="empty">Nothing yet.</td></tr>';
 }
 $('#reloadReq').addEventListener('click',()=>loadAll());
+function notifyEdge(event,id,extra){
+ try{if(!supabaseClient.functions)return;supabaseClient.functions.invoke('straka-api',{body:{action:'notify',event,subscription_id:id,...(extra||{})}}).then(r=>{if(r&&r.error)console.warn('notify:',r.error.message||r.error);}).catch(e=>console.warn('notify:',e));}catch(e){}
+}
+$('#tab-requests').addEventListener('click',e=>{if(e.target.closest('#dismissConf')){lastConfirmed=null;renderReqs();}});
 $('#reqList').addEventListener('click',async e=>{
  const card=e.target.closest('.reqCard');if(!card)return;
  const sid=card.dataset.sid,s=SUBS.find(x=>String(x.id)===sid);if(!s)return;
  const btn=e.target.closest('button');if(!btn)return;
+ if(btn.hasAttribute('data-receipt')){
+  const w=window.open('','_blank');
+  const {data,error}=await supabaseClient.storage.from('payment-receipts').createSignedUrl(s.receipt_path,300);
+  if(error||!data){if(w)w.close();toast('Could not open receipt: '+(error&&error.message));return;}
+  if(w)w.location=data.signedUrl;else location.href=data.signedUrl;return;
+ }
  if(btn.hasAttribute('data-confirm')){
   const months=Math.min(36,Math.max(1,parseInt(card.querySelector('[data-f="months"]').value)||1));
-  const who_=nameOf(who(s.instructor_id)),t=tierOf(s.tier_id)||{name:'plan'};
-  if(!s.payment_claimed_at&&!confirm(who_+' has not reported a payment yet. Activate '+t.name+' anyway?'))return;
+  const i=who(s.instructor_id),n=nameOf(i),t=tierOf(s.tier_id)||{name:'plan'};
+  if(!s.payment_claimed_at&&!confirm(n+' has not reported a payment yet. Activate '+t.name+' anyway?'))return;
   btn.disabled=true;
-  const start=new Date(),end=new Date(start);end.setMonth(end.getMonth()+months);
-  let patch={status:'active',paid:true,starts_on:iso(start),ends_on:iso(end),payment_confirmed_at:new Date().toISOString()};
+  /* renewing the same plan stacks onto the days they still have */
+  const prev=SUBS.find(x=>x.instructor_id===s.instructor_id&&x.status==='active'&&String(x.tier_id)===String(s.tier_id)&&x.ends_on&&x.ends_on>=todayISO());
+  const startISO=prev?prev.ends_on:todayISO(),endISO=addMonthsISO(startISO,months);
+  let patch={status:'active',paid:true,months,starts_on:startISO,ends_on:endISO,payment_confirmed_at:new Date().toISOString()};
   let r=await supabaseClient.from('instructor_subscriptions').update(patch).eq('id',s.id);
-  if(r.error&&/payment_confirmed_at/.test(r.error.message)){delete patch.payment_confirmed_at;r=await supabaseClient.from('instructor_subscriptions').update(patch).eq('id',s.id);}
+  if(r.error&&/payment_confirmed_at|months/.test(r.error.message)){toast('Run the Database setup SQL (Systems tab) first: '+r.error.message);btn.disabled=false;return;}
   if(r.error){toast('Activation failed: '+r.error.message);btn.disabled=false;return;}
   await supabaseClient.from('instructor_subscriptions').update({status:'expired'}).eq('instructor_id',s.instructor_id).eq('status','active').neq('id',s.id);
   await supabaseClient.from('instructor_subscriptions').update({status:'cancelled'}).eq('instructor_id',s.instructor_id).eq('status','pending').neq('id',s.id);
-  toast(who_+' is now on '+t.name+' until '+patch.ends_on,'ok');loadAll();
+  notifyEdge('confirmed',s.id);
+  lastConfirmed={name:n,plan:t.name,ends:endISO,wa:waLink(i.phone,`Hi ${n.split(' ')[0]}, your Straka ${t.name} plan is now active until ${endISO}. Thank you for subscribing! 🎉`)};
+  toast(n+' is now on '+t.name+' until '+endISO,'ok');loadAll();
  }
  if(btn.hasAttribute('data-reject')){
-  if(!confirm('Reject this request? The instructor will see it as declined.'))return;
+  const reason=prompt('Reject this request? Optionally add a reason (included in the email to the instructor):','');
+  if(reason===null)return;
   btn.disabled=true;
   const {error}=await supabaseClient.from('instructor_subscriptions').update({status:'cancelled'}).eq('id',s.id);
   if(error){toast('Reject failed: '+error.message);btn.disabled=false;return;}
+  notifyEdge('rejected',s.id,{reason:reason.trim()});
   toast('Request rejected','ok');loadAll();
  }
 });
 
 /* ---------- tiers ---------- */
+const isFree=t=>/^free$/i.test(String(t.name||'').trim());
+const STD_TIERS=[
+ {name:'Free',subtitle:'Starter',max_clients:3,clients_label:'3 active clients',tagline:'For new instructors exploring Straka.',features_intro:null,sort_order:1,
+  features:['Manage up to 3 active client relationships','Create instructor and client profiles','Connect with clients through invitations or links','Create basic programs and track progress','Record sessions and attendance','Manage basic subscriptions and payment status','Give clients access to their progress records','Access a basic dashboard'],_new:{price:0,active:true,coming_soon:false}},
+ {name:'Starter',subtitle:'Growing Practice',max_clients:10,clients_label:'10 active clients',tagline:'For independent instructors building a client base.',features_intro:'Everything in Free, plus:',sort_order:2,
+  features:['Manage up to 10 active clients','More detailed progress histories','Session and subscription reminders','Client notes and individual goals','Downloadable client progress summaries','Improved dashboard with client activity'],_new:{price:0,active:false,coming_soon:false}},
+ {name:'Professional',subtitle:'Established Practice',max_clients:20,clients_label:'15–20 active clients',tagline:'For instructors who manage a consistent roster.',features_intro:'Everything in Starter, plus:',sort_order:3,
+  features:['Manage up to 15–20 active clients','Advanced progress reports and comparisons','Program templates for repeatable training','More detailed revenue and subscription insights','Session scheduling and attendance analytics','Personalized client progress summaries','Priority access to new features','Custom branding on shared reports, where supported'],_new:{price:0,active:false,coming_soon:false}},
+ {name:'Business',subtitle:'Scale',max_clients:100,clients_label:'30–100+ clients',tagline:'For academies, studios, and growing service businesses.',features_intro:'Everything in Professional',sort_order:4,
+  features:['Multiple instructors under one organization','Shared client management and team permissions','Organization-wide reporting','Centralized subscription and payment oversight','Staff management and instructor performance reports','Higher limits and administrative controls'],_new:{price:0,active:true,coming_soon:true}}
+];
+function tierState(t){return t.coming_soon?['soon','Coming soon']:t.active?['on','Live']:['mut','Hidden'];}
 function renderTiers(){
- $('#tierRows').innerHTML=TIERS.map(t=>`<tr data-id="${t.id}">
- <td><input type="text" data-f="name" value="${esc(t.name)}"></td>
- <td><input type="number" data-f="price" value="${t.price}" style="width:90px"></td>
- <td><input type="number" data-f="max_clients" value="${t.max_clients}" style="width:70px"></td>
- <td><input type="number" data-f="min_months" value="${t.min_months}" style="width:70px"></td>
- <td><textarea data-f="features" rows="2" style="min-width:180px">${esc((t.features||[]).join('\n'))}</textarea></td>
- <td><label class="switch"><input type="checkbox" data-f="active" ${t.active?'checked':''}><i></i></label></td>
- <td style="white-space:nowrap"><button class="btn btn-pine btn-sm" data-save>Save</button> <button class="btn btn-danger btn-sm" data-del>Delete</button></td></tr>`).join('')
- ||'<tr><td colspan="7" style="color:var(--mut);padding:18px">No tiers yet — add the Free tier to start.</td></tr>';
+ const list=[...TIERS].sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)||(Number(a.price)-Number(b.price)));
+ const live=TIERS.filter(t=>t.active&&!t.coming_soon).length;
+ $('#tierSum').textContent=live+' live · '+TIERS.filter(t=>t.coming_soon).length+' coming soon';
+ $('#tierCards').innerHTML=list.map(t=>{const st=tierState(t);
+  const needsPrice=!isFree(t)&&!(Number(t.price)>0)&&t.active&&!t.coming_soon;
+  return `<div class="tCard ${t.active?'':'off'}" data-id="${t.id}">
+  <div class="tTop"><div><b>${esc(t.name)}</b><span class="tSub">${esc(t.subtitle||'')}</span></div><span class="chip ${st[0]==='soon'?'wait':st[0]}">${st[1]}</span></div>
+  ${needsPrice?'<div class="reqMeta"><span class="warn">No price set — instructors cannot buy this yet</span></div>':''}
+  <div class="tToggles">
+   <div class="tgl"><span>Active<small>Instructors can see this plan</small></span><label class="switch"><input type="checkbox" data-t="active" ${t.active?'checked':''}><i></i></label></div>
+   <div class="tgl"><span>Coming soon<small>Shown, but can't be bought</small></span><label class="switch"><input type="checkbox" data-t="coming_soon" ${t.coming_soon?'checked':''}><i></i></label></div>
+  </div>
+  <div class="tFields">
+   <label class="fl">Name<input type="text" data-f="name" value="${esc(t.name)}"></label>
+   <label class="fl">Subtitle<input type="text" data-f="subtitle" value="${esc(t.subtitle||'')}" placeholder="e.g. Growing Practice"></label>
+   <label class="fl">Price ₦ / month<input type="number" data-f="price" min="0" value="${t.price}"></label>
+   <label class="fl">Max active clients<input type="number" data-f="max_clients" min="0" value="${t.max_clients}"></label>
+   <label class="fl">Clients label<input type="text" data-f="clients_label" value="${esc(t.clients_label||'')}" placeholder="e.g. 15–20 active clients"></label>
+   <label class="fl">Display order<input type="number" data-f="sort_order" value="${t.sort_order||0}"></label>
+   <label class="fl full">Tagline<input type="text" data-f="tagline" value="${esc(t.tagline||'')}" placeholder="One line about who it's for"></label>
+   <label class="fl full">Features heading<input type="text" data-f="features_intro" value="${esc(t.features_intro||'')}" placeholder="e.g. Everything in Free, plus:"></label>
+   <label class="fl full">Features (one per line)<textarea data-f="features" rows="6">${esc((t.features||[]).join('\n'))}</textarea></label>
+  </div>
+  <div class="tFoot"><button class="btn btn-danger btn-sm" data-del type="button">Delete</button><button class="btn btn-pine btn-sm" data-save type="button">Save changes</button></div></div>`;
+ }).join('')||'<div class="empty" style="grid-column:1/-1">No tiers yet. Click <b>Load Straka standard tiers</b> to add Free, Starter, Professional and Business in one go.</div>';
 }
 $('#addTier').addEventListener('click',async()=>{
- const {error}=await supabaseClient.from('platform_tiers').insert({name:'New tier',price:0,max_clients:5,min_months:3,features:['Feature one'],active:false});
- if(error){toast('Add failed: '+error.message);return;}await loadAll();
+ const {error}=await supabaseClient.from('platform_tiers').insert({name:'New tier',price:0,max_clients:5,min_months:3,features:['Feature one'],active:false,sort_order:(TIERS.length+1)});
+ if(error){toast('Add failed: '+error.message+' — run the Database setup SQL first');return;}await loadAll();
 });
-$('#tierRows').addEventListener('click',async e=>{
- const tr=e.target.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;
+$('#loadStd').addEventListener('click',async()=>{
+ if(!confirm('Add the four standard Straka tiers?\n\n• Tiers that already exist (matched by name) keep their price and on/off state — only the wording, client limit and order are refreshed.\n• New paid tiers start HIDDEN at ₦0 so nothing is sold until you set a price and switch them on.\n• Business is added as “Coming soon”.'))return;
+ let added=0,updated=0;
+ for(const s of STD_TIERS){
+  const {_new,...fields}=s,ex=TIERS.find(t=>String(t.name).trim().toLowerCase()===s.name.toLowerCase());
+  const r=ex?await supabaseClient.from('platform_tiers').update(fields).eq('id',ex.id):await supabaseClient.from('platform_tiers').insert({...fields,min_months:0,..._new});
+  if(r.error){toast('Could not save '+s.name+': '+r.error.message+' — run the Database setup SQL first');return;}
+  ex?updated++:added++;
+ }
+ toast('Standard tiers loaded — '+added+' added, '+updated+' updated. Now set prices and switch plans on.','ok');loadAll();
+});
+$('#tierCards').addEventListener('change',async e=>{
+ const k=e.target.dataset&&e.target.dataset.t;if(!k)return;
+ const card=e.target.closest('.tCard'),id=card.dataset.id,t=TIERS.find(x=>String(x.id)===id),on=e.target.checked;
+ if(k==='active'&&on&&!isFree(t)&&!(Number(t.price)>0)&&!t.coming_soon){
+  e.target.checked=false;toast('Set a price first (or mark it Coming soon), then switch it on');return;
+ }
+ const patch={[k]:on};
+ const {error}=await supabaseClient.from('platform_tiers').update(patch).eq('id',id);
+ if(error){e.target.checked=!on;toast('Could not update: '+error.message+(/coming_soon/.test(error.message)?' — run the Database setup SQL first':''));return;}
+ toast(k==='active'?(t.name+(on?' is now visible to instructors':' is now hidden')):(t.name+(on?' marked as Coming soon':' is no longer Coming soon')),'ok');
+ loadAll();
+});
+$('#tierCards').addEventListener('click',async e=>{
+ const card=e.target.closest('.tCard');if(!card)return;const id=card.dataset.id;
  if(e.target.closest('[data-del]')){
   if(!confirm('Delete this tier? Instructors on it fall back to Free.'))return;
   const {error}=await supabaseClient.from('platform_tiers').delete().eq('id',id);
-  if(error){toast('Delete failed: '+error.message);return;}toast('Tier deleted','ok');loadAll();
+  if(error){toast('Delete failed: '+error.message);return;}toast('Tier deleted','ok');loadAll();return;
  }
  if(e.target.closest('[data-save]')){
-  const g=f=>tr.querySelector(`[data-f="${f}"]`);
-  const patch={name:g('name').value.trim(),price:+g('price').value||0,max_clients:Math.max(0,+g('max_clients').value||0),min_months:Math.max(0,+g('min_months').value||0),active:g('active').checked,features:g('features').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+  const g=f=>card.querySelector(`[data-f="${f}"]`),tg=f=>card.querySelector(`[data-t="${f}"]`);
+  const price=Math.max(0,+g('price').value||0),name=g('name').value.trim();
+  if(!name){toast('Give the tier a name');return;}
+  const active=tg('active').checked,soon=tg('coming_soon').checked;
+  if(active&&!soon&&!/^free$/i.test(name)&&!(price>0)){toast('Set a price first (or mark it Coming soon) before it goes live');return;}
+  const patch={name,subtitle:g('subtitle').value.trim()||null,price,max_clients:Math.max(0,+g('max_clients').value||0),clients_label:g('clients_label').value.trim()||null,sort_order:parseInt(g('sort_order').value)||0,tagline:g('tagline').value.trim()||null,features_intro:g('features_intro').value.trim()||null,features:g('features').value.split('\n').map(x=>x.trim()).filter(Boolean),active,coming_soon:soon};
   const {error}=await supabaseClient.from('platform_tiers').update(patch).eq('id',id);
-  if(error){toast('Save failed: '+error.message);return;}toast('Tier saved','ok');loadAll();
+  if(error){toast('Save failed: '+error.message+(/column/.test(error.message)?' — run the Database setup SQL first':''));return;}toast('Tier saved','ok');loadAll();
  }
 });
 
@@ -348,6 +560,162 @@ $('#insRows').addEventListener('click',async e=>{
  toast('Subscription saved — instructor sees it on their Subscription tab','ok');loadAll();
 });
 
+/* ---------- billing periods + discount codes ---------- */
+function renderBilling(){
+ const b=billCfg();
+ $('#bFirst').value=b.first;
+ $('#bTerms').innerHTML=b.terms.map((t,i)=>`<tr data-i="${i}"><td><b>${monthsLbl(Number(t.months))}</b></td>
+  <td><input type="text" data-b="label" value="${esc(t.label||'')}" style="max-width:200px"></td>
+  <td><label class="switch"><input type="checkbox" data-b="enabled" ${t.enabled!==false?'checked':''}><i></i></label></td>
+  <td><input type="number" data-b="pct" min="0" max="90" step="0.5" value="${Number(t.discount_pct)||0}" style="width:90px"></td></tr>`).join('');
+}
+$('#saveBilling').addEventListener('click',async()=>{
+ const terms=[...document.querySelectorAll('#bTerms tr')].map(tr=>{const i=+tr.dataset.i,base=billCfg().terms[i];return{months:Number(base.months),label:tr.querySelector('[data-b=label]').value.trim()||monthsLbl(Number(base.months)),enabled:tr.querySelector('[data-b=enabled]').checked,discount_pct:Math.min(90,Math.max(0,Number(tr.querySelector('[data-b=pct]').value)||0))};});
+ const first=Math.max(1,parseInt($('#bFirst').value)||3);
+ if(!terms.some(t=>t.enabled&&t.months>=first)){toast('Enable at least one period that is ≥ the first-subscription minimum');return;}
+ const v={first_min_months:first,terms};
+ const {error}=await supabaseClient.from('platform_settings').upsert({key:'billing',value:v,updated_at:new Date().toISOString()},{onConflict:'key'});
+ if(error){toast('Save failed: '+error.message+' — run the Database setup SQL');return;}
+ BILL=v;renderBilling();toast('Billing periods saved','ok');
+});
+const usedCount=c=>SUBS.filter(s=>String(s.discount_code||'').toUpperCase()===String(c.code).toUpperCase()&&['pending','active','expired'].includes(s.status)).length;
+function renderCodes(){
+ $('#codeRows').innerHTML=CODES.map(c=>`<tr data-id="${c.id}">
+  <td><input type="text" data-f="code" value="${esc(c.code)}" style="width:130px;text-transform:uppercase;font-family:var(--mono)"></td>
+  <td><select data-f="type" style="width:100px"><option value="percent" ${c.type==='percent'?'selected':''}>% off</option><option value="fixed" ${c.type==='fixed'?'selected':''}>₦ off</option></select></td>
+  <td><input type="number" data-f="value" min="0" value="${c.value}" style="width:90px"></td>
+  <td><select data-f="tier_id" style="width:120px"><option value="">Any plan</option>${TIERS.map(t=>`<option value="${t.id}" ${String(c.tier_id)===String(t.id)?'selected':''}>${esc(t.name)}</option>`).join('')}</select></td>
+  <td><input type="number" data-f="min_months" min="1" value="${c.min_months??''}" placeholder="—" style="width:70px"></td>
+  <td><input type="number" data-f="max_uses" min="1" value="${c.max_uses??''}" placeholder="∞" style="width:70px"></td>
+  <td><b>${usedCount(c)}</b></td>
+  <td><input type="date" data-f="expires_on" value="${c.expires_on||''}" style="width:130px"></td>
+  <td><label class="switch"><input type="checkbox" data-f="active" ${c.active?'checked':''}><i></i></label></td>
+  <td style="white-space:nowrap"><button class="btn btn-pine btn-sm" data-save>Save</button> <button class="btn btn-danger btn-sm" data-del>Delete</button></td></tr>`).join('')
+  ||'<tr><td colspan="10" style="color:var(--mut);padding:18px">No codes yet. Add one to give instructors a discount at checkout.</td></tr>';
+}
+$('#addCode').addEventListener('click',async()=>{
+ const code='STRK'+Math.random().toString(36).slice(2,6).toUpperCase();
+ const {error}=await supabaseClient.from('discount_codes').insert({code,type:'percent',value:10,active:true});
+ if(error){toast('Add failed: '+error.message+' — run the Database setup SQL');return;}
+ toast('Code '+code+' created — edit it and save','ok');loadAll();
+});
+$('#codeRows').addEventListener('click',async e=>{
+ const tr=e.target.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;
+ if(e.target.closest('[data-del]')){
+  if(!confirm('Delete this code? Past requests that used it keep their discount.'))return;
+  const {error}=await supabaseClient.from('discount_codes').delete().eq('id',id);
+  if(error){toast('Delete failed: '+error.message);return;}toast('Code deleted','ok');loadAll();return;
+ }
+ if(e.target.closest('[data-save]')){
+  const g=f=>tr.querySelector(`[data-f="${f}"]`);
+  const type=g('type').value,val=Math.max(0,Number(g('value').value)||0);
+  if(type==='percent'&&val>100){toast('A percentage cannot exceed 100');return;}
+  const code=g('code').value.trim().toUpperCase().replace(/\s+/g,'');
+  if(!code){toast('Enter a code');return;}
+  const patch={code,type,value:val,tier_id:g('tier_id').value||null,min_months:g('min_months').value?Math.max(1,parseInt(g('min_months').value)):null,max_uses:g('max_uses').value?Math.max(1,parseInt(g('max_uses').value)):null,expires_on:g('expires_on').value||null,active:g('active').checked};
+  const {error}=await supabaseClient.from('discount_codes').update(patch).eq('id',id);
+  if(error){toast('Save failed: '+(/duplicate|unique/i.test(error.message)?'that code already exists':error.message));return;}
+  toast('Code saved','ok');loadAll();
+ }
+});
+
+/* ---------- revenue ---------- */
+function renderPay2(){
+ const el=$('#revAtt');if(!el)return;
+ el.innerHTML=ATT.map(a=>{const t=tierOf(a.tier_id)||{name:'—'};
+  const st={success:['on','Paid'],failed:['off','Failed'],initialized:['wait','Opened']}[a.status]||['mut',a.status];
+  return `<tr><td><small class="m">${ago(a.paid_at||a.created_at)}</small></td><td>${esc(nameOf(who(a.instructor_id)))}</td><td>${esc(t.name)} · ${monthsLbl(a.months)}</td><td><b>${money(a.amount_kobo/100)}</b></td><td>${esc(a.channel||'—')}</td><td><span class="chip ${st[0]}" ${a.status==='failed'&&a.gateway_response?'title="'+esc(a.gateway_response)+'"':''}>${st[1]}</span></td><td><small class="m" style="font-family:var(--mono)">${esc(a.reference)}</small></td></tr>`;
+ }).join('')||'<tr><td colspan="7" class="empty">No online payments yet.</td></tr>';
+}
+function renderRevenue(){
+ const pays=payments(),now=new Date();
+ const months=[];
+ for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+pad(d.getMonth()+1),label:d.toLocaleString('en',{month:'short'}),yr:d.getFullYear(),total:0,n:0});}
+ pays.forEach(p=>{const m=months.find(x=>x.key===p.key);if(m){m.total+=p.amount;m.n++;}});
+ const cur=months[11],prev=months[10],total=months.reduce((a,m)=>a+m.total,0),count=months.reduce((a,m)=>a+m.n,0);
+ const delta=prev.total?Math.round((cur.total-prev.total)/prev.total*100):null;
+ $('#revStats').innerHTML=`
+ <div class="stat"><small>This month</small><b>${money(cur.total)}</b><em>${cur.n} payment${cur.n===1?'':'s'}${delta!==null?` · <span class="delta ${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta)}% vs last month</span>`:''}</em></div>
+ <div class="stat"><small>Last month</small><b>${money(prev.total)}</b><em>${prev.n} payment${prev.n===1?'':'s'}</em></div>
+ <div class="stat"><small>Last 12 months</small><b>${money(total)}</b><em>${count} payment${count===1?'':'s'}</em></div>
+ <div class="stat"><small>Average payment</small><b>${money(count?Math.round(total/count):0)}</b><em>across the same period</em></div>`;
+ const max=Math.max(1,...months.map(m=>m.total)),raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),norm=raw/mag;
+ const step=(norm<=1?1:norm<=2?2:norm<=2.5?2.5:norm<=5?5:10)*mag,top=step*4;
+ const W=720,H=270,pL=52,pR=8,pT=14,pB=30,cw=W-pL-pR,ch=H-pT-pB,bw=cw/12;
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue by month">`;
+ for(let i=0;i<=4;i++){const y=pT+ch-ch*i/4;svg+=`<line class="grid" x1="${pL}" x2="${W-pR}" y1="${y}" y2="${y}"/><text x="${pL-8}" y="${y+4}" text-anchor="end">₦${kfmt(step*i)}</text>`;}
+ months.forEach((m,i)=>{
+  const h=top?ch*m.total/top:0,x=pL+i*bw+bw*.18,w=bw*.64,y=pT+ch-h;
+  svg+=`<g><rect class="bar ${i===11?'cur':''}" x="${x}" y="${m.total?y:pT+ch-2}" width="${w}" height="${m.total?h:2}" rx="5"><title>${m.label} ${m.yr}: ${money(m.total)} (${m.n} payment${m.n===1?'':'s'})</title></rect>
+  <text x="${x+w/2}" y="${H-10}" text-anchor="middle">${m.label}</text>${m.total?`<text x="${x+w/2}" y="${y-5}" text-anchor="middle" style="fill:var(--ink)">${kfmt(m.total)}</text>`:''}</g>`;
+ });
+ $('#revChart').innerHTML=svg+'</svg>';
+ const byPlan={};pays.forEach(p=>{const n=(tierOf(p.sub.tier_id)||{name:'Unknown'}).name;(byPlan[n]=byPlan[n]||{n:0,t:0});byPlan[n].n++;byPlan[n].t+=p.amount;});
+ const all=pays.reduce((a,p)=>a+p.amount,0);
+ $('#revPlans').innerHTML=Object.entries(byPlan).sort((a,b)=>b[1].t-a[1].t).map(([n,v])=>`<tr><td><b>${esc(n)}</b></td><td>${v.n}</td><td>${money(v.t)}</td><td>${all?Math.round(v.t/all*100):0}%</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No confirmed payments yet.</td></tr>';
+ const byCode={};pays.filter(p=>p.sub.discount_code).forEach(p=>{const c=String(p.sub.discount_code).toUpperCase();(byCode[c]=byCode[c]||{n:0,d:0});byCode[c].n++;byCode[c].d+=Number(p.sub.discount_amount)||0;});
+ $('#revCodes').innerHTML=Object.entries(byCode).sort((a,b)=>b[1].d-a[1].d).map(([c,v])=>`<tr><td><b>${esc(c)}</b></td><td>${v.n}</td><td>${money(v.d)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No discount codes used yet.</td></tr>';
+}
+$('#expCsv').addEventListener('click',()=>{
+ const rows=[['Date','Instructor','Email','Plan','Months','Amount','Discount code','Discount','Reference']];
+ payments().sort((a,b)=>b.date-a.date).forEach(p=>{const s=p.sub,i=who(s.instructor_id);rows.push([p.date.toISOString().slice(0,10),nameOf(i),i.email||'',(tierOf(s.tier_id)||{}).name||'',s.months||'',p.amount,s.discount_code||'',s.discount_amount||'',s.payment_reference||'']);});
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='straka-payments-'+todayISO()+'.csv';document.body.appendChild(a);a.click();a.remove();
+});
+
+/* ---------- audit log ---------- */
+const fv=v=>v===null||v===undefined?'—':(typeof v==='object'?JSON.stringify(v):String(v));
+function auditText(a){
+ const d=a.detail||{},t=a.target_table,op=a.action,keys=Object.keys(d);
+ if(t==='instructor_subscriptions'){
+  const s=SUBS.find(x=>String(x.id)===String(a.target_id));
+  const iid=op==='update'?(s&&s.instructor_id):d.instructor_id,tid=op==='update'?(s&&s.tier_id):d.tier_id;
+  const inst=nameOf(who(iid)),tier=(tierOf(tid)||{}).name||'a plan';
+  if(op==='insert')return inst+' requested '+tier+(d.months?' ('+monthsLbl(d.months)+')':'')+(d.status&&d.status!=='pending'?' — created as '+d.status:'');
+  if(op==='delete')return 'Subscription record deleted ('+inst+', '+tier+')';
+  if(d.status){const to=d.status.to;
+   if(to==='active')return inst+'\'s '+tier+' plan was activated'+(d.ends_on?' until '+d.ends_on.to:'');
+   if(to==='expired')return inst+'\'s '+tier+' plan expired or was replaced';
+   if(to==='cancelled')return inst+'\'s '+tier+' request was cancelled or rejected';}
+  if(d.payment_claimed_at)return inst+' reported payment for '+tier;
+  if(d.receipt_path)return inst+' uploaded a payment receipt';
+  if(d.tier_id)return inst+' changed the requested plan to '+((tierOf(d.tier_id.to)||{}).name||'another plan');
+  return inst+'\'s subscription was edited ('+keys.join(', ')+')';
+ }
+ if(t==='platform_tiers'){
+  const nm=op==='update'?((tierOf(a.target_id)||{}).name||'tier'):(d.name||'tier');
+  if(op==='insert')return 'Tier created: '+nm;if(op==='delete')return 'Tier deleted: '+nm;
+  return 'Tier "'+nm+'" edited — '+keys.slice(0,3).map(k=>k+': '+fv(d[k].from)+' → '+fv(d[k].to)).join('; ');
+ }
+ if(t==='platform_settings'){const k=a.target_id;return (k==='payment_details'?'Payment details':k==='billing'?'Billing periods':'Setting "'+k+'"')+(op==='insert'?' created':op==='delete'?' removed':' updated');}
+ if(t==='discount_codes'){
+  const c=op==='update'?((CODES.find(x=>String(x.id)===String(a.target_id))||{}).code||(d.code&&d.code.to)||'code'):(d.code||'code');
+  if(op==='insert')return 'Discount code '+c+' created';if(op==='delete')return 'Discount code '+c+' deleted';
+  return 'Discount code '+c+' edited — '+keys.slice(0,3).map(k=>k+': '+fv(d[k].from)+' → '+fv(d[k].to)).join('; ');
+ }
+ return t+' '+op;
+}
+async function loadAudit(reset){
+ if(reset){AUD=[];audN=0;audEnd=false;audFailed=false;}
+ const {data,error}=await supabaseClient.from('audit_log').select('*').order('created_at',{ascending:false}).range(audN,audN+99);
+ if(error){audFailed=true;$('#audList').innerHTML=`<div class="empty">Audit log isn't set up yet — run the Database setup SQL on the Systems tab.<br><small class="m">${esc(error.message)}</small></div>`;$('#audMore').innerHTML='';return;}
+ AUD=AUD.concat(data||[]);audN+=(data||[]).length;if((data||[]).length<100)audEnd=true;
+ renderAudit();
+}
+function renderAudit(){
+ const q=($('#audQ').value||'').toLowerCase(),tt=$('#audT').value;
+ const rows=AUD.filter(a=>(!tt||a.target_table===tt)&&(!q||(auditText(a)+' '+(a.actor_name||'')).toLowerCase().includes(q)));
+ $('#audList').innerHTML=rows.map((a,i)=>{
+  const d=a.detail||{},det=a.action==='update'?Object.entries(d).map(([k,v])=>k+': '+fv(v.from)+'  →  '+fv(v.to)).join('\n'):JSON.stringify(d,null,1);
+  return `<div class="audRow" data-i="${i}"><time>${new Date(a.created_at).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}<br>${ago(a.created_at)}</time>
+  <div>${esc(auditText(a))}<br><small>by ${esc(a.actor_name||'System')}</small></div><button type="button" data-tgl>details</button><div class="audDet">${esc(det)}</div></div>`;
+ }).join('')||'<div class="empty">No matching entries.</div>';
+ $('#audMore').innerHTML=audEnd?'':'<button class="btn btn-ghost btn-sm" id="audLoadMore" type="button">Load older entries</button>';
+}
+$('#audList').addEventListener('click',e=>{const b=e.target.closest('[data-tgl]');if(b)b.closest('.audRow').classList.toggle('open');});
+$('#audMore').addEventListener('click',e=>{if(e.target.closest('#audLoadMore'))loadAudit(false);});
+$('#audQ').addEventListener('input',renderAudit);$('#audT').addEventListener('change',renderAudit);$('#audReload').addEventListener('click',()=>loadAudit(true));
+
 /* ---------- systems: payment details ---------- */
 function renderPay(){
  $('#acctList').innerHTML=(PAY.accounts||[]).map((a,i)=>`<div class="acctRow" data-i="${i}">
@@ -367,7 +735,7 @@ function renderPrev(){
  const p=readPay(),ac=p.accounts.filter(a=>a.bank||a.number||a.name);
  const steps=p.instructions?p.instructions.split('\n').map(x=>x.trim()).filter(Boolean):['Transfer exactly the plan amount to the account above.','Use your username as the payment reference.'];
  $('#payPrev').innerHTML=(ac.map(a=>`<div class="prevAcct"><div><small>${esc(a.bank||'Bank')}</small><b>${esc(a.name||'Account name')}</b></div><span class="n">${esc(a.number||'—')}</span></div>`).join('')||'<small class="m">No account set — instructors will be told to contact support.</small>')
- +`<ol style="margin:10px 0 0 18px;font-size:13px">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}<li>Come back and tap <b>I've made payment</b>.</li></ol>
+ +`<ol style="margin:10px 0 0 18px;font-size:13px">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}<li><b>Upload your receipt</b> (or type the transfer reference).</li><li>Tap <b>I've made payment</b>.</li></ol>
  <small class="m" style="display:block;margin-top:8px">⏱ Admin confirmation takes less than a minute.</small>`;
 }
 $('#addAcct').addEventListener('click',()=>{PAY=readPay();PAY.accounts.push({bank:'',name:'',number:''});renderPay();});
@@ -383,8 +751,23 @@ $('#savePay').addEventListener('click',async()=>{
  toast('Payment details saved — instructors see them immediately','ok');
 });
 
-/* ---------- systems: DB setup helper ---------- */
-const SQL=`-- 1) Settings table (payment details live here)
+/* ---------- systems: email check + DB setup ---------- */
+const SQL=`-- =====================================================================
+-- STRAKA — tiers, Paystack payments, billing, receipts, discounts, audit log, auto-expiry
+-- Run once in Supabase → SQL editor. Safe to re-run.
+-- =====================================================================
+
+-- 0) Contact columns on profiles (admin list + emails read these) ----------
+alter table public.profiles
+  add column if not exists email text,
+  add column if not exists phone text;
+-- fill in missing emails from the login accounts
+update public.profiles p
+   set email = u.email
+  from auth.users u
+ where u.id = p.id and (p.email is null or p.email = '');
+
+-- 1) Settings table (payment details + billing terms live here) --------
 create table if not exists public.platform_settings (
   key text primary key,
   value jsonb not null default '{}'::jsonb,
@@ -400,12 +783,55 @@ create policy "settings admin write" on public.platform_settings
   using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
   with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
 
--- 2) Request tracking
+-- 2) Subscription request columns ---------------------------------------
 alter table public.instructor_subscriptions
+  add column if not exists months int,
+  add column if not exists amount numeric,
+  add column if not exists discount_code text,
+  add column if not exists discount_amount numeric,
+  add column if not exists payment_reference text,
+  add column if not exists receipt_path text,
   add column if not exists payment_claimed_at timestamptz,
   add column if not exists payment_confirmed_at timestamptz;
 
--- 3) Access rules on instructor_subscriptions
+-- 2b) Tier marketing fields + "coming soon" flag ---------------------------
+alter table public.platform_tiers
+  add column if not exists subtitle text,
+  add column if not exists tagline text,
+  add column if not exists clients_label text,
+  add column if not exists features_intro text,
+  add column if not exists coming_soon boolean not null default false,
+  add column if not exists sort_order int not null default 0;
+
+-- 2c) Online payments (Paystack). Only the server function writes here. -----
+create table if not exists public.payment_attempts (
+  id uuid primary key default gen_random_uuid(),
+  reference text not null unique,
+  subscription_id text not null,
+  instructor_id uuid not null,
+  tier_id text not null,
+  months int not null,
+  amount_kobo bigint not null,
+  discount_code text,
+  discount_amount numeric,
+  status text not null default 'initialized' check (status in ('initialized','success','failed')),
+  channel text,
+  gateway_response text,
+  paid_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists payment_attempts_inst_idx on public.payment_attempts (instructor_id, created_at desc);
+alter table public.payment_attempts enable row level security;
+drop policy if exists "attempts read own" on public.payment_attempts;
+create policy "attempts read own" on public.payment_attempts
+  for select to authenticated using (instructor_id = auth.uid());
+drop policy if exists "attempts admin read" on public.payment_attempts;
+create policy "attempts admin read" on public.payment_attempts
+  for select to authenticated
+  using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+-- (no insert/update policies on purpose: instructors can never create or edit a payment)
+
+-- 3) Access rules on instructor_subscriptions ----------------------------
 alter table public.instructor_subscriptions enable row level security;
 drop policy if exists "inst sub read own" on public.instructor_subscriptions;
 create policy "inst sub read own" on public.instructor_subscriptions
@@ -426,18 +852,328 @@ create policy "admin manage subs" on public.instructor_subscriptions
   using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
   with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
 
--- 4) Live updates (ignore the error if already added)
-alter publication supabase_realtime add table public.instructor_subscriptions;`;
+-- 4) Discount codes ------------------------------------------------------
+create table if not exists public.discount_codes (
+  id uuid primary key default gen_random_uuid(),
+  code text not null,
+  type text not null default 'percent' check (type in ('percent','fixed')),
+  value numeric not null default 0,
+  max_uses int,
+  expires_on date,
+  tier_id text,
+  min_months int,
+  active boolean not null default true,
+  note text,
+  created_at timestamptz default now()
+);
+create unique index if not exists discount_codes_code_uq on public.discount_codes (upper(code));
+alter table public.discount_codes enable row level security;
+drop policy if exists "admin manage codes" on public.discount_codes;
+create policy "admin manage codes" on public.discount_codes
+  for all to authenticated
+  using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
+  with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+
+-- Instructors never read the codes table; they validate one code at a time.
+create or replace function public.validate_discount(p_code text, p_tier_id text, p_months int)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  d public.discount_codes;
+  used int;
+begin
+  select * into d from public.discount_codes
+   where upper(code) = upper(trim(p_code)) limit 1;
+  if not found or not d.active then
+    return jsonb_build_object('valid', false, 'reason', 'That code is not valid');
+  end if;
+  if d.expires_on is not null and d.expires_on < current_date then
+    return jsonb_build_object('valid', false, 'reason', 'That code has expired');
+  end if;
+  if d.tier_id is not null and d.tier_id <> p_tier_id then
+    return jsonb_build_object('valid', false, 'reason', 'That code does not apply to this plan');
+  end if;
+  if d.min_months is not null and p_months < d.min_months then
+    return jsonb_build_object('valid', false, 'reason', 'This code needs at least ' || d.min_months || ' months');
+  end if;
+  if d.max_uses is not null then
+    select count(*) into used from public.instructor_subscriptions s
+     where upper(s.discount_code) = upper(d.code)
+       and s.status in ('pending','active','expired')
+       and s.instructor_id <> auth.uid();
+    if used >= d.max_uses then
+      return jsonb_build_object('valid', false, 'reason', 'That code has been fully redeemed');
+    end if;
+  end if;
+  return jsonb_build_object('valid', true, 'code', d.code, 'type', d.type, 'value', d.value);
+end;
+$$;
+grant execute on function public.validate_discount(text, text, int) to authenticated;
+
+-- 5) Receipts bucket (private) -------------------------------------------
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('payment-receipts', 'payment-receipts', false, 5242880,
+        array['image/jpeg','image/png','image/webp','application/pdf'])
+on conflict (id) do update
+  set file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "receipts upload own" on storage.objects;
+create policy "receipts upload own" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'payment-receipts'
+              and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "receipts read own or admin" on storage.objects;
+create policy "receipts read own or admin" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'payment-receipts'
+         and ((storage.foldername(name))[1] = auth.uid()::text
+              or exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')));
+
+-- 6) Audit log (written by triggers — nobody can edit it from the app) ----
+create table if not exists public.audit_log (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  actor_id uuid,
+  actor_name text,
+  action text not null,
+  target_table text not null,
+  target_id text,
+  detail jsonb
+);
+create index if not exists audit_log_created_idx on public.audit_log (created_at desc);
+alter table public.audit_log enable row level security;
+drop policy if exists "admin read audit" on public.audit_log;
+create policy "admin read audit" on public.audit_log
+  for select to authenticated
+  using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+
+create or replace function public.audit_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  o jsonb;
+  n jsonb;
+  changed jsonb;
+  actor uuid := auth.uid();
+  aname text;
+  tid text;
+begin
+  if tg_op = 'DELETE' then
+    o := to_jsonb(old);
+    tid := coalesce(o->>'id', o->>'key');
+    changed := o;
+  elsif tg_op = 'INSERT' then
+    n := to_jsonb(new);
+    tid := coalesce(n->>'id', n->>'key');
+    changed := n;
+  else
+    o := to_jsonb(old);
+    n := to_jsonb(new);
+    tid := coalesce(n->>'id', n->>'key');
+    select coalesce(jsonb_object_agg(e.key, jsonb_build_object('from', o->e.key, 'to', e.value)), '{}'::jsonb)
+      into changed
+      from jsonb_each(n) e
+     where (o->e.key) is distinct from e.value
+       and e.key <> 'updated_at';
+    if changed = '{}'::jsonb then
+      return new;
+    end if;
+  end if;
+  select coalesce(p.full_name, p.email) into aname from public.profiles p where p.id = actor;
+  insert into public.audit_log (actor_id, actor_name, action, target_table, target_id, detail)
+  values (actor, coalesce(aname, case when actor is null then 'System' end),
+          lower(tg_op), tg_table_name, tid, changed);
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists audit_subs on public.instructor_subscriptions;
+create trigger audit_subs after insert or update or delete on public.instructor_subscriptions
+  for each row execute function public.audit_change();
+drop trigger if exists audit_tiers on public.platform_tiers;
+create trigger audit_tiers after insert or update or delete on public.platform_tiers
+  for each row execute function public.audit_change();
+drop trigger if exists audit_settings on public.platform_settings;
+create trigger audit_settings after insert or update or delete on public.platform_settings
+  for each row execute function public.audit_change();
+drop trigger if exists audit_codes on public.discount_codes;
+create trigger audit_codes after insert or update or delete on public.discount_codes
+  for each row execute function public.audit_change();
+
+-- 7) Auto-expire plans on their end date ----------------------------------
+create or replace function public.expire_overdue_subscriptions()
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare n int;
+begin
+  update public.instructor_subscriptions
+     set status = 'expired'
+   where status = 'active' and ends_on is not null and ends_on < current_date;
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+grant execute on function public.expire_overdue_subscriptions() to authenticated;
+
+-- Daily schedule. Needs the pg_cron extension (Database -> Extensions -> pg_cron).
+-- Wrapped so that a missing extension only prints a notice instead of failing the script.
+do $$
+begin
+  create extension if not exists pg_cron;
+  begin
+    perform cron.unschedule('straka-expire-plans');
+  exception when others then
+    null;
+  end;
+  perform cron.schedule('straka-expire-plans', '5 0 * * *', 'select public.expire_overdue_subscriptions();');
+exception when others then
+  raise notice 'pg_cron is not set up (%). Plans still expire when the app opens.', sqlerrm;
+end $$;
+
+-- 8) Live updates (safe to re-run: ignores "already a member of the publication")
+do $$
+begin
+  alter publication supabase_realtime add table public.instructor_subscriptions;
+exception
+  when duplicate_object then null;
+  when undefined_object then null;
+end $$;
+
+-- 9) Table permissions for the Data API ---------------------------------------
+-- Newer Supabase projects do NOT hand out table access automatically, which shows up as
+-- "permission denied for table ...". Row-level security (above) still decides which ROWS
+-- each person may see; these grants only let the API reach the tables at all.
+grant usage on schema public to anon, authenticated, service_role;
+
+grant select, insert, update, delete on public.platform_settings to authenticated;
+grant select, insert, update, delete on public.discount_codes     to authenticated;
+grant select                         on public.audit_log          to authenticated;
+grant select                         on public.payment_attempts   to authenticated;
+grant select, insert, update, delete on public.instructor_subscriptions to authenticated;
+
+-- The server function (service_role) needs access too.
+grant all on public.platform_settings, public.discount_codes, public.audit_log,
+             public.payment_attempts, public.instructor_subscriptions to service_role;
+grant all on public.platform_tiers, public.profiles to service_role;
+`;
 $('#sqlBox').textContent=SQL;
 $('#copySql').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SQL);toast('SQL copied','ok');}catch(e){toast('Could not copy — select the text manually');}});
+const row=(ok,t,e)=>`<div><span>${ok?'✅':'❌'}</span><span>${t}${ok?'':' — <small class="m">'+esc(e||'')+'</small>'}</span></div>`;
+let LASTPING=null;
+async function pingFn(){
+ const r=await supabaseClient.functions.invoke('straka-api',{body:{action:'ping'}});
+ if(r.error){
+  let m=r.error.message||'Request failed';
+  if(r.error.name==='FunctionsFetchError'||/Failed to send a request/i.test(m)){const d=await diagnoseFn();const er=new Error(d.text);er.diag=d;throw er;}
+  try{if(r.error.context&&r.error.context.json){const j=await r.error.context.json();if(j&&j.error)m=j.error;}}catch(e){}
+  throw new Error(m);
+ }
+ return LASTPING=r.data||{};
+}
+const fnUrl=()=>((supabaseClient.supabaseUrl||'').replace(/\/$/,''))+'/functions/v1/straka-api';
+/** Works out WHY the browser can't reach the function and says so in plain words. */
+async function diagnoseFn(){
+ const url=fnUrl();
+ try{
+  const r=await fetch(url,{method:'GET'});let j=null;try{j=await r.json();}catch(e){}
+  if(r.status===404||(j&&(j.code==='NOT_FOUND'||/not\s*found/i.test(String(j.message||'')))))return{kind:'missing',url,text:'No function called “straka-api” exists on this project. The name must match exactly — create it (or rename it) and Deploy.'};
+  if(j&&j.error==='Please sign in again')return{kind:'ok',url,text:'The function is running and answering. Sign out and back in, then try again.'};
+  if(j&&/authorization|jwt/i.test(String(j.message||j.msg||'')))return{kind:'jwt',url,text:'The function is deployed, but “Enforce JWT verification” is ON. Open the function → Details → switch it OFF → Save.'};
+  if(r.status>=500||(j&&/BOOT_ERROR|failed to start|worker/i.test(JSON.stringify(j))))return{kind:'crash',url,text:'The function is deployed but crashed while starting (status '+r.status+'). Open Edge Functions → straka-api → Logs to read the exact error. Make sure you pasted the latest index.ts into the single index.ts file, then Deploy again.'};
+  return{kind:'other',url,text:'The function answered unexpectedly ('+r.status+'): '+JSON.stringify(j)};
+ }catch(e){
+  try{await fetch(url,{mode:'no-cors'});
+   return{kind:'nocors',url,text:'The server answers, but not in a way the browser accepts. Either “Enforce JWT verification” is still ON, or the function crashed while starting. Open Edge Functions → straka-api → Logs to see the exact error, make sure you pasted the latest index.ts, and redeploy.'};
+  }catch(e2){return{kind:'net',url,text:'Your browser cannot reach your Supabase project at all (offline, ad-blocker, or wrong project URL).'};}
+ }
+}
+$('#pingFn').addEventListener('click',async()=>{
+ const out=$('#pingOut');out.innerHTML='<div>Checking…</div>';
+ try{
+  const d=await pingFn();
+  out.innerHTML=row(true,'Server function <code>straka-api</code> is deployed')
+   +row(!!d.paystack_configured,'Paystack key is set'+(d.paystack_mode?' ('+d.paystack_mode+' mode)':''),'Add the PAYSTACK_SECRET_KEY secret')
+   +row(!!d.resend_configured,'Email sending is set up (Resend)','Optional — add RESEND_API_KEY')
+   +`<div><span>🔗</span><span>Webhook URL — paste into Paystack:<div class="urlBox"><code>${esc(d.webhook_url||'')}</code><button class="btn btn-ghost btn-sm" type="button" id="copyHook">Copy</button></div></span></div>`
+   +row(true,'Alerts go to <b>'+esc(d.admin_email||'—')+'</b>');
+ }catch(e){out.innerHTML=row(false,'Server function <code>straka-api</code> is reachable',(e&&e.message)||'Deploy it first (see the steps above)')+(e&&e.diag?`<div><span>🔎</span><span><small class="m">Open this address in a new tab to see what the server says: </small><a href="${esc(e.diag.url)}" target="_blank" rel="noopener">${esc(e.diag.url)}</a><br><small class="m">Healthy = a short message saying “Please sign in again”.</small></span></div>`:'');}
+});
+document.addEventListener('click',async e=>{if(e.target.id==='copyHook'&&LASTPING){try{await navigator.clipboard.writeText(LASTPING.webhook_url);toast('Webhook URL copied','ok');}catch(x){toast('Select and copy it manually');}}});
+function renderPM(){const a=$('#pmPaystack'),b=$('#pmManual');if(a)a.checked=!!PM.paystack;if(b)b.checked=PM.manual!==false;}
+async function savePM(next,revert){
+ const {error}=await supabaseClient.from('platform_settings').upsert({key:'payment_methods',value:next,updated_at:new Date().toISOString()},{onConflict:'key'});
+ if(error){revert();toast('Could not save: '+error.message+' — run the Database setup SQL first');return false;}
+ PM=next;toast('Payment methods updated','ok');return true;
+}
+$('#pmPaystack').addEventListener('change',async e=>{
+ const on=e.target.checked;
+ if(on){
+  try{const d=await pingFn();if(!d.paystack_configured)throw new Error('The Paystack secret key is not set yet');}
+  catch(err){e.target.checked=false;toast('Finish the Paystack setup first — '+err.message+'. Use “Test connection”.');return;}
+ }
+ if(!on&&PM.manual===false){e.target.checked=true;toast('Keep at least one payment method switched on');return;}
+ await savePM({...PM,paystack:on},()=>{e.target.checked=!on;});
+});
+$('#pmManual').addEventListener('change',async e=>{
+ const on=e.target.checked;
+ if(!on&&!PM.paystack){e.target.checked=true;toast('Keep at least one payment method switched on');return;}
+ await savePM({...PM,manual:on},()=>{e.target.checked=!on;});
+});
+
 $('#chkSetup').addEventListener('click',async()=>{
  const out=$('#chkOut');out.innerHTML='<div>Checking…</div>';
- const a=await supabaseClient.from('platform_settings').select('key').limit(1);
- const b=await supabaseClient.from('instructor_subscriptions').select('payment_claimed_at,payment_confirmed_at').limit(1);
- const row=(ok,t,e)=>`<div><span>${ok?'✅':'❌'}</span><span>${t}${ok?'':' — <small class="m">'+esc(e||'')+'</small>'}</span></div>`;
- out.innerHTML=row(!a.error,'platform_settings table readable',a.error&&a.error.message)+row(!b.error,'Request tracking columns exist',b.error&&b.error.message)
-  +'<div><span>ℹ️</span><span><small class="m">Instructor-side permissions are covered by section 3 of the SQL; re-run it if instructors see “check table permissions”.</small></span></div>';
+ const c=await Promise.all([
+  supabaseClient.from('platform_settings').select('key').limit(1),
+  supabaseClient.from('instructor_subscriptions').select('months,amount,discount_code,discount_amount,payment_reference,receipt_path,payment_claimed_at,payment_confirmed_at').limit(1),
+  supabaseClient.from('platform_tiers').select('subtitle,tagline,clients_label,features_intro,coming_soon,sort_order').limit(1),
+  supabaseClient.from('payment_attempts').select('id').limit(1),
+  supabaseClient.from('discount_codes').select('id').limit(1),
+  supabaseClient.from('audit_log').select('id').limit(1),
+  supabaseClient.storage.from('payment-receipts').list('',{limit:1}),
+  supabaseClient.rpc('validate_discount',{p_code:'__check__',p_tier_id:'x',p_months:1}),
+  supabaseClient.rpc('expire_overdue_subscriptions')
+ ]);
+ const m=x=>x&&x.error&&x.error.message;
+ out.innerHTML=row(!c[0].error,'Settings table',m(c[0]))+row(!c[1].error,'Billing, receipt & request-tracking columns',m(c[1]))+row(!c[2].error,'Tier details & “Coming soon” columns',m(c[2]))+row(!c[3].error,'Online payments table',m(c[3]))+row(!c[4].error,'Discount codes table',m(c[4]))+row(!c[5].error,'Audit log',m(c[5]))+row(!c[6].error,'Private receipts bucket',m(c[6]))+row(!c[7].error,'Code validation function',m(c[7]))+row(!c[8].error,'Auto-expiry function',m(c[8]))
+  +'<div><span>ℹ️</span><span><small class="m">The daily auto-expiry schedule needs the pg_cron extension (Database → Extensions). Without it, plans still expire the moment an instructor or admin opens the app.</small></span></div>';
 });
+
+/* ---------- desktop alerts (secondary to the in-page toasts) ---------- */
+const AKEY='straka_admin_alerts',nsup='Notification' in window;
+function syncAlertBtn(){
+ const b=$('#alertBtn');if(!b||!nsup)return;
+ b.hidden=false;
+ if(Notification.permission==='denied'){b.textContent='🔕 Alerts blocked in browser';b.disabled=true;return;}
+ const on=Notification.permission==='granted'&&localStorage.getItem(AKEY)==='1';
+ b.textContent=on?'🔔 Desktop alerts on — turn off':'🔔 Turn on desktop alerts';
+}
+$('#alertBtn').addEventListener('click',async()=>{
+ if(Notification.permission==='granted'&&localStorage.getItem(AKEY)==='1'){localStorage.removeItem(AKEY);syncAlertBtn();toast('Desktop alerts off','ok');return;}
+ let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
+ if(p==='granted'){localStorage.setItem(AKEY,'1');toast('Desktop alerts on — you will be pinged when this tab is in the background','ok');}
+ syncAlertBtn();
+});
+async function adminNotify(title,body,tag){
+ if(!nsup||Notification.permission!=='granted'||localStorage.getItem(AKEY)!=='1')return;
+ if(document.visibilityState==='visible'&&document.hasFocus())return;
+ const o={body,icon:'/assets/icons/icon-192.png',badge:'/assets/icons/favicon-48.png',tag:tag||'straka-admin'};
+ try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,o);return;}}catch(e){}
+ try{const n=new Notification(title,o);n.onclick=()=>{window.focus();n.close();};}catch(e){}
+}
+syncAlertBtn();
 boot();
 </script>
 </body>

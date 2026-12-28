@@ -3,8 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Straka — Instructor Console</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%230E3B2E' stroke-width='14' stroke-dasharray='180 60' stroke-linecap='round'/><circle cx='50' cy='50' r='12' fill='%23EFA51C'/></svg>">
+<title>Straka — Instructor Console | Clients, Sessions &amp; Subscriptions</title>
+<meta name="description" content="Straka is the instructor console for coaches, trainers and studios — manage clients, sessions, programs, progress and subscriptions in one place.">
+<meta name="application-name" content="Straka">
+<meta name="author" content="Straka">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0E3B2E">
+<link rel="canonical" href="https://YOUR-DOMAIN/">
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Straka">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Icons -->
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icons/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Straka">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="Straka — Run your coaching practice, without the admin">
+<meta property="og:description" content="Clients, sessions, programs, progress and subscriptions — organised in one place for coaches, trainers and studios.">
+<meta property="og:url" content="https://YOUR-DOMAIN/">
+<meta property="og:image" content="https://YOUR-DOMAIN/assets/social-preview.png">
+<meta property="og:image:secure_url" content="https://YOUR-DOMAIN/assets/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straka instructor console — clients, sessions, progress and payments">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Straka — Run your coaching practice, without the admin">
+<meta name="twitter:description" content="Clients, sessions, programs, progress and subscriptions — organised in one place.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/assets/social-preview.png">
+<meta name="twitter:image:alt" content="Straka instructor console — clients, sessions, progress and payments">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Straka","url":"https://YOUR-DOMAIN/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Instructor console for coaches, trainers and studios to manage clients, sessions, programs, progress and subscriptions.","image":"https://YOUR-DOMAIN/assets/social-preview.png","offers":{"@type":"Offer","price":"0","priceCurrency":"NGN"}}
+</script>
 
 <!-- ===== Tailwind (utility layer, themed to Straka console tokens) ===== -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -38,7 +82,7 @@ tailwind.config = {
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase.js"></script>
 <script src="/js/connections.js"></script>
@@ -815,6 +859,66 @@ kbd[data-kbd],.cmdkHead kbd{font:600 10px var(--mono);color:var(--mut);border:1p
 html[data-theme=dark] .payCard{background:var(--paper)}
 html[data-theme=dark] .payAcct,html[data-theme=dark] .payWait{background:#132119}
 
+
+/* ============ BILLING TERMS · PROOF OF PAYMENT ============ */
+.termGrid{display:grid;gap:10px;margin:12px 0}
+.termCard{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;flex-wrap:wrap}
+.termCard input{accent-color:var(--pine);width:18px;height:18px;flex:none}
+.termCard>div:nth-of-type(1){flex:1;min-width:110px}
+.termCard b{display:block;font-size:14px}
+.termCard small{display:block;color:var(--mut);font-size:12px}
+.termCard.on{border-color:var(--gold2);background:var(--amber-bg);box-shadow:0 0 0 3px rgba(239,165,28,.18)}
+.tmPrice{text-align:right}
+.tmPrice b{font:600 16px var(--mono)}
+.tmPrice s{color:var(--mut);font-size:12px}
+.tmNote{padding:11px 13px;border-radius:10px;background:var(--sage,rgba(14,59,46,.08));font-size:12.5px;color:var(--pine)}
+.tmCoupon{display:flex;gap:8px}
+.tmCoupon input,.payProof input[type=text]{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 14px var(--body);background:#fff;outline:none;width:100%;color:var(--ink)}
+.tmCoupon input{flex:1;text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono)}
+.tmMsg{min-height:18px;font-size:12px;color:var(--red);margin:6px 2px}
+.tmMsg.ok{color:var(--ok)}
+.tmSum{margin-top:6px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.tmSum div{display:flex;justify-content:space-between;gap:10px}
+.tmSum .tot{font-size:15px;font-weight:700;border-top:1px solid var(--line2);padding-top:8px}
+.payProof{margin-top:16px;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.payProof>b{display:block;font-size:13.5px}
+.payProof>small{display:block;color:var(--mut);font-size:12px;margin:3px 0 10px}
+.fileRow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.fileRow em{font-style:normal;font-size:12px;color:var(--mut);word-break:break-all}
+.proofOk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;margin-top:12px}
+.payMeta{font-size:12.5px;color:var(--mut);margin:-6px 0 12px}
+.modal .termCard{flex-direction:row;align-items:center;gap:12px;font:inherit;color:var(--ink);letter-spacing:0}
+.modal label.btn{flex-direction:row;align-items:center;letter-spacing:0;color:var(--ink);font:600 12px var(--body)}
+.modal .payRef code,.payRef code{background:var(--sage,rgba(14,59,46,.08))}
+@media(max-width:640px){.termCard{padding:11px 12px}.tmPrice{text-align:left;width:100%;padding-left:30px}.fileRow .btn{width:100%}}
+html[data-theme=dark] .termCard,html[data-theme=dark] .payProof{background:#132119}
+
+
+/* ============ PLAN CARDS · COMING SOON · PAYSTACK · PWA ============ */
+#tierGrid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.tierCard{position:relative}
+.tierSub{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);margin-top:-6px}
+.tierTag{font-size:12.5px;color:var(--mut);margin:0;line-height:1.45}
+.tierIntro{font:700 12px var(--body);color:var(--ink);margin:2px 0 -4px}
+.tierMeta b{color:var(--pine)}
+.tierCard.soon{background:repeating-linear-gradient(135deg,#fff,#fff 10px,rgba(19,40,31,.03) 10px,rgba(19,40,31,.03) 20px)}
+.tierCard.soon:hover{transform:none;box-shadow:none}
+.soonBadge{position:absolute;top:12px;right:12px;font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--pine);color:var(--gold-hi);padding:4px 9px;border-radius:99px}
+.tierSoonTxt{font:600 14px var(--body);color:var(--mut)}
+.payOnline{display:flex;flex-direction:column;gap:12px}
+.payOnline .payAmt{margin-bottom:0}
+.payBig{padding:14px 18px;font-size:15px}
+.payBrand{text-align:center;font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.payManual{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.payManual>summary{cursor:pointer;padding:12px 14px;font:600 13px var(--body);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.payManual>summary::-webkit-details-marker{display:none}
+.payManual>summary::after{content:"＋";color:var(--mut)}
+.payManual[open]>summary::after{content:"－"}
+.payManual[open]>summary{border-bottom:1px solid var(--line2)}
+.payManual>div{padding:14px}
+.offlineBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:200;background:rgba(10,42,33,.96);color:#F2F6EF;border-left:4px solid var(--gold);border-radius:12px;padding:10px 16px;font-size:13px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:calc(100vw - 24px)}
+.swBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:201;display:flex;align-items:center;gap:12px;background:var(--pine);color:#F2F6EF;border-radius:14px;padding:10px 12px 10px 16px;font-size:13px;box-shadow:0 12px 34px -10px rgba(0,0,0,.55);max-width:calc(100vw - 24px)}
+html[data-theme=dark] .payManual,html[data-theme=dark] .tierCard.soon{background:#132119}
 /* ============ SETTINGS + HELP ============ */
 .settingsGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-bottom:40px}
 @media(max-width:900px){.settingsGrid{grid-template-columns:1fr}}
@@ -831,6 +935,101 @@ html[data-theme=dark] .payAcct,html[data-theme=dark] .payWait{background:#132119
 .accInner .accCopy b{color:var(--ink)}
 .accInner .accCopy ol,.accInner .accCopy ul{margin:8px 0 0 18px;display:flex;flex-direction:column;gap:5px}
 html.rm *,html.rm *::before,html.rm *::after{animation-duration:.001s!important;transition-duration:.001s!important}
+
+/* ============================================================
+   TEMPLATE UPGRADES · v3
+   1) Profile page   → Celsior-style public profile card
+   2) Service cards  → "Current Focus" programme template
+   3) Explore tab    → client's-eye view (Sara Swift card + client programme cards)
+============================================================ */
+/* ---- 1 · CELSIOR PROFILE CARD ---- */
+.celMount{margin-bottom:16px}
+.celCard{background:linear-gradient(180deg,#FFFFFF,var(--paper));border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--sh2)}
+.celCover{position:relative;height:190px;background:radial-gradient(420px 200px at 86% -20%,rgba(239,165,28,.25),transparent 60%),linear-gradient(135deg,#0A2A21 0%,#0E3B2E 62%,#155844 100%);overflow:hidden}
+.celCover .celRings{position:absolute;right:-70px;top:-90px;width:340px;height:340px;opacity:.5;animation:spinSlow 90s linear infinite;pointer-events:none}
+.celTag{position:absolute;left:14px;top:14px;z-index:2;font:600 9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(245,248,241,.85);background:rgba(10,42,33,.45);border:1px solid rgba(245,248,241,.22);padding:5px 11px;border-radius:99px;backdrop-filter:blur(4px)}
+.celSocials{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
+.celSoc{width:32px;height:32px;border-radius:99px;display:grid;place-items:center;background:rgba(245,248,241,.1);border:1px solid rgba(245,248,241,.24);color:#EFF5EC;transition:all .18s var(--e-out);cursor:pointer;text-decoration:none}
+.celSoc:hover{background:rgba(245,248,241,.24);transform:translateY(-2px);color:#fff}
+.celBody{position:relative;padding:0 26px 24px}
+.celAvaRow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:-46px}
+.celCard .ava.celAva{width:98px;height:98px;border-radius:50%;border:4px solid var(--paper);box-shadow:0 10px 26px -12px rgba(14,59,46,.55);font-size:34px}
+.celFollow{background:#0F1E18;color:#F2F6EF;border-radius:999px;padding:11px 28px;font:700 14px var(--disp);letter-spacing:.01em;border:1px solid rgba(245,248,241,.16);transition:all .2s var(--e-out);flex:none}
+.celFollow:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(0,0,0,.55);background:#16342A}
+html[data-theme=dark] .celFollow{background:#1A2C24;border-color:rgba(214,236,222,.3)}
+.celNameRow{display:flex;align-items:center;gap:8px;margin-top:14px;min-width:0}
+.celName{font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.celVerified{width:20px;height:20px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ok);color:#fff}
+.celHandle{font-family:var(--mono);font-size:12.5px;color:var(--mut);margin-top:4px;letter-spacing:.02em}
+.celBio{font-size:14px;line-height:1.65;color:var(--ink);opacity:.85;margin-top:12px;max-width:64ch}
+.celStats{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2)}
+.celStat{display:inline-flex;align-items:baseline;gap:7px}
+.celStat b{font:600 20px var(--mono);color:var(--ink);letter-spacing:-.02em}
+.celStat span{font:500 12px var(--body);color:var(--mut)}
+@media(max-width:640px){.celCover{height:150px}.celCard .ava.celAva{width:82px;height:82px;font-size:28px}.celBody{padding:0 18px 20px}.celFollow{padding:10px 22px}}
+
+/* ---- 2 · SERVICE CARD · "CURRENT FOCUS" TEMPLATE ---- */
+.svcCard{padding:0;gap:0}
+.svcBanner{height:150px;margin:0;border-radius:15px 15px 0 0;display:flex;align-items:flex-end;justify-content:flex-start}
+.svcBanner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svcBanner .svcBannerTxt{position:relative;z-index:1;padding:16px 20px;color:#F2F6EF;min-width:0;max-width:calc(100% - 130px);text-shadow:0 1px 16px rgba(8,26,20,.4)}
+.svcEyebrow{display:block;font:600 9.5px var(--mono);letter-spacing:.26em;color:rgba(242,246,239,.75);text-transform:uppercase}
+.svcBanner .svcBannerTxt h3{font-family:'Lora',Georgia,serif;font-size:24px;font-weight:600;line-height:1.15;color:#F7F9F3;margin:6px 0 5px;letter-spacing:.01em;overflow-wrap:anywhere}
+.svcTagline{font:400 12.5px var(--body);color:rgba(242,246,239,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svcTarget{position:absolute;top:13px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(245,248,241,.14);border:1px solid rgba(245,248,241,.28);display:grid;place-items:center;color:#F2F6EF;z-index:2}
+#svcGrid .svcTarget,#svcArchWrap .svcTarget{right:96px}
+.svcTarget i{width:15px;height:15px;border-radius:50%;border:3.5px solid currentColor;display:block;box-shadow:inset 0 0 0 2.5px rgba(8,26,20,.55);background:rgba(8,26,20,.35)}
+.svcTopTools{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px;align-items:center}
+.svcDots{width:32px;height:32px;border-radius:10px;background:rgba(8,26,20,.45);border:1px solid rgba(245,248,241,.32);color:#F2F6EF;display:grid;place-items:center;opacity:.92;transition:all .18s var(--e-out)}
+.svcDots:hover{background:rgba(8,26,20,.75);transform:scale(1.05)}
+.svcTopTools .svcCam{position:static}
+.svcBanner.g1{background:linear-gradient(135deg,#5C3A21,#8A5B20 55%,#B98214)}
+.svcBanner.g3{background:linear-gradient(135deg,#243B33,#3E5849 60%,#6B8F71)}
+.svcBodyX{padding:16px 20px 18px;display:flex;flex-direction:column}
+.svcFacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.svcFacts small{display:block;font:600 9.5px var(--mono);letter-spacing:.16em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.svcFacts b{font:500 14.5px var(--body);color:var(--ink)}
+.svcQuote{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2);font-family:'Lora',Georgia,serif;font-style:italic;font-size:13.5px;line-height:1.6;color:var(--ink);opacity:.82}
+.svcQuoteBy{display:block;margin-top:7px;font:600 9.5px var(--mono);letter-spacing:.2em;color:var(--mut);text-transform:uppercase;font-style:normal}
+.svcFoot{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.svcCard.archived{opacity:.72;border-style:dashed}
+
+/* ---- 3 · EXPLORE (client's-eye view) ---- */
+.xNote{display:flex;align-items:center;gap:10px;font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pine);background:var(--sage);border:1px dashed rgba(14,59,46,.32);border-radius:12px;padding:11px 14px;margin-bottom:18px}
+html[data-theme=dark] .xNote{color:#9CD3B0;background:#13241D;border-color:rgba(156,211,176,.3)}
+.xNote .pulseDot{flex:none}
+.xLayout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:960px){.xLayout{grid-template-columns:1fr}}
+.xsecTitle{font:600 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.xsearch{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#fff,var(--paper));border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;box-shadow:var(--sh);color:var(--mut)}
+html[data-theme=dark] .xsearch{background:var(--paper)}
+.xsearch:focus-within{border-color:var(--pine);box-shadow:0 0 0 3px rgba(14,59,46,.1),var(--sh2)}
+.xsearch input{border:none;outline:none;background:none;flex:1;min-width:0;font:400 14px var(--body);color:var(--ink)}
+.xsearch input::placeholder{color:var(--mut)}
+/* Sara Swift instructor card */
+.sCard{background:linear-gradient(180deg,#FFFFFF,var(--paper));border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh2);overflow:hidden;transition:transform .25s var(--e-out),box-shadow .25s var(--e-out)}
+.sCard:hover{transform:translateY(-4px);box-shadow:var(--sh3)}
+html[data-theme=dark] .sCard{background:var(--paper)}
+.sPhoto{height:230px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#0A2A21,#135141 55%,#0F766E)}
+.sPhoto img{width:100%;height:100%;object-fit:cover}
+.sPhoto .sIni{font:800 46px var(--disp);color:#F4E9CE;letter-spacing:.04em}
+.sBodyS{padding:18px 20px 20px}
+.sNameRow{display:flex;align-items:center;gap:8px;min-width:0}
+.sName{font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere}
+.sVerified{width:19px;height:19px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ok);color:#fff}
+.sBioS{font-size:13.5px;line-height:1.55;color:var(--mut);margin-top:8px;min-height:42px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sFootS{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.sStatI{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--body);color:var(--ink)}
+.sStatI svg{color:var(--mut)}
+.sFollow{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#FFFFFF,var(--paper));border:1px solid var(--line);box-shadow:0 8px 20px rgba(13,37,29,.12);border-radius:999px;padding:9px 18px;font:700 13.5px var(--disp);color:var(--ink);transition:all .2s var(--e-out)}
+.sFollow:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(13,37,29,.18)}
+.sFollow b{font-size:15px;line-height:1;font-weight:700}
+/* client programme cards */
+.xsvcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.xsvcGrid .svcBannerTxt{max-width:calc(100% - 60px)}
+.xCTA{display:flex;gap:10px;margin-top:14px}
+.xCTA .btn{flex:1;letter-spacing:.06em;font-size:12.5px;padding:11px 14px}
+.xPrivateNote{margin-top:12px}
 
 /* ============ DARK MODE ============ */
 html[data-theme=dark]{
@@ -897,6 +1096,7 @@ html[data-theme=dark] .avaDDHead{background:linear-gradient(135deg,#0A1F18,#0F2E
 <button type="button" class="navLink" data-nav="profile" title="Profile"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="nTxt">Profile</span></button>
 <button type="button" class="navLink" data-nav="clients" title="Clients"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nTxt">Clients</span></button>
 <button type="button" class="navLink" data-nav="services" title="Services"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span><span class="nTxt">Services</span></button>
+<button type="button" class="navLink" data-nav="explore" title="Explore — see what clients see"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span class="nTxt">Explore</span><span class="nBadge" style="background:var(--sage);color:var(--pine)">PREVIEW</span></button>
 <div class="side-label">Activity</div>
 <button type="button" class="navLink" data-nav="notif" title="Notifications"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="nTxt">Notification</span><span class="nBadge" id="sideNotifBadge" hidden>0</span></button>
 <button type="button" class="navLink" data-nav="messages" title="Messages"><span class="nIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="nTxt">Messages</span></button>
@@ -1001,10 +1201,15 @@ Assign Client a Service
 <div class="cliGrid" id="cliGrid"></div>
 </section>
 
+<footer class="pageFoot">
+Straka · INSTRUCTOR ⇄ CLIENT · ONE TRACKED RELATIONSHIP<br>
+<button onclick="handleSignOut()">Sign Out</button>
+</footer>
 </div>
 
 <div id="view-profile" hidden>
 <header class="pageHead"><div><span class="phEyebrow">Account</span><h1>Profile</h1><p class="phSub">How clients see you on Straka.</p></div></header>
+<div id="celsiorCard" class="celMount" aria-label="Public profile preview — Celsior style"></div>
 <div id="profileMount"></div>
 <div class="profGrid">
 <section class="npPanel profPhoto">
@@ -1037,6 +1242,23 @@ Assign Client a Service
 <div class="linkBox"><div class="lk" id="profLink">Link ready once your profile loads…</div><button class="btn btn-pine btn-sm" id="profCopyBtn" type="button">Copy</button></div>
 <p style="font-size:12px;color:var(--mut);margin-top:9px">Clients who open this link can request to connect with you.</p>
 </section>
+</div>
+
+<div id="view-explore" hidden>
+<header class="pageHead"><div><span class="phEyebrow">Client's-eye view</span><h1>Explore</h1><p class="phSub">Exactly what clients see when they discover you on Straka — your card, your programmes, their next step.</p></div></header>
+<div class="xNote"><span class="pulseDot"></span>LIVE PREVIEW · THIS IS THE CLIENT DISCOVER VIEW — IT UPDATES AS YOU EDIT YOUR PROFILE &amp; SERVICES</div>
+<div class="xLayout">
+<div id="exploreProfile"></div>
+<div style="min-width:0">
+<div class="xsecTitle">Programmes clients can book <span class="secCount" id="xsvcCount"></span></div>
+<div class="xsearch">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+<input id="xsvcSearch" type="search" placeholder="Search by service, location or program…" autocomplete="off">
+</div>
+<div class="xsvcGrid" id="xsvcGrid"></div>
+<div id="xsvcEmpty"></div>
+</div>
+</div>
 </div>
 
 <div id="view-clients" hidden>
@@ -1088,11 +1310,11 @@ Assign Client a Service
 </section>
 <section class="npPanel"><div class="npHead">FAQ</div>
 <div style="padding:14px 16px">
-<div class="acc"><button class="accHead" type="button"><span class="accIcon faq">?</span><span class="accT"><b>Why can't I add more clients?</b><small>Plan limits</small></span><svg class="accChev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="accBody"><div class="accInner"><div class="accCopy">The <b>Free</b> plan includes 3 client slots. Upgrade from <b>Subscription</b> — request a tier, pay to the account shown, tap <b>I've made payment</b> and an admin activates it.</div></div></div></div>
+<div class="acc"><button class="accHead" type="button"><span class="accIcon faq">?</span><span class="accT"><b>Why can't I add more clients?</b><small>Plan limits</small></span><svg class="accChev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="accBody"><div class="accInner"><div class="accCopy">The <b>Free</b> plan includes 3 client slots. Upgrade from <b>Subscription</b> — request a tier and pay securely online (card, bank transfer or USSD) — or pay by bank transfer and an admin activates it.</div></div></div></div>
 <div class="acc"><button class="accHead" type="button"><span class="accIcon faq">?</span><span class="accT"><b>How do clients message me?</b><small>WhatsApp outreach</small></span><svg class="accChev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="accBody"><div class="accInner"><div class="accCopy"><b>Messages</b> lists every connected client with their WhatsApp number. Pick one, edit the pre-filled template ({name} is replaced automatically), and it opens in WhatsApp.</div></div></div></div>
 <div class="acc"><button class="accHead" type="button"><span class="accIcon faq">?</span><span class="accT"><b>What does the bell icon show?</b><small>Pending actions</small></span><svg class="accChev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="accBody"><div class="accInner"><div class="accCopy">Unlogged sessions, pending payments and connect requests. The same list lives on the <b>Notification</b> page with your recent activity.</div></div></div></div>
 <div class="acc"><button class="accHead" type="button"><span class="accIcon faq">?</span><span class="accT"><b>Can I use dark mode?</b><small>Yes — Settings</small></span><svg class="accChev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="accBody"><div class="accInner"><div class="accCopy"><b>Settings → Appearance</b>. Your choice is remembered on this device. There's also an animations switch if you prefer a static UI.</div></div></div></div>
-<div class="acc"><button class="accHead" type="button"><span class="accIcon faq">?</span><span class="accT"><b>Who manages my subscription?</b><small>Admin activation</small></span><svg class="accChev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="accBody"><div class="accInner"><div class="accCopy">Tier pricing and access are configured by the platform admin. Request a switch on the <b>Subscription</b> page, pay using the details shown and tap <b>I've made payment</b>; your plan flips to active the moment the admin confirms (usually under a minute).</div></div></div></div>
+<div class="acc"><button class="accHead" type="button"><span class="accIcon faq">?</span><span class="accT"><b>Who manages my subscription?</b><small>Admin activation</small></span><svg class="accChev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="accBody"><div class="accInner"><div class="accCopy">Tier pricing and access are configured by the platform admin. Choose a plan on the <b>Subscription</b> page and pay online — it activates the moment payment succeeds. If you pay by bank transfer instead, it activates once the admin confirms (usually under a minute).</div></div></div></div>
 </div>
 </section>
 </div>
@@ -1108,6 +1330,10 @@ Assign Client a Service
 </section>
 <section class="npPanel"><div class="npHead">Coaching</div>
 <div class="setItem"><span class="sIco">✅</span><div><b>Auto check-in</b><small>Mark sessions attended automatically at start time.</small></div><label class="switch"><input type="checkbox" id="setAuto" checked><i></i></label></div>
+</section>
+<section class="npPanel"><div class="npHead">App &amp; notifications</div>
+<div class="setItem"><span class="sIco">🔔</span><div><b>Browser notifications</b><small id="notifHint">A pop-up when you're away from this tab — on top of the in-app bell.</small></div><label class="switch"><input type="checkbox" id="setBrowserNotif"><i></i></label></div>
+<div class="setItem" id="installRow" hidden><span class="sIco">📲</span><div><b>Install Straka</b><small id="installHint">Add Straka to your home screen or desktop for one-tap access.</small></div><button class="btn btn-gold btn-sm" type="button" id="installBtn">Install</button></div>
 </section>
 <section class="npPanel" style="grid-column:1/-1"><div class="npHead">Account</div>
 <div class="setItem"><span class="sIco">📧</span><div><b>Email</b><small id="setEmail">—</small></div></div>
@@ -1487,6 +1713,7 @@ function hideBoot() { const b = $('#loader'); if(!b) return; b.classList.add('hi
 function renderAll() {
   try {
     renderMast(); renderBoard(); renderPending(); renderServices(); renderClients(); renderBell();
+    if (typeof renderCelsiorCard === 'function') renderCelsiorCard();
     if (view.page === 'detail') renderDetail();
     if (ui.firstPaint) {
       ui.firstPaint = false;
@@ -1583,25 +1810,245 @@ function renderServices() {
     <div class="svcGrid" style="margin-top:12px;${ui.showArch ? '' : 'display:none'}">${arch.map(s => svcCardHTML(s, true)).join('')}</div>` : '';
 }
 
+/* ---- template helpers (service card data) ---- */
+const icoWa = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.27-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.52.05-1.01.24-3.4-.7-2.87-1.13-4.7-4.06-4.84-4.25-.15-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.38.26-.29.57-.36.76-.36l.55.01c.18 0 .41-.03.63.48.24.55.8 1.94.87 2.08.07.14.12.3.02.49-.09.19-.14.3-.28.46l-.43.5c-.14.14-.29.3-.13.58.17.29.74 1.2 1.57 1.95 1.08.96 1.99 1.26 2.28 1.4.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.26.09 1.68.79 1.97.94.29.14.48.22.55.34.07.13.07.73-.17 1.4Z"/></svg>';
+const icoMail = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
+const icoUserS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>';
+const icoFolderS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+const icoCheckS = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const __svcSlug = n => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const __svcHash = n => { let h = 0; for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) | 0; return Math.abs(h); };
+const __svcImg = name => { try { return localStorage.getItem('straka_svc:' + __svcSlug(name)) || ''; } catch(e) { return ''; } };
+const __svcTagline = s => {
+  const d = (s.desc || '').trim();
+  if (!d) return 'Small groups · Breath-led · Progressive layers';
+  const segs = d.split('·').map(t => t.trim()).filter(Boolean);
+  if (segs.length >= 2) {
+    let t = segs.slice(0, 3).join(' · ');
+    return t.length > 72 ? t.slice(0, 69).trimEnd() + '…' : t;
+  }
+  let t = d.split(/[.\n]/)[0].trim();
+  if (t.length > 58) t = t.slice(0, 55).trimEnd() + '…';
+  return t || 'Small groups · Breath-led · Progressive layers';
+};
+const __svcQuote = s => {
+  const d = (s.desc || '').trim();
+  if (d) return d.length > 150 ? d.slice(0, 147).trimEnd() + '…' : d;
+  return 'Book a session — every one is logged, tracked and visible on your Client Passport.';
+};
+
 function svcCardHTML(s, arch = false) {
+  const img = __svcImg(s.name);
+  const fmt = s.visibility === 'public' ? 'Private / Group' : 'Invite only';
   return `<article class="svcCard ${arch ? 'archived' : ''}">
-    <div class="svcTop">
-      <h3>${esc(s.name)}</h3>
-      <div class="svcMenuWrap">
-        <button class="iconBtn" data-act="svcMenu" style="width:30px;height:30px">${icoDots}</button>
-        <div class="svcMenu">
-          <button data-act="svcEdit" data-id="${s.id}">✎&nbsp; Edit service</button>
-          ${arch ? `<button data-act="svcRestore" data-id="${s.id}">↺&nbsp; Restore</button>` : `<button class="danger" data-act="svcArchive" data-id="${s.id}">⌫&nbsp; Archive</button>`}
+    <div class="svcBanner ph g${__svcHash(s.name) % 6}${img ? ' hasImg' : ''}">
+      ${img ? `<img src="${esc(img)}" alt="">` : ''}
+      <span class="svcTarget" aria-hidden="true"><i></i></span>
+      <div class="svcTopTools">
+        <div class="svcMenuWrap">
+          <button class="svcDots" data-act="svcMenu" aria-label="Service options">${icoDots}</button>
+          <div class="svcMenu">
+            <button data-act="svcEdit" data-id="${s.id}">✎&nbsp; Edit service</button>
+            ${arch ? `<button data-act="svcRestore" data-id="${s.id}">↺&nbsp; Restore</button>` : `<button class="danger" data-act="svcArchive" data-id="${s.id}">⌫&nbsp; Archive</button>`}
+          </div>
         </div>
       </div>
+      <div class="svcBannerTxt">
+        <span class="svcEyebrow">${arch ? 'Archived' : 'Current focus'}</span>
+        <h3>${esc(s.name)}</h3>
+        <p class="svcTagline">${esc(__svcTagline(s))}</p>
+      </div>
     </div>
-    <p class="svcDesc">${esc(s.desc) || '<span class="empty">No description provided</span>'}</p>
-    <div class="svcFoot">
-      <span class="svcRate">${s.rate ? money(s.rate) : 'Custom'}<em>${s.rate ? esc(s.unit) : ''}</em></span>
-      <span class="vis ${s.visibility}">${s.visibility === 'public' ? '● Public' : icoLock + ' Private'}</span>
+    <div class="svcBodyX">
+      <div class="svcFacts">
+        <div><small>Duration</small><b>60–90 min</b></div>
+        <div><small>Level</small><b>All levels</b></div>
+        <div><small>Format</small><b>${fmt}</b></div>
+      </div>
+      <p class="svcQuote">“${esc(__svcQuote(s))}”<span class="svcQuoteBy">— ${arch ? 'Archived programme' : 'Straka programme note'}</span></p>
+      <div class="svcFoot">
+        <span class="svcRate">${s.rate ? money(s.rate) : 'Custom'}<em>${s.rate ? esc(s.unit) : ''}</em></span>
+        <span class="vis ${s.visibility}">${s.visibility === 'public' ? '● Public' : icoLock + ' Private'}</span>
+      </div>
     </div>
   </article>`;
 }
+
+/* ---- Celsior-style public profile card (Profile page) ---- */
+function renderCelsiorCard() {
+  const m = document.getElementById('celsiorCard');
+  if (!m || typeof profile === 'undefined' || !profile) return;
+  const I = (typeof S !== 'undefined' && S.instructor) || {};
+  const name = profile.full_name || I.name || 'Instructor';
+  const handle = profile.username || I.handle || 'coach';
+  const ini = initials(name);
+  const ava = profile.avatar_url || (function(){ try { return localStorage.getItem('straka_avatar') || ''; } catch(e) { return ''; } })();
+  const email = (typeof currentUser !== 'undefined' && currentUser && currentUser.email) || '';
+  const share = (typeof buildShareLink === 'function') ? buildShareLink() : '';
+  const digits = profile.phone ? String(profile.phone).replace(/\D/g, '') : '';
+  let soc = '';
+  if (share) soc += `<button class="celSoc" type="button" title="Copy public profile link" data-act="copy" data-copy="${esc(share)}">${icoLink}</button>`;
+  if (digits) soc += `<a class="celSoc" title="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/${esc(digits)}">${icoWa}</a>`;
+  if (email) soc += `<a class="celSoc" title="Email" href="mailto:${esc(email)}">${icoMail}</a>`;
+  const stats = [
+    { n: (typeof uniqueActiveClients === 'function') ? uniqueActiveClients() : ((S.clients || []).length || 0), l: 'Clients' },
+    { n: (typeof totalConfirmed === 'function') ? totalConfirmed() : 0, l: 'Sessions confirmed' },
+    { n: ((S.services || []).filter(x => !x.archived).length || 0), l: 'Live services' }
+  ];
+  m.innerHTML = `
+    <div class="celCard">
+      <div class="celCover">
+        <span class="celTag">How clients see you</span>
+        <svg class="celRings" viewBox="0 0 460 460" fill="none" aria-hidden="true"><circle cx="230" cy="230" r="220" stroke="rgba(245,248,241,.14)" stroke-width="1.5" stroke-dasharray="4 10"/><circle cx="230" cy="230" r="175" stroke="rgba(245,248,241,.12)" stroke-width="1.5"/><circle cx="230" cy="230" r="130" stroke="rgba(239,165,28,.35)" stroke-width="2" stroke-dasharray="60 758" stroke-linecap="round"/><circle cx="230" cy="230" r="90" stroke="rgba(245,248,241,.1)" stroke-width="1.5" stroke-dasharray="2 8"/></svg>
+        <div class="celSocials">${soc}</div>
+      </div>
+      <div class="celBody">
+        <div class="celAvaRow">
+          <div class="ava celAva">${ava ? `<img src="${esc(ava)}" alt="">` : esc(ini)}</div>
+          <button class="celFollow" id="celFollowBtn" type="button">Follow</button>
+        </div>
+        <div class="celNameRow"><span class="celName">${esc(name)}</span><span class="celVerified" title="Verified instructor">${icoCheckS}</span></div>
+        <div class="celHandle">@${esc(handle)} · Instructor on Straka</div>
+        <p class="celBio">${esc(profile.bio || I.bio || 'Add a short bio in Public details below — it is the first thing clients read.')}</p>
+        <div class="celStats">${stats.map(x => `<span class="celStat"><b>${x.n}</b><span>${x.l}</span></span>`).join('')}</div>
+      </div>
+    </div>`;
+  const fb = document.getElementById('celFollowBtn');
+  if (fb) fb.addEventListener('click', () => {
+    if (!share) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(share).then(() => toast('Client invite link copied — this is how clients find & follow you', 'ok'), () => {});
+    else window.open(share, '_blank');
+  });
+}
+
+/* ---- Explore tab: client's-eye view ---- */
+function exploreCardHTML() {
+  const I = (typeof S !== 'undefined' && S.instructor) || {};
+  const P = (typeof profile !== 'undefined' && profile) || {};
+  const name = P.full_name || I.name || 'Instructor';
+  const ava = P.avatar_url || '';
+  const bio = P.bio || I.bio || '';
+  const pub = ((S.services || []).filter(x => !x.archived && x.visibility === 'public').length) || 0;
+  const share = (typeof buildShareLink === 'function') ? buildShareLink() : '';
+  return `<div class="sCard">
+    <div class="sPhoto">${ava ? `<img src="${esc(ava)}" alt="">` : `<span class="sIni">${esc(initials(name))}</span>`}</div>
+    <div class="sBodyS">
+      <div class="sNameRow"><span class="sName">${esc(name)}</span><span class="sVerified" title="Verified instructor">${icoCheckS}</span></div>
+      <p class="sBioS">${esc(bio) || 'Your public bio shows here — edit it in Profile.'}</p>
+      <div class="sFootS">
+        <span class="sStatI">${icoUserS} ${(S.clients || []).length}</span>
+        <span class="sStatI">${icoFolderS} ${pub}</span>
+        <button class="sFollow" data-act="copy" data-copy="${esc(share)}">Follow <b>+</b></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function xsvcCardHTML(s) {
+  const img = __svcImg(s.name);
+  const fmt = s.visibility === 'public' ? 'Private / Group' : 'Invite only';
+  return `<article class="svcCard">
+    <div class="svcBanner ph g${__svcHash(s.name) % 6}${img ? ' hasImg' : ''}">
+      ${img ? `<img src="${esc(img)}" alt="">` : ''}
+      <span class="svcTarget" aria-hidden="true"><i></i></span>
+      <div class="svcBannerTxt">
+        <span class="svcEyebrow">Current focus</span>
+        <h3>${esc(s.name)}</h3>
+        <p class="svcTagline">${esc(__svcTagline(s))}</p>
+      </div>
+    </div>
+    <div class="svcBodyX">
+      <div class="svcFacts">
+        <div><small>Duration</small><b>60–90 min</b></div>
+        <div><small>Level</small><b>All levels</b></div>
+        <div><small>Format</small><b>${fmt}</b></div>
+      </div>
+      <p class="svcQuote">“${esc(__svcQuote(s))}”<span class="svcQuoteBy">— Straka programme note</span></p>
+      <div class="svcFoot">
+        <span class="svcRate">${s.rate ? money(s.rate) : 'Custom'}<em>${s.rate ? esc(s.unit) : ''}</em></span>
+        <span class="vis ${s.visibility}">${s.visibility === 'public' ? '● Public' : icoLock + ' Private'}</span>
+      </div>
+      <div class="xCTA">
+        <button class="btn btn-pine" data-xview="${s.id}">View programme →</button>
+        <button class="btn btn-ghost" data-xbook="${s.id}">Book / Enquire</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderExploreServices() {
+  const grid = document.getElementById('xsvcGrid');
+  if (!grid) return;
+  const q = ((document.getElementById('xsvcSearch') || {}).value || '').toLowerCase().trim();
+  const all = S.services || [];
+  const pub = all.filter(s => !s.archived && s.visibility === 'public');
+  const privN = all.filter(s => !s.archived && s.visibility !== 'public').length;
+  const rows = pub.filter(s => !q || String(s.name).toLowerCase().includes(q) || String(s.desc || '').toLowerCase().includes(q));
+  const cnt = document.getElementById('xsvcCount');
+  if (cnt) cnt.textContent = rows.length + ' public';
+  grid.innerHTML = rows.map(xsvcCardHTML).join('');
+  const emp = document.getElementById('xsvcEmpty');
+  if (emp) {
+    let html = '';
+    if (privN > 0) html += `<div class="xNote xPrivateNote">${icoLock}&nbsp;&nbsp;${privN} PRIVATE SERVICE${privN > 1 ? 'S' : ''} — ONLY VISIBLE TO YOU AND ASSIGNED CLIENTS</div>`;
+    if (!rows.length) html += `<div class="empty" style="margin-top:12px">${pub.length ? 'No programmes match “' + esc(q) + '”. Try another search.' : 'No public services yet — clients only see services marked <b>Public</b>. Create one in Services.'}</div>`;
+    emp.innerHTML = html;
+  }
+}
+
+function renderExploreView() {
+  const pm = document.getElementById('exploreProfile');
+  if (pm) pm.innerHTML = exploreCardHTML();
+  renderExploreServices();
+  const inp = document.getElementById('xsvcSearch');
+  if (inp && !inp.dataset.xbound) { inp.dataset.xbound = '1'; inp.addEventListener('input', renderExploreServices); }
+}
+
+function svcPreview(id) {
+  const s = (S.services || []).find(x => String(x.id) === String(id));
+  if (!s) return;
+  const img = __svcImg(s.name);
+  const share = (typeof buildShareLink === 'function') ? buildShareLink() : '';
+  openModal(`
+    <header><h3>Client preview</h3><span class="secCount">what clients see</span></header>
+    <div class="mBody">
+      <div class="svcBanner ph g${__svcHash(s.name) % 6}${img ? ' hasImg' : ''}" style="border-radius:14px;position:relative;overflow:hidden">
+        ${img ? `<img src="${esc(img)}" alt="">` : ''}
+        <span class="svcTarget" aria-hidden="true"><i></i></span>
+        <div class="svcBannerTxt">
+          <span class="svcEyebrow">Current focus</span>
+          <h3>${esc(s.name)}</h3>
+          <p class="svcTagline">${esc(__svcTagline(s))}</p>
+        </div>
+      </div>
+      <div class="svcFacts">
+        <div><small>Duration</small><b>60–90 min</b></div>
+        <div><small>Level</small><b>All levels</b></div>
+        <div><small>Format</small><b>${s.visibility === 'public' ? 'Private / Group' : 'Invite only'}</b></div>
+      </div>
+      <p class="svcQuote" style="margin-top:4px">“${esc(__svcQuote(s))}”<span class="svcQuoteBy">— Straka programme note</span></p>
+      <div class="svcFoot" style="border-top:1px dashed var(--line2)">
+        <span class="svcRate">${s.rate ? money(s.rate) : 'Custom'}<em>${s.rate ? esc(s.unit) : ''}</em></span>
+        <span class="vis ${s.visibility}">${s.visibility === 'public' ? '● Public' : icoLock + ' Private'}</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--mut);line-height:1.6">Clients reach this programme from your public profile. Booking and enquiries start with your invite link.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-gold" data-act="copy" data-copy="${esc(share)}">Copy client link</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      </div>
+    </div>`, true);
+}
+
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-xview]');
+  if (v) { svcPreview(v.dataset.xview); return; }
+  const b = e.target.closest('[data-xbook]');
+  if (b) {
+    const share = (typeof buildShareLink === 'function') ? buildShareLink() : '';
+    if (share && navigator.clipboard) navigator.clipboard.writeText(share).then(() => toast('Client invite link copied — booking & enquiries start there', 'ok'), () => {});
+    else if (share) window.open(share, '_blank');
+  }
+});
 
 function meterHTML(sub) {
   if(!S._lastCompleted) S._lastCompleted = {};
@@ -4498,9 +4945,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSb()});
 });
 
 /* 3 · router */
-const PAGES=['dash','profile','clients','notifs','messages','sub','help','settings'];
+const PAGES=['dash','profile','clients','explore','notifs','messages','sub','help','settings'];
 const ALIAS={notif:'notifs'};
-const TITLES={dash:'Dashboard',profile:'Profile',clients:'Clients',notifs:'Notifications',messages:'Messages',sub:'Subscription',help:'Help & FAQ',settings:'Settings'};
+const TITLES={dash:'Dashboard',profile:'Profile',clients:'Clients',explore:'Explore',notifs:'Notifications',messages:'Messages',sub:'Subscription',help:'Help & FAQ',settings:'Settings'};
 let currentPage='dash',detailOrigin='clients';
 function setActiveNav(k){$$('.navLink[data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===k))}
 function hideAllPages(){PAGES.forEach(k=>{const el=document.getElementById('view-'+k);if(el)el.hidden=true})}
@@ -4512,6 +4959,7 @@ function _go(page,opts={}){
  if(page==='notifs')syncNotifPage(),renderActivity();
  if(page==='messages')renderMessages();
  if(page==='sub')renderSub();
+ if(page==='explore'&&typeof renderExploreView==='function')renderExploreView();
  if(!opts.noScroll)window.scrollTo({top:0,behavior:'smooth'});
  document.title='Straka — '+(TITLES[page]||'Console');
 }
@@ -4633,11 +5081,17 @@ document.addEventListener('change',e=>{
 
 /* 8 · subscription */
 const FREE_TIER={id:'free',name:'Free',price:0,max_clients:3,min_months:0,features:['Up to 3 active clients','Session & payment tracking','WhatsApp outreach','Client share link']};
-let TIERS=[],SUB=null,REQ=null,SUBHIST=[],PAYINFO=null,SUBCH=null,_selfCancel=null;
-const currentTier=()=>(SUB&&SUB.tier)||FREE_TIER;
+const DEFAULT_BILLING={first_min_months:3,terms:[{months:1,label:'Monthly',enabled:true,discount_pct:0},{months:3,label:'Quarterly',enabled:true,discount_pct:0},{months:6,label:'6 months',enabled:true,discount_pct:0},{months:12,label:'Annual',enabled:true,discount_pct:0}]};
+let TIERS=[],SUB=null,REQ=null,ENDED=null,SUBHIST=[],PAYINFO=null,BILLING=null,PAYM={paystack:false,manual:true},SUBCH=null,_selfCancel=null,_pendSig='',TM=null,PSLOAD=null,_psReturnDone=false;
+const localISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const freeTier=()=>TIERS.find(t=>Number(t.price)===0&&/^free$/i.test(String(t.name).trim()))||null;
+const currentTier=()=>(SUB&&SUB.tier)||freeTier()||FREE_TIER;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const NF=()=>window.StrakaNotify;
 const slotsUsed=()=>{try{return (S.clients||[]).length}catch(e){return 0}};
 const daysLeft=d=>d?Math.ceil((new Date(d+'T23:59:59')-new Date())/86400000):null;
 const shortDate=iso=>iso?new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+const monthsLbl=m=>m?m+' month'+(m>1?'s':''):'';
 const icoClock='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const reqTier=r=>(r&&(r.tier||TIERS.find(x=>String(x.id)===String(r.tier_id))))||{name:'Plan',price:0};
 const payRef=()=>(profile&&profile.username)||(typeof currentUser!=='undefined'&&currentUser&&currentUser.email)||'';
@@ -4647,67 +5101,125 @@ function payInfo(){
   steps:String(p.instructions||'').split('\n').map(s=>s.trim()).filter(Boolean),
   whatsapp:String(p.whatsapp||'').replace(/\D/g,'')};
 }
+/* billing rules: first paid subscription = min months (default 3); afterwards 1 / 3 / 6 / 12 */
+function billing(){
+ const b=BILLING||{};
+ const terms=((b.terms&&b.terms.length)?b.terms:DEFAULT_BILLING.terms).map(t=>({...t,months:Number(t.months),discount_pct:Number(t.discount_pct)||0}));
+ return{first_min:Number(b.first_min_months)||3,terms};
+}
+const isFirstSub=()=>!SUBHIST.some(x=>x.paid&&['active','expired'].includes(x.status));
+function availableTerms(){
+ const b=billing(),first=isFirstSub();
+ let list=b.terms.filter(t=>t.enabled!==false&&(!first||t.months>=b.first_min));
+ if(!list.length)list=DEFAULT_BILLING.terms.filter(t=>!first||t.months>=b.first_min);
+ return list;
+}
+function quote(tier,months,coupon){
+ const price=Number(tier.price)||0,m=months||1,base=price*m;
+ const term=billing().terms.find(t=>t.months===m)||{discount_pct:0};
+ const termDisc=Math.round(base*(term.discount_pct||0)/100);
+ const sub=base-termDisc;
+ let cd=0;
+ if(coupon&&coupon.valid)cd=coupon.type==='percent'?Math.round(sub*Number(coupon.value)/100):Math.min(Number(coupon.value)||0,sub);
+ const total=Math.max(0,sub-cd);
+ return{base,termDisc,couponDisc:cd,total,perMonth:Math.round(total/m)};
+}
+function notifyEdge(event,id,extra){
+ try{
+  if(!supabaseClient.functions||!id)return;
+  supabaseClient.functions.invoke('straka-api',{body:{action:'notify',event,subscription_id:id,...(extra||{})}})
+   .then(r=>{if(r&&r.error)console.warn('notify:',r.error.message||r.error);}).catch(e=>console.warn('notify:',e));
+ }catch(e){}
+}
 async function loadSubData(){
  if(typeof supabaseClient==='undefined'||typeof profile==='undefined'||!profile)return;
- const prevReq=REQ;
+ const prevReq=REQ,today=localISO();
  try{
   const r=await supabaseClient.from('instructor_subscriptions').select('*,tier:platform_tiers(*)').eq('instructor_id',profile.id).order('created_at',{ascending:false}).limit(20);
   SUBHIST=r.data||[];
-  SUB=SUBHIST.find(x=>x.status==='active')||null;
+  /* an "active" row only counts until its end date — expiry never depends on a cron job */
+  SUB=SUBHIST.find(x=>x.status==='active'&&(!x.ends_on||x.ends_on>=today))||null;
   REQ=SUBHIST.find(x=>x.status==='pending')||null;
- }catch(e){SUB=null;REQ=null;SUBHIST=[];}
+  ENDED=SUB?null:(SUBHIST.find(x=>x.status==='expired'||(x.status==='active'&&x.ends_on&&x.ends_on<today))||null);
+ }catch(e){SUB=null;REQ=null;ENDED=null;SUBHIST=[];}
  try{
-  const t=await supabaseClient.from('platform_tiers').select('*').eq('active',true).order('price',{ascending:true});
+  const t=await supabaseClient.from('platform_tiers').select('*').eq('active',true).order('sort_order',{ascending:true}).order('price',{ascending:true});
   TIERS=t.data||[];
  }catch(e){TIERS=[];}
  try{
-  const p=await supabaseClient.from('platform_settings').select('value').eq('key','payment_details').maybeSingle();
-  PAYINFO=(p&&p.data&&p.data.value)||null;
- }catch(e){PAYINFO=null;}
+  const p=await supabaseClient.from('platform_settings').select('key,value').in('key',['payment_details','billing','payment_methods']);
+  const rows=p.data||[];
+  const g=k=>{const x=rows.find(r=>r.key===k);return x?x.value:null;};
+  PAYINFO=g('payment_details');BILLING=g('billing');PAYM={paystack:false,manual:true,...(g('payment_methods')||{})};
+ }catch(e){PAYINFO=null;BILLING=null;PAYM={paystack:false,manual:true};}
  if(prevReq&&!REQ){
   const row=SUBHIST.find(x=>x.id===prevReq.id);
   if(SUB&&SUB.id===prevReq.id){
    toast('🎉 Payment confirmed — you\'re now on the '+reqTier(SUB).name+' plan','ok');
+   NF()&&NF().show('Your plan is active 🎉','You\'re now on the '+reqTier(SUB).name+' plan.',{page:'sub',tag:'plan'});
    if(document.querySelector('#modalBox .payInner'))closeModal();
   }else if(row&&row.status==='cancelled'&&_selfCancel!==prevReq.id){
-   toast('Your plan request was declined — contact support if this looks wrong','warn');
+   toast('Your plan request was declined — check your email or contact support','warn');
+   NF()&&NF().show('Plan request declined','Check your email or contact support.',{page:'sub',tag:'plan'});
    if(document.querySelector('#modalBox .payInner'))closeModal();
   }
  }
  renderSub();updateSubBadge();subscribeSubRealtime();
+ if(!_psReturnDone){_psReturnDone=true;handlePaystackReturn();}
 }
 function updateSubBadge(){const b=$('#subNavBadge');if(b)b.hidden=!REQ;}
 function subscribeSubRealtime(){
  if(SUBCH||typeof supabaseClient.channel!=='function')return;
  try{SUBCH=supabaseClient.channel('inst-sub-'+profile.id).on('postgres_changes',{event:'*',schema:'public',table:'instructor_subscriptions',filter:'instructor_id=eq.'+profile.id},()=>loadSubData()).subscribe();}catch(e){SUBCH=null;}
 }
-setInterval(()=>{if(REQ&&!document.hidden)loadSubData();},15000);
+setInterval(()=>{if(document.hidden)return;if(REQ||(SUB&&SUB.ends_on&&SUB.ends_on<localISO()))loadSubData();},15000);
 
-function payInnerHTML(req){
- const t=reqTier(req),claimed=!!req.payment_claimed_at,info=payInfo(),ref=payRef();
- const flow=`<ol class="payFlow"><li class="done"><i>${icoCheck}</i><span>Request sent</span></li><li class="${claimed?'done':'now'}"><i>${claimed?icoCheck:'2'}</i><span>Make payment</span></li><li class="${claimed?'now':''}"><i>3</i><span>Admin confirms</span></li></ol>`;
- if(!(Number(t.price)>0)){
-  return `<div class="payInner"><div class="payWait"><span class="pulseDot"></span><div><b>Request sent</b><p>The ${esc(t.name)} plan needs no payment. An admin will switch you over shortly.</p></div></div>
-  <div class="payActions"><button class="btn btn-ghost" data-paycancel type="button">Cancel request</button></div></div>`;
- }
- if(claimed){
-  return `<div class="payInner">${flow}<div class="payWait"><span class="pulseDot"></span><div><b>Payment reported — thank you!</b>
-  <p>An admin is confirming your ${money(t.price)} payment for the ${esc(t.name)} plan. This page updates by itself the moment it goes live.</p>
-  <div class="payNote">${icoClock} This usually takes less than a minute.</div></div></div></div>`;
- }
+/* ---------- payment panel ---------- */
+const notifAsk=()=>NF()&&NF().canAsk()?`<div class="fileRow"><button class="btn btn-ghost btn-sm" type="button" data-enablenotif>🔔 Notify me when it's confirmed</button><em>A browser pop-up — only if you allow it.</em></div>`:'';
+function manualBody(req,amount,t,info,ref,withCancel){
  const accts=info.accounts.length?info.accounts.map(a=>`<div class="payAcct"><div class="who"><small>${esc(a.bank||'Bank')}</small><b>${esc(a.name||'')}</b></div>
    <span class="num">${esc(a.number||'')}</span>${a.number?`<button class="btn btn-ghost btn-sm" type="button" data-act="copy" data-copy="${esc(a.number)}">Copy number</button>`:''}</div>`).join('')
-  :`<div class="payEmpty">Payment details haven't been set up yet. ${info.whatsapp?`<a href="https://wa.me/${info.whatsapp}" target="_blank" rel="noopener">Message support on WhatsApp</a> and we'll sort you out.`:'Please contact support to complete your upgrade.'}</div>`;
- const steps=(info.steps.length?info.steps.map(esc):[`Transfer exactly <b>${money(t.price)}</b> to the account above.`,ref?`Use <b>${esc(ref)}</b> as the payment reference so we can match it.`:null].filter(Boolean))
-  .concat(['Come back here and tap <b>I\'ve made payment</b>.']);
- return `<div class="payInner">${flow}
- <div class="payAmt"><div><small>Amount to pay</small><b>${money(t.price)}</b><em>per month · ${esc(t.name)} plan${t.min_months?' · min '+t.min_months+' mo':''}</em></div>
-  <button class="btn btn-outlineLight btn-sm" type="button" data-act="copy" data-copy="${Number(t.price)}">Copy amount</button></div>
+  :`<div class="payEmpty">Bank details haven't been set up yet. ${info.whatsapp?`<a href="https://wa.me/${info.whatsapp}" target="_blank" rel="noopener">Message support on WhatsApp</a> and we'll sort you out.`:'Please contact support to complete your upgrade.'}</div>`;
+ const first=info.steps.length?info.steps.map(esc):[`Transfer exactly <b>${money(amount)}</b> to the account above.`,ref?`Use <b>${esc(ref)}</b> as the payment reference so we can match it.`:null].filter(Boolean);
+ const steps=first.concat(['<b>Upload your receipt</b> (or type the transfer reference) in the box below.','Tap <b>I\'ve made payment</b> — that alerts the admin.']);
+ return `<div class="payAmt"><div><small>Amount to pay</small><b>${money(amount)}</b><em>${req.months?monthsLbl(req.months)+' · ':''}${esc(t.name)} plan${req.discount_amount>0?' · you save '+money(req.discount_amount):''}</em></div>
+  <button class="btn btn-outlineLight btn-sm" type="button" data-act="copy" data-copy="${amount}">Copy amount</button></div>
  ${accts}
  ${ref?`<div class="payRef">Payment reference <code>${esc(ref)}</code><button class="btn btn-ghost btn-sm" type="button" data-act="copy" data-copy="${esc(ref)}">Copy</button></div>`:''}
  <ol class="paySteps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
- <div class="payActions"><button class="btn btn-gold" type="button" data-payclaim>I've made payment</button><button class="btn btn-ghost" type="button" data-paycancel>Cancel request</button></div>
- <div class="payNote">${icoClock} Once you tap it, admin confirmation takes less than a minute.</div></div>`;
+ <div class="payProof"><b>Proof of payment</b><small>Attach your transfer receipt (photo or PDF, max 5 MB) and/or the reference from your bank app. Either one helps us confirm faster.</small>
+  <input type="text" class="payRefIn" maxlength="80" placeholder="Transfer reference or sender name (optional)">
+  <div class="fileRow"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><input type="file" class="payFile" accept="image/*,application/pdf" hidden>📎 Upload receipt</label><em class="payFileName">No file chosen</em></div></div>
+ <div class="payActions"><button class="btn btn-gold" type="button" data-payclaim>I've made payment</button>${withCancel?'<button class="btn btn-ghost" type="button" data-paycancel>Cancel request</button>':''}</div>
+ <div class="payNote">${icoClock} Once you tap it, admin confirmation takes less than a minute.</div>`;
+}
+function payInnerHTML(req){
+ const t=reqTier(req),claimed=!!req.payment_claimed_at,info=payInfo(),ref=payRef();
+ const amount=req.amount!=null?Number(req.amount):(Number(t.price)||0);
+ const online=!!(PAYM&&PAYM.paystack),manual=!online||PAYM.manual!==false;
+ const flow=`<ol class="payFlow"><li class="done"><i>${icoCheck}</i><span>Request sent</span></li><li class="${claimed?'done':'now'}"><i>${claimed?icoCheck:'2'}</i><span>Make payment</span></li><li class="${claimed?'now':''}"><i>3</i><span>${online?'Plan activates':'Admin confirms'}</span></li></ol>`;
+ const meta=`<div class="payMeta">${esc(t.name)} plan${req.months?' · '+monthsLbl(req.months):''}${req.discount_code?' · code '+esc(req.discount_code):''}</div>`;
+ const cancel=`<div class="payActions" style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-paycancel>Cancel request</button></div>`;
+ if(!(amount>0)){
+  return `<div class="payInner"><div class="payWait"><span class="pulseDot"></span><div><b>Request sent</b><p>The ${esc(t.name)} plan needs no payment. An admin will switch you over shortly.</p></div></div>${cancel}</div>`;
+ }
+ if(claimed){
+  const proof=(req.receipt_path||req.payment_reference)?`<div class="proofOk"><span style="color:var(--ok)">${icoCheck}</span><span>${req.receipt_path?'Receipt attached':''}${req.receipt_path&&req.payment_reference?' · ':''}${req.payment_reference?'Reference: <b>'+esc(req.payment_reference)+'</b>':''}</span></div>`:'';
+  return `<div class="payInner">${flow}<div class="payWait"><span class="pulseDot"></span><div><b>Payment reported — thank you!</b>
+  <p>An admin is confirming your ${money(amount)} payment for the ${esc(t.name)} plan. This page updates by itself the moment it goes live.</p>
+  <div class="payNote">${icoClock} This usually takes less than a minute.</div></div></div>
+  ${proof}
+  <div class="fileRow"><label class="btn btn-ghost btn-sm" style="cursor:pointer"><input type="file" class="payLate" accept="image/*,application/pdf" hidden>📎 ${req.receipt_path?'Replace receipt':'Add your receipt'}</label><em>Speeds things up if the bank alert is delayed.</em></div>${notifAsk()}</div>`;
+ }
+ const onlineBlock=`<div class="payOnline"><div class="payAmt"><div><small>Amount to pay</small><b>${money(amount)}</b><em>${req.months?monthsLbl(req.months)+' · ':''}${esc(t.name)} plan${req.discount_amount>0?' · you save '+money(req.discount_amount):''}</em></div></div>
+  <button class="btn btn-gold btn-block payBig" type="button" data-paystack>🔒 Pay ${money(amount)} securely</button>
+  <div class="payNote" style="justify-content:center">${icoClock} Card, bank transfer or USSD · your plan activates the moment payment succeeds.</div>
+  <div class="payBrand">Secured by Paystack</div></div>`;
+ let body;
+ if(online&&manual)body=`${onlineBlock}<details class="payManual"><summary>Prefer to pay by bank transfer instead?</summary><div>${manualBody(req,amount,t,info,ref,false)}</div></details>${cancel}`;
+ else if(online)body=`${onlineBlock}${cancel}`;
+ else body=manualBody(req,amount,t,info,ref,true);
+ return `<div class="payInner">${flow}${meta}${body}</div>`;
 }
 function openPayModal(){
  if(!REQ)return;
@@ -4725,68 +5237,202 @@ function renderSub(){
  const left=SUB&&SUB.ends_on?daysLeft(SUB.ends_on):null;
  let note='';
  if(SUB&&!paid)note='<div class="pendMini" style="margin-top:14px">Your payment for this plan is still being verified.</div>';
- else if(left!==null&&left<=7&&!REQ)note=`<div class="pendMini renewMini" style="margin-top:14px"><span>${left<0?'Your plan has ended.':'Your plan ends in '+left+' day'+(left===1?'':'s')+'.'} Renew to keep your client slots.</span><button class="btn btn-gold btn-sm" type="button" data-upgrade="${esc(SUB.tier_id)}">Renew</button></div>`;
+ else if(!SUB&&ENDED&&!REQ){const et=reqTier(ENDED);note=`<div class="pendMini renewMini" style="margin-top:14px"><span>Your ${esc(et.name)} plan ended${ENDED.ends_on?' on '+fmtDate(ENDED.ends_on):''} — you're on Free (${FREE_TIER.max_clients} client slots) until you renew.</span><button class="btn btn-gold btn-sm" type="button" data-upgrade="${esc(ENDED.tier_id)}">Renew</button></div>`;}
+ else if(left!==null&&left<=7&&!REQ)note=`<div class="pendMini renewMini" style="margin-top:14px"><span>Your plan ends in ${left} day${left===1?'':'s'}. Renew to keep your client slots.</span><button class="btn btn-gold btn-sm" type="button" data-upgrade="${esc(SUB.tier_id)}">Renew</button></div>`;
  box.innerHTML=`<div class="subTop">
  <div><span class="chip ${SUB&&!paid?'st-paused':'st-active'}">active${SUB&&!paid?' · verifying payment':''}</span>
- <h2>${esc(t.name)} plan</h2>
- <p class="phSub">${t.price?money(t.price)+' / month':'Free forever'}${SUB&&SUB.ends_on?' · renews '+fmtDate(SUB.ends_on):''}</p></div>
+ <h2>${esc(t.name)} plan</h2>${t.subtitle?`<p class="phSub" style="margin-top:-2px">${esc(t.subtitle)}</p>`:''}
+ <p class="phSub">${t.price?money(t.price)+' / month':'Free forever'}${SUB&&SUB.ends_on?' · active until '+fmtDate(SUB.ends_on):''}</p></div>
  <div class="subSlots"><b>${used}<span>/${cap}</span></b><span>client slots</span><div class="bar"><i style="width:${pct}%"></i></div></div></div>
  <ul class="featList">${(t.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${note}`;
- // pending request / payment panel
  const pw=$('#subPending');
  if(pw){
-  if(REQ){const rt=reqTier(REQ);
-   pw.innerHTML=`<section class="npPanel payCard"><div class="npHead"><span class="pulseDot"></span>${REQ.payment_claimed_at?'Awaiting admin confirmation':'Complete your upgrade'}<span class="secCount">${esc(rt.name)}${rt.price?' · '+money(rt.price)+'/mo':''}</span></div><div class="payBody">${payInnerHTML(REQ)}</div></section>`;
-  }else pw.innerHTML='';
+  const sig=REQ?[REQ.id,REQ.tier_id,REQ.months,REQ.amount,!!REQ.payment_claimed_at,REQ.receipt_path,REQ.payment_reference].join('|'):'';
+  if(sig!==_pendSig||!pw.innerHTML){
+   _pendSig=sig;
+   if(REQ){const rt=reqTier(REQ),amt=REQ.amount!=null?Number(REQ.amount):Number(rt.price)||0;
+    pw.innerHTML=`<section class="npPanel payCard"><div class="npHead"><span class="pulseDot"></span>${REQ.payment_claimed_at?'Awaiting admin confirmation':'Complete your upgrade'}<span class="secCount">${esc(rt.name)}${amt?' · '+money(amt):''}${REQ.months?' · '+monthsLbl(REQ.months):''}</span></div><div class="payBody">${payInnerHTML(REQ)}</div></section>`;
+   }else pw.innerHTML='';
+  }
  }
- // plan cards
  const grid=$('#tierGrid');if(!grid)return;
- const list=TIERS.filter(x=>x.id!==(SUB&&SUB.tier_id));
+ const free=freeTier();
+ const list=TIERS.filter(x=>x.id!==(SUB&&SUB.tier_id)&&!(free&&x.id===free.id));
  const locked=!!(REQ&&REQ.payment_claimed_at);
  grid.innerHTML=list.map(x=>{
-  const isReq=REQ&&String(REQ.tier_id)===String(x.id);
-  const btn=isReq?`<button class="btn btn-gold btn-block" type="button" data-payview>${REQ.payment_claimed_at?'View status':'View payment details'}</button>`
+  const soon=!!x.coming_soon,isReq=!soon&&REQ&&String(REQ.tier_id)===String(x.id);
+  const btn=soon?`<button class="btn btn-ghost btn-block" type="button" disabled>Coming soon</button>`
+   :isReq?`<button class="btn btn-gold btn-block" type="button" data-payview>${REQ.payment_claimed_at?'View status':'View payment details'}</button>`
    :`<button class="btn ${x.price?'btn-gold':'btn-ghost'} btn-block" type="button" data-upgrade="${esc(x.id)}" ${locked?'disabled title="You have a payment awaiting confirmation"':''}>Switch to ${esc(x.name)}</button>`;
-  return `<div class="tierCard${isReq?' requested':''}"><h3>${esc(x.name)}</h3>
- <div class="tierPrice">${x.price?money(x.price):'Free'}<em>/mo</em></div>
- <div class="tierMeta"><span>Up to <b>${x.max_clients}</b> clients</span>${x.min_months?`<span>Min ${x.min_months} mo</span>`:''}</div>
+  return `<div class="tierCard${isReq?' requested':''}${soon?' soon':''}">${soon?'<span class="soonBadge">Coming soon</span>':''}<h3>${esc(x.name)}</h3>${x.subtitle?`<div class="tierSub">${esc(x.subtitle)}</div>`:''}
+ <div class="tierPrice">${Number(x.price)>0?money(x.price)+'<em>/mo</em>':(soon?'<span class="tierSoonTxt">Pricing soon</span>':'Free')}</div>
+ <div class="tierMeta"><span><b>${esc(x.clients_label||('Up to '+x.max_clients+' clients'))}</b></span></div>
+ ${x.tagline?`<p class="tierTag">${esc(x.tagline)}</p>`:''}${x.features_intro?`<p class="tierIntro">${esc(x.features_intro)}</p>`:''}
  <ul>${(x.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${btn}</div>`;}).join('')
  ||'<div class="empty" style="padding:16px 18px">No upgrade tiers published yet — an admin adds them in the admin panel.</div>';
- // history
  const hp=$('#subHistoryPanel'),hl=$('#subHistory');
  if(hp&&hl){
   hp.hidden=!SUBHIST.length;
   hl.innerHTML=SUBHIST.map(x=>{
-   const tt=reqTier(x);
-   const m={active:['Active','st-active'],cancelled:['Cancelled','st-draft'],expired:['Expired','st-expired']}[x.status]||[x.payment_claimed_at?'Confirming':'Awaiting payment','st-paused'];
-   return `<div class="histRow"><div><b>${esc(tt.name)}</b><small>${tt.price?money(tt.price)+'/mo':'Free'} · requested ${shortDate(x.created_at)}${x.ends_on&&x.status==='active'?' · until '+fmtDate(x.ends_on):''}</small></div><span class="chip ${m[1]}">${m[0]}</span></div>`;
+   const tt=reqTier(x),eff=(x.status==='active'&&x.ends_on&&x.ends_on<localISO())?'expired':x.status;
+   const m={active:['Active','st-active'],cancelled:['Cancelled','st-draft'],expired:['Expired','st-expired']}[eff]||[x.payment_claimed_at?'Confirming':'Awaiting payment','st-paused'];
+   const amt=x.amount!=null?money(x.amount):(tt.price?money(tt.price)+'/mo':'Free');
+   return `<div class="histRow"><div><b>${esc(tt.name)}</b><small>${amt}${x.months?' · '+monthsLbl(x.months):''} · requested ${shortDate(x.created_at)}${x.ends_on&&eff==='active'?' · until '+fmtDate(x.ends_on):''}</small></div><span class="chip ${m[1]}">${m[0]}</span></div>`;
   }).join('');
  }
 }
-async function requestUpgrade(id,btn){
+
+/* ---------- choose billing period ---------- */
+function startUpgrade(id){
  if(typeof profile==='undefined'||!profile)return;
  if(REQ&&REQ.payment_claimed_at){toast('You already have a payment awaiting confirmation','warn');return;}
- if(btn)btn.disabled=true;
- const tier=TIERS.find(x=>String(x.id)===String(id))||(SUB&&SUB.tier);
+ const tier=TIERS.find(x=>String(x.id)===String(id));
+ if(!tier){toast('That plan is not available right now','warn');return;}
+ if(!(Number(tier.price)>0)){sendRequest(tier,null,null);return;}
+ const terms=availableTerms();
+ TM={tierId:tier.id,months:(terms[0]||{months:3}).months,coupon:null,code:'',msg:''};
+ openModal(`<header><h3>Choose billing period</h3><button class="iconBtn" onclick="closeModal()">✕</button></header>
+ <div class="mSub">${esc(tier.name)} plan · ${money(tier.price)} per month</div>
+ <div class="mBody" id="tmBody"></div><footer id="tmFoot"></footer>`,true);
+ renderTermModal();
+}
+function renderTermModal(){
+ if(!TM||!$('#tmBody'))return;
+ const tier=TIERS.find(x=>String(x.id)===String(TM.tierId));if(!tier)return;
+ const terms=availableTerms(),first=isFirstSub(),b=billing();
+ if(!terms.some(t=>t.months===TM.months))TM.months=terms[0].months;
+ const q=quote(tier,TM.months,TM.coupon);
+ const cards=terms.map(t=>{const qq=quote(tier,t.months,null),on=t.months===TM.months;
+  return `<label class="termCard${on?' on':''}"><input type="radio" name="tmterm" value="${t.months}" ${on?'checked':''}>
+  <div><b>${esc(t.label||monthsLbl(t.months))}</b><small>${monthsLbl(t.months)}</small></div>
+  <div class="tmPrice">${qq.termDisc?`<s>${money(qq.base)}</s> `:''}<b>${money(qq.total)}</b><small>${money(qq.perMonth)}/mo</small></div>
+  ${t.discount_pct?`<span class="chip st-active">save ${t.discount_pct}%</span>`:''}</label>`;}).join('');
+ $('#tmBody').innerHTML=`<div class="tmNote">${first?`Your first subscription has a <b>${b.first_min}-month minimum</b>. After that you can renew monthly, or pay quarterly, 6 months or a year in advance.`:'Renew monthly, or pay ahead for 3, 6 or 12 months — your choice.'}</div>
+ <div class="termGrid">${cards}</div>
+ <div class="tmCoupon"><input type="text" id="tmCode" placeholder="Discount code" value="${esc(TM.code)}" autocapitalize="characters" autocomplete="off"><button class="btn btn-ghost btn-sm" type="button" data-tmapply>Apply</button></div>
+ <div class="tmMsg ${TM.coupon&&TM.coupon.valid?'ok':''}">${esc(TM.msg||'')}</div>
+ <div class="tmSum"><div><span>${TM.months} × ${money(tier.price)}</span><b>${money(q.base)}</b></div>
+ ${q.termDisc?`<div><span>Advance-payment discount</span><b>−${money(q.termDisc)}</b></div>`:''}
+ ${q.couponDisc?`<div><span>Code ${esc(TM.coupon.code)}</span><b>−${money(q.couponDisc)}</b></div>`:''}
+ <div class="tot"><span>Total to pay</span><b>${money(q.total)}</b></div></div>`;
+ $('#tmFoot').innerHTML=`<button class="btn btn-ghost" type="button" onclick="closeModal()">Cancel</button><button class="btn btn-gold" type="button" data-tmgo>${PAYM&&PAYM.paystack?'Continue to payment':'Send request'} · ${money(q.total)}</button>`;
+}
+async function applyCode(){
+ if(!TM)return;
+ const code=(($('#tmCode')||{}).value||'').trim();TM.code=code;
+ if(!code){TM.coupon=null;TM.msg='';renderTermModal();return;}
  try{
-  const q=REQ?supabaseClient.from('instructor_subscriptions').update({tier_id:id}).eq('id',REQ.id)
-   :supabaseClient.from('instructor_subscriptions').insert({instructor_id:profile.id,tier_id:id,status:'pending',paid:false});
-  const {error}=await q;if(error)throw error;
+  const {data,error}=await supabaseClient.rpc('validate_discount',{p_code:code,p_tier_id:String(TM.tierId),p_months:TM.months});
+  if(error)throw error;
+  if(data&&data.valid){TM.coupon=data;TM.msg='Code applied ✓';}
+  else{TM.coupon=null;TM.msg=(data&&data.reason)||'That code is not valid';}
+ }catch(e){TM.coupon=null;TM.msg='Discount codes are not available right now';}
+ renderTermModal();
+}
+async function sendRequest(tier,months,coupon){
+ const q=months?quote(tier,months,coupon):{total:0,termDisc:0,couponDisc:0};
+ const fields={tier_id:tier.id,months:months||null,amount:months?q.total:0,discount_code:coupon&&coupon.valid?coupon.code:null,discount_amount:(q.termDisc||0)+(q.couponDisc||0)};
+ try{
+  const res=REQ?await supabaseClient.from('instructor_subscriptions').update(fields).eq('id',REQ.id)
+   :await supabaseClient.from('instructor_subscriptions').insert({instructor_id:profile.id,status:'pending',paid:false,...fields});
+  if(res.error)throw res.error;
   await loadSubData();
-  if(tier&&Number(tier.price)>0)openPayModal();
-  else toast('Request sent — an admin will switch you to '+(tier?tier.name:'that plan')+' shortly','ok');
+  if(REQ)notifyEdge('request',REQ.id);
+  if(Number(tier.price)>0)openPayModal();
+  else{closeModal();toast('Request sent — an admin will switch you to '+tier.name+' shortly','ok');}
  }catch(e){console.error(e);toast('Could not send request — '+(e&&e.message?e.message:'check table permissions'),'warn');}
- finally{if(btn)btn.disabled=false;}
+}
+
+/* ---------- receipts, claim, cancel ---------- */
+async function uploadReceipt(file){
+ let blob=file,ext='pdf',type='application/pdf';
+ if((file.type||'').startsWith('image/')){
+  try{const d=await fileToDataURL(file,1600);blob=await (await fetch(d)).blob();ext='jpg';type='image/jpeg';}
+  catch(e){toast('Could not read that image — try a screenshot or a PDF','warn');return false;}
+ }else if(file.type!=='application/pdf'){toast('Please upload a photo or a PDF','warn');return false;}
+ if(blob.size>5*1024*1024){toast('That file is over 5 MB','warn');return false;}
+ const path=profile.id+'/'+REQ.id+'-'+Date.now()+'.'+ext;
+ const {error}=await supabaseClient.storage.from('payment-receipts').upload(path,blob,{contentType:type,upsert:false});
+ if(error){console.error(error);toast('Receipt upload failed — '+error.message,'warn');return false;}
+ return path;
 }
 async function claimPayment(btn){
  if(!REQ)return;
- if(btn)btn.disabled=true;
- const {error}=await supabaseClient.from('instructor_subscriptions').update({payment_claimed_at:new Date().toISOString()}).eq('id',REQ.id);
- if(error){console.error(error);toast('Could not notify the admin — please try again','warn');if(btn)btn.disabled=false;return;}
+ const root=btn.closest('.payInner');
+ const ref=((root&&root.querySelector('.payRefIn')||{}).value||'').trim();
+ const file=root&&root.querySelector('.payFile')&&root.querySelector('.payFile').files[0];
+ const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+ let path=null;
+ if(file){path=await uploadReceipt(file);if(path===false){btn.disabled=false;btn.textContent=label;return;}}
+ const patch={payment_claimed_at:new Date().toISOString()};
+ if(ref)patch.payment_reference=ref;
+ if(path)patch.receipt_path=path;
+ const {error}=await supabaseClient.from('instructor_subscriptions').update(patch).eq('id',REQ.id);
+ if(error){console.error(error);toast('Could not notify the admin — please try again','warn');btn.disabled=false;btn.textContent=label;return;}
+ const id=REQ.id;
  if(document.querySelector('#modalBox .payInner'))closeModal();
  toast('Admin notified — confirming your payment now','ok');
  await loadSubData();
- $('#subPending')?.scrollIntoView({behavior:'smooth',block:'center'});
+ notifyEdge('payment_reported',id);
+ $('#subPending')&&$('#subPending').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function lateReceipt(file){
+ if(!REQ||!file)return;
+ toast('Uploading receipt…');
+ const path=await uploadReceipt(file);if(path===false)return;
+ const {error}=await supabaseClient.from('instructor_subscriptions').update({receipt_path:path}).eq('id',REQ.id);
+ if(error){toast('Could not attach the receipt — '+error.message,'warn');return;}
+ const id=REQ.id;toast('Receipt attached ✓','ok');await loadSubData();notifyEdge('receipt_added',id);
+}
+async function fnErr(error){
+ if(!error)return null;
+ if(error.name==='FunctionsFetchError'||/Failed to send a request/i.test(error.message||''))return 'Online payment is not reachable right now. Please pay by bank transfer instead, or try again shortly.';
+ try{if(error.context&&error.context.json){const j=await error.context.json();if(j&&j.error)return j.error;}}catch(e){}
+ return error.message||'Request failed';
+}
+function loadPaystackJs(){
+ if(window.PaystackPop)return Promise.resolve();
+ if(PSLOAD)return PSLOAD;
+ PSLOAD=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://js.paystack.co/v2/inline.js';s.onload=res;s.onerror=()=>{PSLOAD=null;rej(new Error('Could not load Paystack'));};document.head.appendChild(s);});
+ return PSLOAD;
+}
+async function payWithPaystack(btn){
+ if(!REQ)return;
+ const label=btn.innerHTML;btn.disabled=true;btn.textContent='Opening secure checkout…';
+ try{
+  const {data,error}=await supabaseClient.functions.invoke('straka-api',{body:{action:'paystack_init',subscription_id:REQ.id,code:REQ.discount_code||null}});
+  const msg=await fnErr(error);if(msg)throw new Error(msg);
+  if(data&&data.error)throw new Error(data.error);
+  if(data.free){toast('Code applied — your plan is active','ok');await loadSubData();return;}
+  try{await loadPaystackJs();}catch(e){location.href=data.authorization_url;return;}
+  const pop=new window.PaystackPop();
+  pop.resumeTransaction(data.access_code,{
+   onSuccess:t=>{if(document.querySelector('#modalBox .payInner'))closeModal();confirmPaystack((t&&(t.reference||t.trxref))||data.reference);},
+   onCancel:()=>toast('Payment window closed — you can try again any time','warn'),
+   onError:()=>toast('Paystack could not complete that payment','warn')
+  });
+ }catch(e){console.error(e);toast(e.message||'Could not open checkout','warn');}
+ finally{btn.disabled=false;btn.innerHTML=label;}
+}
+async function confirmPaystack(ref){
+ toast('Payment received — confirming…');
+ for(let i=0;i<8;i++){
+  try{
+   const {data,error}=await supabaseClient.functions.invoke('straka-api',{body:{action:'paystack_verify',reference:ref}});
+   if(!error&&data&&data.status==='success')break;
+   if(!error&&data&&(data.status==='failed'||data.status==='abandoned'||data.status==='mismatch')){toast('That payment did not go through. Your plan was not changed.','warn');break;}
+  }catch(e){}
+  await sleep(2000);
+ }
+ await loadSubData();
+ if(SUB)toast('🎉 Your '+reqTier(SUB).name+' plan is active','ok');
+}
+function handlePaystackReturn(){
+ const q=new URLSearchParams(location.search),ref=q.get('reference')||q.get('trxref');
+ if(!ref)return;
+ history.replaceState({},'',location.pathname);
+ const nav=document.querySelector('[data-nav="sub"]');if(nav)nav.click();
+ confirmPaystack(ref);
 }
 async function cancelRequest(){
  if(!REQ||!confirm('Cancel this plan request?'))return;
@@ -4797,11 +5443,26 @@ async function cancelRequest(){
  toast('Request cancelled','ok');loadSubData();
 }
 document.addEventListener('click',e=>{
- const up=e.target.closest('[data-upgrade]');if(up){if(!up.disabled)requestUpgrade(up.dataset.upgrade,up);return;}
+ const up=e.target.closest('[data-upgrade]');if(up){if(!up.disabled)startUpgrade(up.dataset.upgrade);return;}
  if(e.target.closest('[data-payview]')){openPayModal();return;}
  const pc=e.target.closest('[data-payclaim]');if(pc){claimPayment(pc);return;}
  if(e.target.closest('[data-paycancel]')){cancelRequest();return;}
+ const ps=e.target.closest('[data-paystack]');if(ps){payWithPaystack(ps);return;}
+ const en=e.target.closest('[data-enablenotif]');if(en){NF()&&NF().enable().then(r=>{if(r==='granted'){toast('Browser notifications on','ok');renderSub();}else toast(r==='denied'?'Notifications are blocked in your browser settings':'Notifications are not supported here','warn');});return;}
+ if(e.target.closest('[data-tmapply]')){applyCode();return;}
+ if(e.target.closest('[data-tmgo]')&&TM){
+  const tier=TIERS.find(x=>String(x.id)===String(TM.tierId));if(!tier)return;
+  const go=e.target.closest('[data-tmgo]');go.disabled=true;
+  sendRequest(tier,TM.months,TM.coupon).finally(()=>{go.disabled=false;});return;
+ }
 });
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='tmterm'&&TM){TM.months=Number(t.value);if(TM.code){applyCode();}else renderTermModal();return;}
+ if(t.classList&&t.classList.contains('payFile')){const n=t.closest('.fileRow').querySelector('.payFileName');if(n)n.textContent=t.files[0]?t.files[0].name:'No file chosen';return;}
+ if(t.classList&&t.classList.contains('payLate')&&t.files[0]){lateReceipt(t.files[0]);t.value='';}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='tmCode'){e.preventDefault();applyCode();}});
 /* hard cap: intercept Assign before the app's own handler runs */
 document.addEventListener('click',e=>{
  if(!e.target.closest('[data-act="assign"]'))return;
@@ -4865,9 +5526,21 @@ const svcSlug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|
 const svcInput=document.createElement('input');svcInput.type='file';svcInput.accept='image/*';svcInput.hidden=true;document.body.appendChild(svcInput);
 let svcTarget=null;
 function svcDecorate(){
- const grid=$('#svcGrid');if(!grid)return;
- grid.querySelectorAll('.svcCard').forEach(card=>{
-  if(card.querySelector('.svcBanner')||card.dataset.skel||card.getAttribute('aria-hidden')==='true')return;
+ const grids=$$('#svcGrid .svcCard, #svcArchWrap .svcCard');if(!grids.length)return;
+ grids.forEach(card=>{
+  if(card.dataset.skel||card.getAttribute('aria-hidden')==='true')return;
+  const existing=card.querySelector('.svcBanner');
+  if(existing){ /* template v3 card: banner ships with the card — just bind the camera if missing */
+    if(!existing.querySelector('.svcCam')){
+      const cam=document.createElement('button');cam.type='button';cam.className='svcCam';cam.title='Service image';
+      cam.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+      const h=card.querySelector('.svcBannerTxt h3');const name=h?h.textContent.trim():'Service';
+      const key='straka_svc:'+String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      cam.addEventListener('click',e=>{e.stopPropagation();svcTarget={card,key,name};svcInput.click();});
+      (existing.querySelector('.svcTopTools')||existing).appendChild(cam);
+    }
+    return;
+  }
   const h=card.querySelector('h3');const name=h?h.textContent.trim():'Service';
   const key='straka_svc:'+(card.dataset.id||svcSlug(name));
   const saved=localStorage.getItem(key);
@@ -4892,7 +5565,11 @@ svcInput.addEventListener('change',async()=>{
  }catch(e){}
  localStorage.setItem(svcTarget.key,final);
  const bn=svcTarget.card.querySelector('.svcBanner');
- if(bn){bn.classList.remove('ph','g0','g1','g2','g3','g4','g5');bn.innerHTML=`<img src="${final}" alt="">`;}
+ if(bn){
+  bn.classList.add('hasImg');
+  const im=bn.querySelector('img');
+  if(im)im.src=final; else bn.insertAdjacentHTML('afterbegin',`<img src="${final}" alt="">`);
+ }
  toast(final===url?'Image set locally — create a public "service-images" bucket to persist':'Service image saved','ok');
  svcInput.value='';
 });
@@ -4915,6 +5592,7 @@ function refreshIdentityUI(){
  const tb=$('#tbAva');if(tb&&!tb.querySelector('img'))tb.textContent=ini;
  const sa=$('#sideAva');if(sa&&!sa.style.backgroundImage)sa.textContent=ini;
  const big=$('#profBigAva');if(big&&!big.querySelector('img'))big.textContent=ini;
+ if(typeof renderCelsiorCard==='function')renderCelsiorCard();
 }
 function greetWord(d=new Date()){const h=d.getHours();return h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
 function updateGreeting(){const g=document.getElementById('dashGreet');if(g)g.textContent=greetWord();}
@@ -5068,14 +5746,15 @@ document.querySelectorAll('[data-kbd]').forEach(k=>k.textContent=isMac?'⌘K':'C
  const skelSvc=`<div class="svcCard" aria-hidden="true"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1">${line('72%',17,10,0)}</div><div class="skel" style="width:26px;height:26px;border-radius:8px;flex:none"></div></div>${line('92%',11,8,6)}${line('55%',11,8,6)}<div style="margin-top:auto;border-top:1px dashed var(--line);padding-top:13px;display:flex;justify-content:space-between;align-items:center">${line('74px',20,8,0)}<div class="skel" style="width:84px;height:24px;border-radius:99px"></div></div></div>`;
  const skelCli=`<div class="cliCard" aria-hidden="true"><div style="display:flex;gap:12px;align-items:center"><div class="skel" style="width:44px;height:44px;border-radius:12px;flex:none"></div><div style="flex:1;min-width:0">${line('58%',15,8,0)}${line('42%',10,8,4)}</div><div class="skel" style="width:66px;height:22px;border-radius:99px;flex:none"></div></div><div class="skel" style="height:9px;border-radius:99px"></div><div style="display:flex;justify-content:space-between">${line('28%',11,8,0)}${line('20%',11,8,0)}</div><div style="display:flex;gap:9px"><div class="skel" style="flex:1;height:36px;border-radius:11px"></div><div class="skel" style="flex:1;height:36px;border-radius:11px"></div><div class="skel" style="width:38px;height:36px;border-radius:11px;flex:none"></div></div></div>`;
  const plan=[['mastContent',skelMast,1],['boardCells',boardCell('42%'),4],['svcGrid',skelSvc,3],['cliGrid',skelCli,3]];
+ const doneEls=new WeakSet();
  const mo=new MutationObserver(muts=>{
   for(const m of muts){
    const el=m.target;
-   if(!el.isConnected)continue;
+   if(!el.isConnected||doneEls.has(el))continue;
    if([...el.children].some(c=>!c.dataset.skel)){
+    doneEls.add(el);
     el.querySelectorAll('[data-skel]').forEach(s=>s.remove());
     el.removeAttribute('aria-busy');
-    mo.unobserve(el);
    }
   }
  });
@@ -5101,6 +5780,132 @@ document.querySelectorAll('[data-kbd]').forEach(k=>k.textContent=isMac?'⌘K':'C
   $(`[data-act="${b.dataset.fabact}"]`)?.click();
  });
 })();
+})();
+</script>
+
+<script>
+/* ===== STRAKA · PWA + BROWSER NOTIFICATIONS ===== */
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const NKEY='straka_browser_notif';
+
+/* ---------- service worker ---------- */
+const swOK='serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+if(swOK){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('/sw.js').then(reg=>{
+   const offer=w=>{
+    if(!w||!navigator.serviceWorker.controller||document.getElementById('swBar'))return;
+    const bar=document.createElement('div');bar.id='swBar';bar.className='swBar';
+    bar.innerHTML='<span>A new version of Straka is ready.</span><button class="btn btn-gold btn-sm" type="button">Update</button>';
+    bar.querySelector('button').onclick=()=>w.postMessage('SKIP_WAITING');
+    document.body.appendChild(bar);
+   };
+   if(reg.waiting)offer(reg.waiting);
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed')offer(w);});});
+   setInterval(()=>reg.update().catch(()=>{}),60*60*1000);
+  }).catch(e=>console.warn('[Straka] service worker:',e));
+ });
+ let reloading=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload();});
+ navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data&&e.data.type==='OPEN_PAGE'){const n=document.querySelector('[data-nav="'+e.data.page+'"]');if(n)n.click();}
+ });
+}
+
+/* ---------- offline bar ---------- */
+let offBar=null;
+function netState(){
+ if(!navigator.onLine&&!offBar){offBar=document.createElement('div');offBar.className='offlineBar';offBar.textContent='You\'re offline — changes will not save until you reconnect.';document.body.appendChild(offBar);}
+ if(navigator.onLine&&offBar){offBar.remove();offBar=null;}
+}
+addEventListener('online',netState);addEventListener('offline',netState);netState();
+
+/* ---------- install prompt ---------- */
+let deferred=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+function showInstall(){
+ const row=$('#installRow');if(!row||standalone())return;
+ if(deferred){row.hidden=false;}
+ else if(isIOS){row.hidden=false;$('#installHint').textContent='Tap the Share button in Safari, then “Add to Home Screen”.';$('#installBtn').hidden=true;}
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInstall();});
+addEventListener('appinstalled',()=>{deferred=null;const r=$('#installRow');if(r)r.hidden=true;});
+document.addEventListener('click',async e=>{
+ if(!e.target.closest('#installBtn')||!deferred)return;
+ deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;const r=$('#installRow');if(r)r.hidden=true;
+});
+window.addEventListener('load',()=>setTimeout(showInstall,800));
+
+/* ---------- browser notifications (secondary channel) ---------- */
+const supported='Notification' in window;
+const API={
+ supported,
+ permission:()=>supported?Notification.permission:'unsupported',
+ enabled:()=>supported&&Notification.permission==='granted'&&localStorage.getItem(NKEY)==='1',
+ canAsk:()=>supported&&Notification.permission==='default',
+ async enable(){
+  if(!supported)return 'unsupported';
+  let p=Notification.permission;
+  if(p==='default'){try{p=await Notification.requestPermission();}catch(e){p='denied';}}
+  if(p==='granted'){localStorage.setItem(NKEY,'1');syncSwitch();return 'granted';}
+  localStorage.removeItem(NKEY);syncSwitch();return p;
+ },
+ disable(){localStorage.removeItem(NKEY);syncSwitch();},
+ /* Only fires when you are NOT looking at the app — the in-app bell/toasts stay the primary channel. */
+ async show(title,body,o){
+  o=o||{};
+  if(!API.enabled())return false;
+  if(document.visibilityState==='visible'&&document.hasFocus())return false;
+  const opts={body:body||'',icon:'/assets/icons/icon-192.png',badge:'/assets/icons/favicon-48.png',tag:o.tag||'straka',data:{url:'/index.html',page:o.page||null}};
+  try{const reg=swOK&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,opts);return true;}}catch(e){}
+  try{const n=new Notification(title,opts);n.onclick=()=>{window.focus();if(o.page){const x=document.querySelector('[data-nav="'+o.page+'"]');if(x)x.click();}n.close();};return true;}catch(e){return false;}
+ }
+};
+window.StrakaNotify=API;
+function syncSwitch(){
+ const sw=$('#setBrowserNotif'),hint=$('#notifHint');if(!sw)return;
+ sw.checked=API.enabled();
+ if(!supported){sw.disabled=true;hint.textContent='This browser does not support notifications.';}
+ else if(Notification.permission==='denied'){sw.disabled=true;hint.textContent='Blocked in your browser settings — allow notifications for this site to turn this on.';}
+ else hint.textContent='A pop-up when you\'re away from this tab — on top of the in-app bell.';
+}
+document.addEventListener('change',async e=>{
+ if(!e.target||e.target.id!=='setBrowserNotif')return;
+ if(e.target.checked){const r=await API.enable();if(r==='granted'){if(typeof toast==='function')toast('Browser notifications on','ok');API.show('Notifications are on','You\'ll hear from Straka even when this tab is in the background.',{tag:'welcome'});}else if(typeof toast==='function')toast(r==='denied'?'Notifications are blocked in your browser settings':'Notifications are not supported here','warn');}
+ else{API.disable();if(typeof toast==='function')toast('Browser notifications off','ok');}
+ syncSwitch();
+});
+window.addEventListener('load',()=>setTimeout(syncSwitch,500));
+
+/* ---------- hook the app's own bell: new check-ins + new connection requests ---------- */
+window.addEventListener('load',()=>{
+ let seenPend=null,seenConn=null;
+ const _rb=window.renderBell;
+ if(typeof _rb==='function')window.renderBell=function(){
+  const r=_rb.apply(this,arguments);
+  try{
+   const list=pendingList(),keys=list.map(x=>x.sub.id+':'+(x.p.id||x.p.n));
+   if(seenPend===null)seenPend=new Set(keys);
+   else{const fresh=list.filter((x,i)=>!seenPend.has(keys[i]));keys.forEach(k=>seenPend.add(k));
+    if(fresh.length){const f=fresh[0];API.show(fresh.length>1?fresh.length+' check-ins need confirming':clientName(f.sub)+' checked in','Open Straka to confirm the session.',{tag:'checkin',page:'dash'});}}
+  }catch(e){}
+  return r;
+ };
+ const _rp=window.renderPendingRequests;
+ if(typeof _rp==='function')window.renderPendingRequests=function(list){
+  const r=_rp.apply(this,arguments);
+  try{
+   const ids=(list||[]).map(x=>x.id);
+   if(seenConn===null)seenConn=new Set(ids);
+   else{const fresh=(list||[]).filter(x=>!seenConn.has(x.id));ids.forEach(i=>seenConn.add(i));
+    if(fresh.length){const c=(fresh[0].client||{});API.show('New connection request',(c.full_name||c.username||'Someone')+' wants to connect with you.',{tag:'conn',page:'dash'});}}
+  }catch(e){}
+  return r;
+ };
+});
 })();
 </script>
 </body>

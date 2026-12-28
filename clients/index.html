@@ -509,6 +509,34 @@ color:#F2F6EF;transition:opacity .6s ease,visibility .6s ease;
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
 }
+
+/* ===== Explore service cards — matching instructor svcBanner gradient ===== */
+.explore-svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
+.explore-svc-card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#FFFFFF,var(--paper));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh-1);transition:all .24s var(--e-out);text-align:left;cursor:pointer}
+.explore-svc-card::after{content:"";position:absolute;top:0;left:16px;right:60%;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity .24s}
+.explore-svc-card:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:rgba(19,41,31,.3)}
+.explore-svc-card:hover::after{opacity:1}
+.explore-svc-media{position:relative;height:118px;margin:0;border-radius:15px 15px 0 0;overflow:hidden;display:grid;place-items:center;flex:none}
+.explore-svc-media img{width:100%;height:100%;object-fit:cover;display:block}
+.explore-svc-media.ph{color:#F4E9CE;font:800 30px var(--disp);letter-spacing:.04em}
+.explore-svc-media.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(220px 120px at 82% 0%,rgba(255,255,255,.16),transparent 60%)}
+.explore-svc-media.g0{background:linear-gradient(135deg,#0A2A21,#135141 55%,#0F766E)}
+.explore-svc-media.g1{background:linear-gradient(135deg,#7A4E00,#B98214 55%,#EFA51C);color:#2A1A02}
+.explore-svc-media.g2{background:linear-gradient(135deg,#0F766E,#0E7490 60%,#155E75)}
+.explore-svc-media.g3{background:linear-gradient(135deg,#5C3A21,#9A5B33 60%,#C08552);color:#FFF4E6}
+.explore-svc-media.g4{background:linear-gradient(135deg,#243B33,#5B6B62 70%,#7E8F84)}
+.explore-svc-media.g5{background:linear-gradient(135deg,#08201A,#0E3B2E 45%,#7A4E00)}
+.explore-svc-abbr{position:relative;z-index:1;text-align:center;line-height:.95;padding:8px;word-break:break-word}
+.explore-svc-abbr.one-word{font-size:22px;letter-spacing:-.02em;font-weight:800}
+.explore-svc-abbr.multi{font-size:34px;font-weight:800;letter-spacing:.04em}
+.explore-svc-body{padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.explore-svc-body b{font-family:var(--disp);font-size:15px;font-weight:700;line-height:1.25;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.explore-svc-body small{font-size:11.5px;color:var(--mut);line-height:1.4;display:block}
+.explore-svc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);gap:8px}
+.explore-svc-foot .pr{font-family:var(--mono);font-weight:600;color:var(--pine-700);font-size:13px}
+.explore-svc-foot .go{width:28px;height:28px;border-radius:999px;background:var(--pine-800);color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:14px}
+
+
 </style>
 </head>
 <body>
@@ -606,7 +634,7 @@ color:#F2F6EF;transition:opacity .6s ease,visibility .6s ease;
 ============================================================ */
 const SUPABASE_URL      = 'https://ldqofnfgbduedpjfapty.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_9A8LWknFVUexXvVIMCH0MA_5_0K90iI';
-const LOGIN_PAGE        = 'auth.html'; // where unauthenticated users are sent
+const LOGIN_PAGE        = '/auth.html'; // where unauthenticated users are sent
 
 /* ============================================================
    STATE
@@ -985,16 +1013,44 @@ function tick(){
 /* ============================================================
    NAVIGATION
 ============================================================ */
-function show(name,param,replace){
+async function show(name,param,replace){
   if(!replace) hist.push(cur);
   cur={name:name,param:param||null};
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  render(name,param);
   const el=$('#v-'+name); if(el) el.classList.add('active');
   window.scrollTo({top:0,behavior:'instant'});
   const tab=['subs','explore','profile'].includes(name)?name:null;
   document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   document.querySelectorAll('.ritem[data-rail]').forEach(b=>b.classList.toggle('active',b.dataset.rail===tab));
+  try{
+    await refreshForView(name,param);
+  }catch(e){ console.warn('refreshForView failed',e); }
+  render(name,param);
+}
+
+async function refreshForView(name,param){
+  if(!sb || !S.uid) return;
+  try{
+    if(name==='subs' || name==='sub'){
+      await Promise.all([loadSubscriptions(),loadSessions(),loadClientProfile(),loadConnections(),loadInstructors()]);
+      if(typeof reconcileClientCompleted==='function') reconcileClientCompleted();
+    }else if(name==='explore' || name==='inst'){
+      await loadInstructors();
+    }else if(name==='profile'){
+      await loadProfile();
+    }else if(name==='msgs' || name==='thread'){
+      await Promise.all([loadConnections(),loadInbox(),probeMessages()]);
+    }else if(name==='notifs'){
+      await Promise.all([loadStoredNotifications(),loadInbox()]);
+    }else if(name==='myinst'){
+      await Promise.all([loadConnections(),loadInstructors()]);
+    }
+    S.lastSync=new Date();
+    if(typeof updateBadges==='function') updateBadges();
+    if(typeof updateSyncStrip==='function') updateSyncStrip(false);
+  }catch(e){
+    console.warn('silent refresh failed for '+name,e);
+  }
 }
 function goBack(){ const p=hist.pop(); if(p){ cur=p; show(cur.name,cur.param,true); } else show('subs',null,true); }
 function render(name,param){
@@ -1610,6 +1666,41 @@ function renderExplore(){
     +'<div id="exploreListings"></div>';
   updateExploreResults();
 }
+function svcAbbrev(name){
+  const n=String(name||'').trim();
+  if(!n) return '?';
+  const words=n.split(/\s+/).filter(Boolean);
+  if(words.length<=1){
+    // single word: full name (capped)
+    return words[0].toUpperCase();
+  }
+  // multi-word: abbreviation = first letters
+  return words.map(w=>w[0]||'').join('').toUpperCase().slice(0,4);
+}
+function svcAbbrClass(name){
+  const words=String(name||'').trim().split(/\s+/).filter(Boolean);
+  return words.length<=1 ? 'one-word' : 'multi';
+}
+
+function exploreServiceCard(s,i){
+  const img = s.image_url || s.cover_image || s.cover || s.thumbnail_url || s.image || null;
+  const abbr = svcAbbrev(s.name);
+  const abbrCls = svcAbbrClass(s.name);
+  const bg = tileColor(s.id || s.name);
+  const rate = (s.rate!=null? fmtMoney(s.rate)+(s.unit?' '+s.unit:'') : 'Ask for pricing');
+  return '<button class="explore-svc-card rise" data-go="inst:'+i.id+'">'
+    +'<div class="explore-svc-media" style="background:'+(img? '#000' : bg)+'">'
+      +(img? '<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.remove(); this.parentElement.style.background=\''+bg+'\'; this.parentElement.innerHTML=\'<span class=\\\'explore-svc-abbr '+abbrCls+'\\\'>'+esc(abbr)+'</span>\'">'
+            : '<span class="explore-svc-abbr '+abbrCls+'">'+esc(abbr)+'</span>')
+    +'</div>'
+    +'<div class="explore-svc-body">'
+      +'<b>'+esc(s.name)+'</b>'
+      +'<small>'+esc(i.full_name)+(i.location?' · '+esc(i.location):'')+'</small>'
+      +'<div class="explore-svc-foot"><span class="pr">'+esc(rate)+'</span><span class="go">›</span></div>'
+    +'</div>'
+  +'</button>';
+}
+
 function updateExploreResults(){
   const res=$('#exploreResults'); if(!res) return;
   const list=exploreMatches();
@@ -1625,14 +1716,8 @@ function updateExploreResults(){
   S.instructors.forEach(i=>{ (i.services||[]).forEach(sv=>{ if(!sv.archived && sv.visibility!=='private') svcList.push({s:sv,i:i}); }); });
   svcList.sort((a,b)=> ts(b.s.created_at)-ts(a.s.created_at));
   if(svcList.length){
-    listings.innerHTML='<div class="block-title">Latest listings <small>FROM SERVICES TABLE</small></div>'
-      +'<div class="grid-pop">'+svcList.slice(0,6).map(({s,i})=>
-        '<button class="poprow" data-go="inst:'+i.id+'">'
-        +'<span class="pe" style="background:'+tileColor(s.id)+';color:#fff">'+esc(initials(s.name))+'</span>'
-        +'<div style="flex:1"><b>'+esc(s.name)+'</b><small>'+esc(i.full_name)+(i.location?' · '+esc(i.location):'')+'</small></div>'
-        +'<span class="pr">'+(s.rate!=null? esc(fmtMoney(s.rate)+(s.unit?' '+esc(s.unit):'')) : 'Ask for pricing')+'</span>'
-        +'<span class="go">›</span>'
-        +'</button>').join('')+'</div>';
+    listings.innerHTML='<div class="block-title">Latest listings <small>FROM SERVICES TABLE · CARD VIEW</small></div>'
+      +'<div class="explore-svc-grid">'+svcList.slice(0,12).map(({s,i})=> exploreServiceCard(s,i)).join('')+'</div>';
   } else listings.innerHTML='';
 }
 

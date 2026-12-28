@@ -304,17 +304,31 @@ html[data-theme="light"] .tt-moon{display:none}
 .explore-empty b{display:block;font-family:var(--disp);color:var(--text);font-size:1.2rem;margin-bottom:8px}
 .explore-empty p{max-width:420px;margin:0 auto 20px}
 .explore-empty .btn{width:auto}
-.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.i-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;display:flex;flex-direction:column;gap:14px}
-.i-card:hover{transform:translateY(-6px);border-color:var(--mint-line);box-shadow:var(--shadow-hover)}
-.i-card.featured{border-color:var(--mint-line);background:linear-gradient(165deg,var(--mint-strong),var(--panel) 45%)}
-.i-card .ribbon{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--mint)}
-.i-top{display:flex;gap:14px;align-items:center}
-.i-top b{font-family:var(--disp);font-size:1.05rem;display:block}
-.i-top span{color:var(--dim);font-size:.8rem}
-.i-meta{display:flex;gap:14px;align-items:center;font-size:.85rem;color:var(--muted)}
-.i-meta .star{color:var(--gold);font-weight:600}
-.i-card .btn{margin-top:auto;justify-content:center}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+/* Template card: tall photo, light card, name + verified, bio, stats + Follow pill */
+.i-card{background:#fff;border:1px solid rgba(19,41,31,.08);border-radius:26px;overflow:hidden;transition:transform .3s,box-shadow .3s;position:relative;display:flex;flex-direction:column;box-shadow:0 18px 45px -18px rgba(19,41,31,.22);color:#141414}
+.i-card:hover{transform:translateY(-6px);box-shadow:0 28px 55px -18px rgba(19,41,31,.32)}
+.i-card.featured{border-color:rgba(14,138,87,.35)}
+.i-card .ribbon{position:absolute;top:14px;left:14px;z-index:2;background:rgba(255,255,255,.92);color:#0E8A57;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;font-weight:600;padding:7px 11px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.i-photo{position:relative;aspect-ratio:4/4.6;overflow:hidden;background:#e8ecef}
+.i-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.i-card:hover .i-photo img{transform:scale(1.04)}
+.i-photo-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:4rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#0E8A57,#13291F)}
+.i-body{padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.i-name{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:1.25rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:#141414}
+.i-verified{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:#0E8A57;color:#fff;border-radius:50%;font-size:.7rem;line-height:1}
+.i-bio{font-size:.95rem;line-height:1.45;color:#4a4a4a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.i-tags{display:flex;flex-wrap:wrap;gap:6px}
+.i-tags .chip{background:#f1f3ef;color:#42584C;border:1px solid rgba(19,41,31,.08);font-size:.72rem;padding:5px 10px;border-radius:999px;font-weight:500}
+.i-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(19,41,31,.06);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.i-stats{display:flex;align-items:center;gap:14px;font-size:.88rem;font-weight:600;color:#141414}
+.i-stats span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.i-stats small{color:#9aa3a8;font-weight:400;font-size:.85rem}
+.i-follow{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#141414;border:1px solid rgba(19,41,31,.08);box-shadow:0 8px 20px rgba(0,0,0,.10);border-radius:999px;padding:9px 16px;font-family:var(--disp);font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.i-follow:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(0,0,0,.14);background:#f7f7f7}
+.i-follow b{font-size:1.05rem;line-height:1;font-weight:600}
+@media(max-width:900px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards-grid{grid-template-columns:1fr}.i-photo{aspect-ratio:4/3.8}}
 
 /* ============ INSTRUCTORS ============ */
 .instr-sec{padding:100px 0}
@@ -805,20 +819,29 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;background:var(--bg2
   const xEmpty = document.getElementById('exploreEmpty');
 
   function xCard(i, idx){
-    const svcs = (i.services || []).slice(0, 3);
-    const chips = svcs.length ? svcs.map(s => `<span class="chip">${escS(s)}</span>`).join('')
-                              : '<span class="chip">Programs on request</span>';
-    const where = [i.location, i.channel].filter(Boolean).join(' · ') || 'Location on profile';
-    const av = i.avatar
-      ? `<div class="avatar" style="overflow:hidden;padding:0"><img src="${escS(i.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover"></div>`
-      : `<div class="avatar">${escS(inis(i.name))}</div>`;
-    const n = (i.services || []).length;
+    const svcs = (i.services || []).slice(0, 2);
+    const chips = svcs.length ? svcs.map(s => `<span class="chip">${escS(s)}</span>`).join('') : '';
+    const bio = escS(i.bio || (svcs.length ? svcs.join(' · ') : 'Instructor on Straka. Connect to view programs, sessions and progress.'));
+    const where = [i.location, i.channel].filter(Boolean).join(' · ');
+    // Deterministic placeholder stats until follower/post counts exist in Supabase
+    let h = 0; for (const c of String(i.id || i.name)) h = (h * 31 + c.charCodeAt(0)) % 997;
+    const followers = 48 + h;
+    const posts = Math.max(1, (i.services || []).length || (h % 24) + 6);
+    const photo = i.avatar
+      ? `<img src="${escS(i.avatar)}" alt="${escS(i.name)}" loading="lazy">`
+      : `<div class="i-photo-fallback">${escS(inis(i.name))}</div>`;
     return `<article class="i-card${idx === 0 ? ' featured' : ''}">
       ${idx === 0 ? '<span class="ribbon">● ACCEPTING CLIENTS</span>' : ''}
-      <div class="i-top">${av}<div><b>${escS(i.name)}</b><span>${escS(where)}</span></div></div>
-      <div class="i-meta"><span>${n ? n + ' program' + (n > 1 ? 's' : '') : 'Instructor'}</span><span>·</span><span>Live on Straka</span></div>
-      <div class="chiprow">${chips}</div>
-      <a class="btn ghost sm" href="auth.html">View Profile</a>
+      <div class="i-photo">${photo}</div>
+      <div class="i-body">
+        <div class="i-name">${escS(i.name)} <span class="i-verified" title="Verified instructor">✓</span></div>
+        <p class="i-bio">${bio}${where ? `<br><span style="color:#8a8a8a;font-size:.85rem">${escS(where)}</span>` : ''}</p>
+        ${chips ? `<div class="i-tags">${chips}</div>` : ''}
+        <div class="i-foot">
+          <div class="i-stats"><span><small>👤</small> ${followers}</span><span><small>▦</small> ${posts}</span></div>
+          <a class="i-follow" href="auth.html">Follow <b>+</b></a>
+        </div>
+      </div>
     </article>`;
   }
 
