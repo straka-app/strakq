@@ -4,7 +4,7 @@
  * - Supabase, Paystack and every non-GET request are NEVER cached or touched.
  * Bump VERSION whenever you want every device to pick up a fresh shell.
  */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const SHELL_CACHE = 'straka-shell-' + VERSION;
 const RUNTIME_CACHE = 'straka-runtime-' + VERSION;
 

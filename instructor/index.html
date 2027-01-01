@@ -1033,7 +1033,7 @@ html[data-theme=dark] .avaDDHead{background:linear-gradient(135deg,#0A1F18,#0F2E
 *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
 }
 </style>
-<link rel="stylesheet" href="./console-ui.css?v=ui-2">
+<link rel="stylesheet" href="./console-ui.css?v=ui-3">
 <link rel="stylesheet" href="../assets/service-cards.css?v=ui-2">
 <script src="../js/service-card.js?v=ui-2"></script>
 <script src="./identity-ui.js"></script>
@@ -1092,6 +1092,13 @@ html[data-theme=dark] .avaDDHead{background:linear-gradient(135deg,#0A1F18,#0F2E
 </div>
 </aside>
 <div class="sbScrim" id="sbScrim"></div>
+<nav class="mobileTabs" aria-label="Quick navigation">
+  <button type="button" data-tab="dash" aria-current="page">Home</button>
+  <button type="button" data-tab="clients">Clients</button>
+  <button type="button" data-tab="services">Services</button>
+  <button type="button" data-tab="messages">Messages</button>
+  <button type="button" data-tab="profile">Profile</button>
+</nav>
 
 <div class="shell">
 <div class="main-col" id="mainCol">
@@ -1658,6 +1665,7 @@ async function loadSessions() {
       return ad - bd;
     });
   });
+  reconcileCompletedFromSessions();
 }
 
 /* ---------------- 3. REALTIME SUBSCRIPTIONS ---------------- */
@@ -3074,6 +3082,67 @@ async function sendClientInvite() {
 
 
 /* ---------------- 10. MODAL CONTROLLER ---------------- */
+function openConfirm(id, sessId) {
+  const sub = S.subs.find(s => s.id === id && s.status === 'active');
+  const session = sub?.sessions.find(s => s.id === sessId && s.status === 'checked_in');
+  if (!session) return toast('This session is no longer pending.', 'warn');
+  const slot = new Date(session.scheduledAt || session.startedAt || session.checkinAt || Date.now());
+  const local = new Date(slot.getTime() - slot.getTimezoneOffset()*60000).toISOString();
+  $('#bellDD')?.classList.remove('open');
+  openModal(`<form id="confirmSession">
+    <header><h3>Confirm session done</h3><button type="button" class="iconBtn" aria-label="Close" onclick="closeModal()">×</button></header>
+    <div class="mSub">${session.auto ? 'Auto checked in' : 'Checked in'}${session.checkinAt ? ' · '+esc(new Date(session.checkinAt).toLocaleString()) : ''}. Adjust the details if the session moved.</div>
+    <div class="mBody">
+      <div class="cfCard"><strong>${esc(clientName(sub))} · Session ${esc(session.n || sub.completed+1)}${sub.totalSessions ? ' of '+esc(sub.totalSessions) : ''}</strong>
+        <small>${esc(serviceName(sub))}${session.scheduledAt ? ' · Scheduled '+esc(slot.toLocaleString()) : ''}</small></div>
+      <div class="heldFields">
+        <label>Happened on<input name="day" type="date" required value="${local.slice(0,10)}"></label>
+        <label>At<input name="time" type="time" required value="${local.slice(11,16)}"></label>
+      </div>
+      <label>Note (optional)<textarea name="note" rows="2" placeholder="Add a note for your client">${esc(session.notes)}</textarea></label>
+      <small hidden data-adjusted>Only this session will change. The weekly schedule stays the same.</small>
+      <small role="alert"></small>
+    </div>
+    <footer><button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button type="submit" class="btn btn-gold">Confirm session</button></footer>
+  </form>`);
+  const form = $('#confirmSession');
+  const {day,time,note} = form.elements;
+  form.oninput = () => {
+    form.querySelector('[data-adjusted]').hidden = day.value === day.defaultValue && time.value === time.defaultValue;
+  };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const save = form.querySelector('[type=submit]');
+    if (save.disabled) return;
+    save.disabled = true;
+    const held = new Date(day.value+'T'+time.value);
+    const now = new Date().toISOString();
+    try {
+      const {data,error} = await supabaseClient.from('sessions').update({
+        status:'completed', started_at:held.toISOString(), completed_at:now,
+        confirmed_by:currentUser.id, note:note.value.trim(), updated_at:now
+      }).eq('id',sessId).eq('subscription_id',id).eq('instructor_id',currentUser.id)
+        .eq('status','checked_in').select('id').maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        form.querySelector('[role=alert]').textContent = 'Session unavailable or already confirmed. Refresh to check its status.';
+        return;
+      }
+    } catch (error) {
+      console.error('Session confirmation failed',error);
+      form.querySelector('[role=alert]').textContent = 'Could not confirm the session. Please try again.';
+      save.disabled = false;
+      return;
+    }
+    Object.assign(session,{status:'completed',startedAt:+held,completedAt:Date.parse(now),by:currentUser.id,notes:note.value.trim()});
+    reconcileCompletedFromSessions();
+    if (form.isConnected) closeModal();
+    renderAll();
+    toast('Session confirmed');
+  };
+}
+
 function openModal(contentHTML, isWide = false) {
   const box = $('#modalBox');
   box.className = 'modal' + (isWide ? ' wide' : '');
@@ -3365,7 +3434,19 @@ const PAGES=['dash','profile','clients','notifs','messages','sub','help','settin
 const ALIAS={notif:'notifs'};
 const TITLES={dash:'Dashboard',profile:'Profile',clients:'Clients',explore:'Explore',notifs:'Notifications',messages:'Messages',sub:'Subscription',help:'Help & FAQ',settings:'Settings'};
 let currentPage='dash',detailOrigin='clients';
-function setActiveNav(k){$$('.navLink[data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===k))}
+const mobileTabs = $$('.mobileTabs [data-tab]');
+mobileTabs.forEach(tab=>{
+ const icon = $('.navLink[data-nav="'+tab.dataset.tab+'"] svg');
+ if(icon) tab.prepend(icon.cloneNode(true));
+ tab.addEventListener('click',()=>showPage(tab.dataset.tab));
+});
+function setActiveNav(k){
+ $$('.navLink[data-nav]').forEach(n=>n.classList.toggle('active',(ALIAS[n.dataset.nav]||n.dataset.nav)===k));
+ mobileTabs.forEach(tab=>{
+   if(tab.dataset.tab===k)tab.setAttribute('aria-current','page');
+   else tab.removeAttribute('aria-current');
+ });
+}
 function hideAllPages(){PAGES.forEach(k=>{const el=document.getElementById('view-'+k);if(el)el.hidden=true})}
 function _go(page,opts={}){
  closeSb();hideAllPages();
