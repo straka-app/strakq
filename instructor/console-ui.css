@@ -118,3 +118,33 @@ body:has(.overlay.open #wzBody){overflow:hidden}
 .wz-client-add{background:var(--sage);color:var(--pine);font-size:22px}
 .wz-client-no-results{padding:12px;color:var(--mut);font-size:13px}
 @media(max-width:380px){.wz-client-row{gap:8px;padding:9px}.wz-client-count{padding:4px 6px}}
+.mobileTabs{display:none}
+#confirmSession .cfCard{overflow-wrap:anywhere}
+#confirmSession small{color:var(--mut);line-height:1.5}
+#confirmSession .cfCard small{display:block;margin-top:5px}
+#confirmSession .heldFields{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+#confirmSession .heldFields>* ,#confirmSession input{min-width:0}
+#confirmSession [role=alert]:empty{display:none}
+#confirmSession [role=alert]{color:#c34632}
+@media(max-width:1023px){
+ html{--tab-height:calc(68px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--tab-height)}
+ .main-col{padding-bottom:calc(var(--tab-height) + 16px)}
+ .mobileTabs{position:fixed;inset:auto 0 0;z-index:64;display:grid;grid-template-columns:repeat(5,1fr);height:var(--tab-height);padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--paper);box-shadow:0 -6px 24px #0820180a}
+ .mobileTabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;color:var(--mut);font:600 11px var(--body);padding:0;border-radius:14px;cursor:pointer}
+ .mobileTabs svg{width:21px;height:21px}
+ .mobileTabs [aria-current],.mobileTabs button:active{background:var(--sage);color:var(--pine)}
+ html[data-theme=dark] .mobileTabs [aria-current]{background:#254337;color:#ffd679}
+ .fabWrap{bottom:calc(var(--tab-height) + 12px)}
+ #toasts{bottom:calc(var(--tab-height) + 14px)}
+ #services{scroll-margin-top:76px}
+}
+@media(max-width:640px){
+ .pendingPanel header,.pendRow{flex-wrap:wrap;padding:14px;gap:8px}
+ .pendingPanel header .mono{width:100%;letter-spacing:.03em}
+ .pendRow .who{min-width:0;overflow-wrap:anywhere}
+ .pendRow .btn{width:100%;min-height:44px}
+ #confirmSession :is(input,textarea){font-size:16px;padding:9px 6px}
+ #confirmSession :is(header,footer,.mBody,.mSub){padding-inline:16px}
+ #confirmSession footer .btn{min-height:44px;padding-inline:12px}
+}
+@media(max-width:380px){#confirmSession .heldFields{grid-template-columns:1fr}}
